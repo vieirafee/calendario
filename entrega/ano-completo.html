@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa Completo de 2027: seus 12 meses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Manrope:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05070f;--panel:#0d1329;--panel2:#111a38;--gold:#c9a24b;--gold2:#e8c877;--gold3:#f5e3b0;--ink:#f4efe3;--muted:#b7bcd2;--line:rgba(201,162,75,.3);--green:#2fbf71}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,system-ui,sans-serif;background:radial-gradient(900px 520px at 50% -10%,rgba(201,162,75,.18),transparent 60%),linear-gradient(180deg,#0a0f22,#05070f 45%,#03040a);color:var(--ink);line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 70px}
+.brand{text-align:center;font-family:"Playfair Display",serif;letter-spacing:.38em;text-transform:uppercase;color:var(--gold2);font-size:14px;padding-left:.38em}
+h1,h2,h3{font-family:"Playfair Display",serif;line-height:1.2}
+h1{font-size:clamp(34px,7vw,56px);text-align:center;margin:18px 0 10px}
+h1 em,h2 em{color:var(--gold2)}
+.sub{text-align:center;color:var(--muted);max-width:620px;margin:0 auto 26px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:20px;padding:26px;margin:18px 0}
+label{font-weight:800;display:block;margin:14px 0 6px}
+input,select{width:100%;padding:15px;border-radius:12px;border:1px solid var(--line);background:#080d20;color:var(--ink);font:inherit;font-size:17px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:17px;background:linear-gradient(180deg,#35d17e,#22a35f);color:white;font:inherit;font-weight:800;font-size:18px;cursor:pointer;margin-top:20px}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#211806}
+.err{color:#ff9a9a;min-height:24px;margin-top:8px;font-weight:700}
+.hidden{display:none}
+.cover{text-align:center;padding:44px 24px}
+.cover .name{font-family:"Playfair Display",serif;font-size:clamp(28px,6vw,44px);color:var(--gold3);margin:12px 0}
+.bignum{width:118px;height:118px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:22px auto;font-family:"Playfair Display",serif;font-size:64px;color:var(--gold2);box-shadow:0 0 50px rgba(201,162,75,.25)}
+.letters{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:20px 0}
+.lt{width:42px;padding:8px 0 5px;text-align:center;border:1px solid rgba(255,255,255,.14);border-radius:10px;font-family:"Playfair Display",serif;font-size:20px;background:rgba(255,255,255,.03)}
+.lt small{display:block;font-family:Manrope;font-size:11px;color:var(--muted)}
+.lt.hot{border-color:var(--gold);background:rgba(201,162,75,.2);color:var(--gold3)}
+h2{font-size:clamp(27px,5vw,38px);margin-bottom:14px}
+h3{font-size:22px;color:var(--gold3);margin:22px 0 8px}
+p{margin:10px 0;color:#e9e4d6}
+ul,ol{margin:10px 0 10px 22px}
+li{margin:7px 0}
+.callout{border-left:4px solid var(--gold);background:rgba(201,162,75,.09);padding:16px 18px;border-radius:0 14px 14px 0;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.month{border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;background:rgba(255,255,255,.025)}
+.month h3{margin-top:0}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:800;margin-right:5px}
+.start{background:rgba(47,191,113,.18);color:#8ff0b8}.care{background:rgba(232,200,119,.18);color:var(--gold3)}.end{background:rgba(224,82,82,.16);color:#ffb1b1}
+.money{background:rgba(47,191,113,.18);color:#8ff0b8}.love{background:rgba(232,119,170,.18);color:#ffc2da}
+.kicker{letter-spacing:.25em;text-transform:uppercase;color:var(--gold2);font-size:12px;font-weight:800}
+.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:34px}
+@media print{body{background:white;color:#171717}.wrap{max-width:none}.card{break-inside:avoid;background:white;border-color:#c9a24b}h1 em,h2 em,h3,.brand,.kicker{color:#8a6a1d}p,li{color:#222}.sub,.foot{color:#555}.no-print{display:none!important}.lt{background:white;color:#222}.lt.hot{background:#f7ead0;color:#6d5312}.month{background:white}.cover{padding:20px}}
+
+.sig{font-family:'Great Vibes',cursive;font-size:clamp(42px,9vw,72px);color:var(--gold3);text-align:center;padding:26px 10px;border:1px dashed var(--line);border-radius:16px;background:rgba(201,162,75,.06);margin:18px 0;word-break:break-word}
+.sig small{display:block;font-family:Manrope;font-size:13px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;margin-top:8px}
+.score{font-family:'Playfair Display',serif;font-size:64px;color:var(--gold2);text-align:center}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#35d17e)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<div class="brand">Mapa do Nome</div>
+
+<section id="formBox" class="card no-print">
+<h1>Mapa Completo de <em>2027</em></h1>
+<p class="sub">Os 12 meses do seu ano, mês a mês, com tema, dias de dinheiro, dias de amor e a ação certa de cada mês, calculado do seu nome completo.</p>
+<label for="nome">Nome completo</label>
+<input id="nome" autocomplete="name" placeholder="Exemplo: Maria Aparecida Silva">
+<div class="err" id="err"></div>
+<button class="btn" id="gerar">Montar meu ano completo agora</button>
+<p class="sub" style="margin-top:16px">Guarde esta página nos favoritos. Você pode voltar quantas vezes quiser.</p>
+</section>
+
+<article id="mapa" class="hidden"></article>
+</main>
+<script>
+
+var NUM={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,I:9,J:1,K:2,L:3,M:4,N:5,O:6,P:7,Q:8,R:9,S:1,T:2,U:3,V:4,W:5,X:6,Y:7,Z:8};
+var MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+function semAcento(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function letras(nome){return semAcento(nome).toUpperCase().replace(/[^A-Z]/g,"").split("").map(function(c){return{ch:c,n:NUM[c]}})}
+function dominante(ls){var c={},best=1,bc=-1;ls.forEach(function(l){c[l.n]=(c[l.n]||0)+1});for(var n=1;n<=9;n++){if((c[n]||0)>bc){bc=c[n]||0;best=n}}return{num:best,vezes:bc,contagem:c}}
+function reduzir(n){while(n>9){n=String(n).split("").reduce(function(a,b){return a+Number(b)},0)}return n}
+function somaNome(nome){return reduzir(letras(nome).reduce(function(a,l){return a+l.n},0))}
+function diaPessoal(d,m,dom){return reduzir(d+m+2027+dom)}
+function diasDoMes(m,dom,alvo){var total=new Date(2027,m,0).getDate(),out=[];for(var d=1;d<=total;d++){if(diaPessoal(d,m,dom)===alvo)out.push(d)}return out}
+function lista(a){return a.join(", ")}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function letrasHtml(ls,dom){return ls.map(function(l){return '<span class="lt'+(l.n===dom?" hot":"")+'">'+l.ch+"<small>"+l.n+"</small></span>"}).join("")}
+function primeiro(nome){return nome.split(" ")[0]}
+function mostrar(html){document.getElementById("mapa").innerHTML=html;document.getElementById("mapa").classList.remove("hidden");document.getElementById("formBox").classList.add("hidden");window.scrollTo(0,0)}
+function botaoPdf(rotulo){return '<button class="btn gold no-print" onclick="window.print()">'+rotulo+'</button>'}
+var TEMAS={
+1:{t:"Mês de começar",d:"Plante uma semente nova. Decida, peça, venda, proponha. O que você iniciar neste mês ganha força própria.",a:"Faça uma proposta concreta e marque a data do primeiro passo."},
+2:{t:"Mês de parcerias",d:"Escute mais e negocie com calma. Acordo bom neste mês vale mais que pressa. Cuide de quem caminha com você.",a:"Tenha uma conversa importante sem pressa e feche um acordo claro."},
+3:{t:"Mês de aparecer",d:"Sua voz está em alta. Mostre seu trabalho, conte sua história, aceite convites. Gente certa aparece quando você aparece.",a:"Publique, anuncie ou apresente algo seu para o mundo."},
+4:{t:"Mês de organizar",d:"Coloque a casa e as contas em ordem. Papel, exame, contrato e gaveta. O que você arruma agora sustenta o resto do ano.",a:"Organize uma área inteira da vida e termine o que está aberto."},
+5:{t:"Mês de movimento",d:"Mudança pede passagem. Viagem curta, curso, troca de rotina. Não segure o que já pediu para sair.",a:"Mude uma coisa que está travada há meses."},
+6:{t:"Mês de cuidar de você",d:"Casa, corpo e coração pedem atenção. Cuide de quem ama, mas coloque você na lista, com hora marcada.",a:"Marque um cuidado seu e cumpra como compromisso sério."},
+7:{t:"Mês de silêncio e estudo",d:"Recolha, estude, ore, pense. Resposta importante chega no quieto, não no barulho. Evite decisão grande no impulso.",a:"Separe um tempo de silêncio por semana e anote o que repetir na sua cabeça."},
+8:{t:"Mês de dinheiro",d:"Negocie, cobre, precifique e organize suas contas. Este é o mês de olhar para o dinheiro sem medo e sem vergonha.",a:"Faça uma ação de dinheiro por semana: cobrar, vender, negociar ou guardar."},
+9:{t:"Mês de encerrar",d:"Feche ciclos, perdoe, doe e solte. O que você encerra com gratidão abre espaço para o novo entrar.",a:"Encerre uma pendência antiga e agradeça o que ela ensinou."}};
+function mesHtml(m,dom,detalhe){
+ var pm=reduzir(m+2027+dom),tema=TEMAS[pm];
+ var h='<div class="month"><h3>'+MESES[m-1]+'</h3><p><span class="tag care">Mês pessoal '+pm+'</span> <b>'+tema.t+'</b></p><p>'+tema.d+'</p>';
+ h+='<p><span class="tag money">Dinheiro</span>'+lista(diasDoMes(m,dom,8))+'</p>';
+ h+='<p><span class="tag love">Amor</span>'+lista(diasDoMes(m,dom,2))+'</p>';
+ if(detalhe){
+  h+='<p><span class="tag start">Começar</span>'+lista(diasDoMes(m,dom,1))+'</p>';
+  h+='<p><span class="tag care">Cuidar</span>'+lista(diasDoMes(m,dom,6))+'</p>';
+  h+='<p><span class="tag end">Encerrar</span>'+lista(diasDoMes(m,dom,9))+'</p>';
+  h+='<p><b>Ação do mês:</b> '+tema.a+'</p>';
+ }
+ return h+'</div>';
+}
+
+
+function gerar(nome){
+ var ls=letras(nome),dom=dominante(ls),p=primeiro(nome);
+ var meses="";
+ for(var m=1;m<=12;m++){meses+=mesHtml(m,dom.num,true)}
+ var html=""
+ +'<section class="card cover"><div class="kicker">Mapa Completo de 2027</div><h1>Seu ano inteiro, <em>'+esc(p)+'</em></h1><div class="name">'+esc(nome)+'</div><p>Seu número que mais se repete é o</p><div class="bignum">'+dom.num+'</div><div class="letters">'+letrasHtml(ls,dom.num)+'</div><p>Os 12 meses abaixo foram calculados desse número, mês a mês.</p></section>'
+ +'<section class="card"><div class="kicker">Como usar</div><h2>Leia o mês antes de o mês chegar</h2><p>No último dia de cada mês, leia o tema do mês seguinte e marque no seu calendário os dias de dinheiro e de amor. Nos dias de dinheiro, faça uma ação concreta: cobre, negocie, ofereça, anuncie ou organize suas contas. Nos dias de amor, cuide de você, converse, saia e permita ser vista e escolhida.</p><p><span class="tag start">Começar</span> iniciar, pedir, vender e decidir.</p><p><span class="tag care">Cuidar</span> organizar, cuidar da casa, do corpo e do que é seu.</p><p><span class="tag end">Encerrar</span> fechar ciclos, perdoar, cancelar e soltar.</p></section>'
+ +'<section class="card"><div class="kicker">Os 12 meses</div><h2>Seu 2027 mês a mês</h2><div class="grid">'+meses+'</div></section>'
+ +'<section class="card"><div class="kicker">Fechamento</div><h2>O ano responde a quem se move</h2><p>'+esc(p)+', mapa nenhum faz o ano por você. Ele mostra a porta certa e o dia certo. Quem atravessa é você, um mês de cada vez.</p><div class="callout"><p>Imprima este mapa, deixe na gaveta da cozinha e confira no começo de cada mês. Constância pequena vence empolgação grande.</p></div></section>'
+ +botaoPdf("Baixar ou imprimir meu ano completo em PDF")
+ +'<p class="foot">Mapa Completo de 2027, feito para '+esc(nome)+'.</p>';
+ mostrar(html);
+}
+document.getElementById("gerar").addEventListener("click",function(){
+ var nome=document.getElementById("nome").value.trim().replace(/\s+/g," ");
+ if(nome.length<3||nome.indexOf(" ")<0){document.getElementById("err").textContent="Digite seu nome e sobrenome, do jeito que você assina.";return}
+ gerar(nome);
+});
+var q=new URLSearchParams(location.search);
+if(q.get("nome")){gerar(q.get("nome"))}
+
+</script>
+</body>
+</html>
