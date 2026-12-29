@@ -1392,7 +1392,11 @@ function startCountdown(){
 
 /* sequência montada para ela */
 var sequence = [], offsets = [], DURATION = 312, domNumber = 1;
-var REVEAL_SEG = "oferta", REVEAL_AT = 36.16, PRICE_AT = 47.27;
+/* Delay da página: botão de compra e oferta inteira ficam escondidos
+   até o pitch revelar o preço na narração (47.27s do trecho oferta:
+   "O seu mapa inteiro, com os três presentes, sai por quarenta e
+   sete reais"). Antes disso, rolar pra baixo não mostra nada. */
+var REVEAL_SEG = "oferta", PRICE_AT = 47.27, REVEAL_AT = PRICE_AT;
 function buildSequence(){
   domNumber = dominantNumber(answers.nome);
   var assunto = ASSUNTO_MAP[answers.desafio] || ASSUNTO_MAP["Finanças"];
@@ -1414,6 +1418,10 @@ function buildSequence(){
   renderStones($("#stonesNumero"), answers.nome, domNumber);
   buildCalendar();
   populateOffer();
+  revealed = false;
+  $("#buyZone").classList.remove("on");
+  $("#offer").classList.remove("on");
+  $("#soundHint").style.display = "";
   $("#fakeProgressFill").style.width = "0%";
   segIdx = 0; curTime = 0; lastCueKey = "";
   loadSegment(0, activeAudio, 0);
@@ -1639,7 +1647,7 @@ $("#watchBtn").addEventListener("click",function(){
   $("#playerName").textContent=answers.nome;
   $("#vslTitle").innerHTML=firstName()+", a leitura do seu nome está pronta";
   $("#ckName").value=answers.nome;
-  $("#offer").classList.add("on");
+  /* oferta e botão seguem escondidos: só abrem no pitch (renderPlayer) */
   populateOffer();
   startCountdown();
   if(!sequence.length)buildSequence();
