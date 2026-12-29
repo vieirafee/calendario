@@ -844,13 +844,13 @@ main{position:relative;z-index:1}
               <div class="seal-txt"><b>30</b><span>dias de garantia</span></div>
             </div>
             <div class="chip green" data-seg="oferta" data-at="61.06" data-until="71.08">Dinheiro de volta inteiro · sem pergunta · sem burocracia</div>
-            <div class="cta-chip" data-seg="oferta" data-at="71.08" data-until="88.51">👇 Quero meu mapa por R$ 47</div>
+            <div class="cta-chip" data-checkout role="button" style="cursor:pointer" data-seg="oferta" data-at="71.08" data-until="88.51">👇 Quero meu mapa por R$ 47</div>
             <div class="doors" data-seg="oferta" data-at="88.51">
               <div class="door bad"><b>🚪 Fechar a tela</b>Mais um ano carregando o mesmo peso</div>
               <div class="door good"><b>✦ Abrir o mapa</b>Ler o que o seu nome tenta te mostrar</div>
             </div>
             <div class="chip" data-seg="oferta" data-at="94.6" data-until="98.09">As suas letras já estão acesas ✦</div>
-            <div class="cta-chip" data-seg="oferta" data-at="98.09">👇 Quero meu mapa por R$ 47</div>
+            <div class="cta-chip" data-checkout role="button" style="cursor:pointer" data-seg="oferta" data-at="98.09">👇 Quero meu mapa por R$ 47</div>
           </div>
 
           <div class="caption-box"><span class="caption" id="caption">Toque em assistir para começar a sua análise.</span></div>
@@ -1055,32 +1055,6 @@ main{position:relative;z-index:1}
     </div>
   </section>
 </main>
-
-<!-- ================= CHECKOUT (placeholder) ================= -->
-<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Finalizar pedido">
-  <div class="modal-box">
-    <h3>Finalizar meu <em>Mapa</em></h3>
-    <p class="m-sub" id="checkoutSub">Confirme seus dados para receber o mapa em poucos minutos.</p>
-    <div class="order-line"><span><b>Mapa As Letras que Pesam</b></span><span>R$ 47,00</span></div>
-    <div class="order-line"><span>Presente · Calendário 2027 em PDF</span><span class="free">Grátis</span></div>
-    <div class="order-line"><span>Presente · Guia dos números que faltam</span><span class="free">Grátis</span></div>
-    <div class="order-line"><span>Presente · Ritual de abertura do mês</span><span class="free">Grátis</span></div>
-    <div class="order-line grand"><span>Total hoje</span><b id="checkoutTotal">R$ 47</b></div>
-
-    <div class="field"><label for="ckName">Nome completo</label><input id="ckName" type="text" autocomplete="name" placeholder="Como você assina"></div>
-    <div class="field"><label for="ckEmail">E-mail para receber o mapa</label><input id="ckEmail" type="email" autocomplete="email" placeholder="seu@email.com"></div>
-    <div class="field"><label for="ckWhats">WhatsApp</label><input id="ckWhats" type="tel" autocomplete="tel" placeholder="(00) 00000-0000"></div>
-
-    <div class="pay-row" role="group" aria-label="Forma de pagamento">
-      <button class="pay-opt sel" data-pay="pix">Pix<small>R$ 47 uma vez só · aprovação imediata</small></button>
-      <button class="pay-opt" data-pay="card">Cartão<small>R$ 47 uma vez só</small></button>
-    </div>
-
-    <button class="cta" id="payBtn">Pagar R$ 47 no Pix →</button>
-    <div class="demo-note" id="demoNote" hidden><b>Checkout de demonstração:</b> esta página foi montada para comparação. Conecte aqui o seu link de checkout (Hotmart ou outro) para ativar as vendas. Nenhum pagamento foi feito.</div>
-    <button class="modal-close" id="modalClose">Voltar e continuar assistindo</button>
-  </div>
-</div>
 
 <script>
 (function(){
@@ -1700,8 +1674,8 @@ $("#watchBtn").addEventListener("click",function(){
   playVideo();
 });
 
-/* ============ checkout placeholder ============ */
-var modal=$("#checkoutModal");
+/* ============ checkout Wiapy ============ */
+var CHECKOUT_URL="https://pay.wiapy.com/6b342fc06b84b5c381f048d9";
 $$("[data-checkout]").forEach(function(b){
   b.addEventListener("click",function(){
     if(window.fbq){
@@ -1709,31 +1683,8 @@ $$("[data-checkout]").forEach(function(b){
       fbq('track', 'InitiateCheckout', {content_name: 'Mapa do Nome', value: 47.00, currency: 'BRL'});
     }
     pauseVideo();
-    $("#checkoutSub").textContent=firstName()
-      ? firstName()+", confirme seus dados para receber o mapa em poucos minutos."
-      : "Confirme seus dados para receber o mapa em poucos minutos.";
-    modal.classList.add("on");
-    document.body.style.overflow="hidden";
+    window.location.href=CHECKOUT_URL;
   });
-});
-function closeModal(){modal.classList.remove("on");document.body.style.overflow=""}
-$("#modalClose").addEventListener("click",closeModal);
-modal.addEventListener("click",function(e){if(e.target===modal)closeModal()});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
-
-var payMethod="pix";
-$$(".pay-opt").forEach(function(b){
-  b.addEventListener("click",function(){
-    $$(".pay-opt").forEach(function(x){x.classList.remove("sel")});
-    b.classList.add("sel");
-    payMethod=b.dataset.pay;
-    $("#payBtn").textContent=payMethod==="pix"?"Pagar R$ 47 no Pix →":"Pagar R$ 47 no cartão →";
-    $("#checkoutTotal").textContent="R$ 47";
-  });
-});
-$("#payBtn").addEventListener("click",function(){
-  $("#demoNote").hidden=false;
-  $("#demoNote").scrollIntoView({behavior:"smooth",block:"nearest"});
 });
 
 showStep(0);
