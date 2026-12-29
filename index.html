@@ -1,495 +1,1686 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Calendário de Pedidos — Confeiteira Lucrativa</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Mapa do Nome: Quiz e VSL Express</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600;700&display=swap');
 :root{
-  --cacau:#3D1F0E;--cacau-m:#6B3A22;--rose:#C9886A;--nude:#F2E8DF;
-  --nude2:#E8D5C4;--gold:#C4924A;--white:#FDFAF7;--text:#2C1810;
-  --text2:#7A5C4A;--shadow:rgba(61,31,14,.1);
-  --s-novo:#4F46E5;--s-novo-bg:#EEF2FF;
-  --s-confirmado:#C2410C;--s-confirmado-bg:#FFF7ED;
-  --s-producao:#92400E;--s-producao-bg:#FEF3C7;
-  --s-pronto:#065F46;--s-pronto-bg:#D1FAE5;
-  --s-entregue:#166534;--s-entregue-bg:#F0FDF4;
-  --s-cancelado:#991B1B;--s-cancelado-bg:#FEF2F2;
+  --bg:#05070f; --bg2:#0a0f22; --panel:#0d1329; --panel2:#111a38;
+  --gold:#c9a24b; --gold2:#e8c877; --gold3:#f5e3b0;
+  --ink:#f4efe3; --muted:#a9aec4; --faint:#6f7590;
+  --line:rgba(201,162,75,.28); --line2:rgba(255,255,255,.09);
+  --green:#2fbf71; --green2:#27a35f; --red:#e05252;
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"Manrope",system-ui,-apple-system,sans-serif;
 }
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Inter',sans-serif;background:var(--nude);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans);background:var(--bg);color:var(--ink);
+  min-height:100dvh;-webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  overflow-x:hidden;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;-webkit-tap-highlight-color:transparent}
+a,summary,input{-webkit-tap-highlight-color:transparent}
+input{font-family:inherit}
+::selection{background:var(--gold);color:#14100a}
 
-/* TOPBAR */
-.topbar{background:var(--cacau);padding:16px 16px 14px;box-shadow:0 2px 12px rgba(61,31,14,.35);flex-shrink:0}
-.logo{font-family:'Playfair Display',serif;font-size:17px;color:var(--nude)}
-.logo span{color:var(--gold)}
-.topbar-sub{font-size:12px;color:rgba(253,250,247,.5);margin-top:3px}
+/* ---------- ambient background ---------- */
+.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:
+    radial-gradient(900px 520px at 50% -10%,rgba(201,162,75,.16),transparent 60%),
+    radial-gradient(700px 500px at 85% 110%,rgba(38,52,110,.35),transparent 60%),
+    radial-gradient(600px 420px at 8% 90%,rgba(201,162,75,.07),transparent 60%),
+    linear-gradient(180deg,var(--bg2),var(--bg) 55%,#03040a);}
+.ambient::before{content:"";position:absolute;inset:0;opacity:.5;
+  background-image:radial-gradient(rgba(245,227,176,.55) 1px,transparent 1.4px),
+                   radial-gradient(rgba(255,255,255,.35) 1px,transparent 1.3px);
+  background-size:130px 130px,210px 210px;background-position:0 0,60px 90px;}
+.ring-deco{position:absolute;border:1px solid rgba(201,162,75,.14);border-radius:50%}
+.ring-deco.r1{width:640px;height:640px;left:50%;top:-330px;transform:translateX(-50%)}
+.ring-deco.r2{width:440px;height:440px;left:50%;top:-230px;transform:translateX(-50%);border-color:rgba(201,162,75,.2)}
+main{position:relative;z-index:1}
 
-/* MÊS NAV */
-.mes-nav{background:var(--white);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 4px var(--shadow);flex-shrink:0}
-.mes-btn{background:var(--nude);border:none;width:36px;height:36px;border-radius:10px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--cacau);transition:all .2s}
-.mes-btn:active{background:var(--nude2)}
-.mes-label{font-family:'Playfair Display',serif;font-size:18px;color:var(--cacau);font-weight:700}
+/* ---------- quiz shell ---------- */
+.quiz-wrap{max-width:620px;margin:0 auto;padding:18px 20px 48px;min-height:100dvh;display:flex;flex-direction:column}
+.quiz-top{display:flex;align-items:center;gap:14px;padding:6px 0 18px}
+.back-btn{width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid var(--line2);
+  display:grid;place-items:center;color:var(--gold2);font-size:18px;transition:.2s;background:rgba(255,255,255,.03)}
+.back-btn:hover{border-color:var(--gold);background:rgba(201,162,75,.1)}
+.back-btn[disabled]{opacity:.32;pointer-events:none}
+.segments{display:flex;gap:5px;flex:1}
+.segments span{height:4px;flex:1;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden;position:relative}
+.segments span::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--gold),var(--gold2));
+  transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.segments span.done::after{transform:scaleX(1)}
+.segments span.now::after{transform:scaleX(.55)}
+.step-count{font-size:12px;font-weight:700;color:var(--faint);letter-spacing:.08em;white-space:nowrap}
 
-/* LEGENDA */
-.legenda{display:flex;gap:8px;padding:10px 16px;overflow-x:auto;scrollbar-width:none;flex-shrink:0;background:var(--white);border-bottom:1px solid var(--nude)}
-.legenda::-webkit-scrollbar{display:none}
-.leg-item{display:flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0}
-.leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-.leg-label{font-size:11px;color:var(--text2);font-weight:500}
+.brand{text-align:center;margin:8px 0 4px}
+.brand .mark{font-family:var(--serif);font-size:15px;letter-spacing:.42em;color:var(--gold2);text-transform:uppercase;padding-left:.42em}
+.brand .rule{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:10px;color:var(--gold)}
+.brand .rule::before,.brand .rule::after{content:"";height:1px;width:52px;background:linear-gradient(90deg,transparent,var(--line))}
+.brand .rule::after{background:linear-gradient(90deg,var(--line),transparent)}
+.brand .rule i{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);display:block}
 
-/* CALENDÁRIO */
-.cal-wrap{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 100px}
+.step{display:none;animation:stepIn .45s ease both}
+.step.active{display:block}
+@keyframes stepIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.step h1{font-family:var(--serif);font-weight:700;font-size:clamp(27px,6.4vw,38px);line-height:1.16;text-align:center;margin:22px 0 10px}
+.step h1 em{font-style:italic;color:var(--gold2)}
+.step .sub{text-align:center;color:var(--muted);font-size:15px;line-height:1.55;max-width:460px;margin:0 auto 26px}
+.step .sub b{color:var(--gold3);font-weight:700}
 
-.dias-semana{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:3px}
-.dia-sem{text-align:center;font-size:10px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.3px;padding:4px 0}
+.grid{display:grid;gap:10px}
+.grid.letters{grid-template-columns:repeat(5,1fr)}
+.grid.months{grid-template-columns:repeat(3,1fr)}
+.grid.days{grid-template-columns:repeat(6,1fr)}
+.grid.decades{grid-template-columns:repeat(2,1fr)}
+.grid.years{grid-template-columns:repeat(2,1fr)}
+.opt{min-height:56px;border:1px solid var(--line2);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));
+  font-size:17px;font-weight:700;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:border-color .18s,background .18s,transform .12s;padding:10px 8px;text-align:center}
+.opt:hover{border-color:rgba(201,162,75,.65);background:rgba(201,162,75,.08)}
+.opt:active{transform:scale(.97)}
+.opt.sel{border-color:var(--gold);background:rgba(201,162,75,.18);color:var(--gold3);box-shadow:0 0 0 1px var(--gold) inset,0 8px 24px rgba(201,162,75,.15)}
+.grid.letters .opt{font-family:var(--serif);font-size:22px;min-height:60px}
+.grid.days .opt{min-height:52px;font-size:16px}
+.grid.decades .opt,.grid.years .opt{min-height:60px;font-size:18px}
+.opt small{display:block;font-size:11px;font-weight:600;color:var(--faint);letter-spacing:.04em}
 
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.sex-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sex-card{border:1px solid var(--line2);border-radius:20px;overflow:hidden;background:linear-gradient(180deg,var(--panel2),var(--panel));
+  padding:0;text-align:center;transition:border-color .18s,transform .12s}
+.sex-card:hover{border-color:rgba(201,162,75,.65)}
+.sex-card:active{transform:scale(.98)}
+.sex-card.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.sex-art{height:210px;display:block;overflow:hidden;background:#0a0f22}
+.sex-art img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.sex-card .lbl{display:block;padding:16px 8px 18px;font-family:var(--serif);font-size:21px;font-weight:700}
+.sex-card .lbl small{display:block;font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:600;margin-top:3px}
 
-.dia-cell{background:var(--white);border-radius:10px;min-height:72px;padding:6px 5px;box-shadow:0 1px 3px var(--shadow);cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
-.dia-cell:active{transform:scale(.97)}
-.dia-cell.outro-mes{background:rgba(253,250,247,.5);opacity:.5}
-.dia-cell.hoje{box-shadow:0 0 0 2px var(--rose)}
-.dia-cell.tem-pedidos{background:var(--white)}
+.list-opts{display:grid;gap:12px}
+.list-opt{display:flex;align-items:center;gap:16px;text-align:left;padding:18px;border:1px solid var(--line2);border-radius:16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));transition:border-color .18s,background .18s,transform .12s;width:100%}
+.list-opt:hover{border-color:rgba(201,162,75,.65);background:rgba(201,162,75,.07)}
+.list-opt:active{transform:scale(.99)}
+.list-opt.sel{border-color:var(--gold);background:rgba(201,162,75,.16);box-shadow:0 0 0 1px var(--gold) inset}
+.list-opt .ico{width:48px;height:48px;flex:0 0 48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;
+  font-size:21px;color:var(--gold2);background:rgba(201,162,75,.08)}
+.list-opt .tt{font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.2}
+.list-opt .ds{color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:3px}
+.list-opt .arr{margin-left:auto;color:var(--gold);font-size:20px;flex:0 0 auto}
 
-.dia-num{font-size:12px;font-weight:700;color:var(--cacau);margin-bottom:4px;line-height:1}
-.dia-cell.outro-mes .dia-num{color:var(--nude2)}
-.dia-cell.hoje .dia-num{color:var(--rose)}
+.name-form{max-width:480px;margin:0 auto}
+.name-input{width:100%;padding:19px 20px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:var(--ink);font-size:19px;font-weight:600;text-align:center;outline:none;transition:.2s}
+.name-input::placeholder{color:var(--faint);font-weight:500}
+.name-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,75,.18);background:rgba(201,162,75,.05)}
+.name-err{color:#f08a8a;font-size:13.5px;text-align:center;margin-top:10px;min-height:18px;font-weight:600}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:19px 24px;border-radius:16px;
+  background:linear-gradient(180deg,#38d47f,var(--green2));color:#fff;font-size:18px;font-weight:800;letter-spacing:.01em;
+  box-shadow:0 14px 34px rgba(47,191,113,.32),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .12s,filter .15s;text-align:center}
+.cta:hover{filter:brightness(1.06)}
+.cta:active{transform:scale(.985)}
+.cta.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1c1505;box-shadow:0 14px 34px rgba(201,162,75,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+.privacy{text-align:center;color:var(--faint);font-size:12.5px;margin-top:14px;line-height:1.5}
+.quiz-foot{margin-top:auto;padding-top:34px;text-align:center;color:var(--faint);font-size:12px;line-height:1.6}
 
-.pedido-chip{border-radius:4px;padding:2px 5px;font-size:9px;font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-.mais-badge{font-size:9px;color:var(--text2);font-weight:600;margin-top:2px}
+/* ---------- loading / analysis ---------- */
+.loading-wrap{max-width:560px;margin:0 auto;padding:26px 20px 50px;text-align:center;display:none}
+.loading-wrap.active{display:block;animation:stepIn .45s ease both}
+.orb{width:146px;height:146px;margin:18px auto 4px;position:relative;display:grid;place-items:center}
+.orb svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.orb .track{fill:none;stroke:rgba(255,255,255,.1);stroke-width:5}
+.orb .prog{fill:none;stroke:url(#goldGrad);stroke-width:5;stroke-linecap:round;stroke-dasharray:465;stroke-dashoffset:465;transition:stroke-dashoffset .3s linear}
+.orb .pct{font-family:var(--serif);font-size:40px;font-weight:700;color:var(--gold3)}
+.orb .pct small{font-size:18px;color:var(--gold)}
+.loading-wrap h2{font-family:var(--serif);font-size:clamp(25px,6vw,34px);line-height:1.2;margin:14px 0 8px}
+.loading-wrap h2 em{color:var(--gold2);font-style:italic}
+.loading-name{font-family:var(--serif);font-style:italic;color:var(--gold2);font-size:19px;min-height:26px}
+.checks{max-width:420px;margin:20px auto 0;text-align:left;display:grid;gap:5px}
+.checks li{list-style:none;display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;color:var(--faint);
+  font-size:15px;font-weight:600;transition:.35s;border:1px solid transparent}
+.checks li .dot{width:24px;height:24px;flex:0 0 24px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:13px;color:transparent;transition:.3s}
+.checks li.doing{color:var(--ink);background:rgba(201,162,75,.06);border-color:var(--line2)}
+.checks li.doing .dot{border-color:var(--gold);color:var(--gold2);animation:pulse 1s infinite}
+.checks li.done{color:var(--muted)}
+.checks li.done .dot{background:var(--gold);border-color:var(--gold);color:#1c1505;font-weight:800;animation:none}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(201,162,75,.35)}50%{box-shadow:0 0 0 7px rgba(201,162,75,0)}}
+.letter-strip{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:16px;min-height:44px}
+.letter-strip .lt{width:38px;padding:6px 0 5px;border:1px solid var(--line2);border-radius:9px;background:rgba(255,255,255,.03);
+  font-family:var(--serif);font-weight:700;font-size:17px;color:var(--ink);opacity:0;transform:translateY(8px);transition:.4s}
+.letter-strip .lt small{display:block;font-family:var(--sans);font-size:10px;color:var(--gold);font-weight:800}
+.letter-strip .lt.on{opacity:1;transform:none}
+.letter-strip .lt.trava{border-color:rgba(224,82,82,.55);background:rgba(224,82,82,.1)}
+.letter-strip .lt.trava small{color:#f08a8a}
+.loading-done{display:none;margin-top:30px}
+.loading-done.on{display:block;animation:stepIn .5s ease both}
+.loading-done p{color:var(--muted);font-size:15px;line-height:1.6;margin-bottom:18px}
+.loading-done p b{color:var(--gold3)}
 
-/* STATUS CORES */
-.chip-novo{background:var(--s-novo-bg);color:var(--s-novo)}
-.chip-confirmado{background:var(--s-confirmado-bg);color:var(--s-confirmado)}
-.chip-producao{background:var(--s-producao-bg);color:var(--s-producao)}
-.chip-pronto{background:var(--s-pronto-bg);color:var(--s-pronto)}
-.chip-entregue{background:var(--s-entregue-bg);color:var(--s-entregue)}
-.chip-cancelado{background:var(--s-cancelado-bg);color:var(--s-cancelado)}
+/* ---------- VSL ---------- */
+.vsl-screen{display:none;background:#000;min-height:100dvh}
+.vsl-screen.active{display:block}
+.vsl-inner{max-width:1100px;margin:0 auto;padding:22px 16px 70px}
+.vsl-head{text-align:center;max-width:640px;margin:0 auto 18px}
+.vsl-head .over{font-size:12px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.vsl-head h2{font-family:var(--serif);font-size:clamp(24px,5.4vw,36px);line-height:1.2;margin-top:10px}
+.vsl-head h2 em{color:var(--gold2);font-style:italic}
+.vsl-head p{color:var(--muted);font-size:14.5px;margin-top:9px;line-height:1.55}
+@media(max-width:560px){.vsl-head p{display:none}.vsl-head{margin-bottom:12px}.vsl-inner{padding-top:16px}}
+.player-col{max-width:430px;margin:0 auto}
+.player{position:relative;aspect-ratio:9/16;max-height:min(78dvh,760px);width:100%;margin:0 auto;border-radius:22px;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% 0%,#16204a 0%,#0a0f22 52%,#04050c 100%);
+  border:1px solid rgba(201,162,75,.35);box-shadow:0 30px 80px rgba(0,0,0,.75),0 0 60px rgba(201,162,75,.1)}
+@media(min-width:760px){.player{max-height:80dvh}}
+.scene{position:absolute;inset:0;padding:64px 26px 150px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity .6s ease}
+.scene.on{opacity:1}
+.scene .kicker{font-size:11px;font-weight:800;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.scene h3{font-family:var(--serif);font-size:clamp(26px,7vw,34px);line-height:1.18;font-weight:700}
+.scene h3 em{color:var(--gold2);font-style:italic}
+.scene .big-num{font-family:var(--serif);font-size:clamp(44px,13vw,64px);font-weight:800;color:var(--gold3);line-height:1;margin:14px 0 4px;
+  text-shadow:0 0 34px rgba(201,162,75,.45)}
+.scene .scene-sub{color:var(--muted);font-size:15px;line-height:1.55;margin-top:12px;max-width:320px}
+.scene .scene-sub b{color:var(--gold3)}
+.player-name{position:absolute;top:0;left:0;right:0;padding:16px 18px 26px;text-align:center;z-index:5;
+  background:linear-gradient(180deg,rgba(0,0,0,.72),transparent)}
+.player-name .pn-label{font-size:10.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.player-name .pn-name{font-family:var(--serif);font-style:italic;font-size:21px;color:#fff;margin-top:3px;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.name-letters{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:20px 0 4px;max-width:340px}
+.name-letters .lt{width:34px;padding:5px 0 4px;border:1px solid var(--line);border-radius:8px;background:rgba(0,0,0,.35);
+  font-family:var(--serif);font-weight:700;font-size:16px}
+.name-letters .lt small{display:block;font-family:var(--sans);font-size:9.5px;color:var(--gold);font-weight:800}
+.name-letters .lt.trava{border-color:rgba(224,82,82,.7);background:rgba(224,82,82,.16);animation:travaGlow 1.6s ease-in-out infinite}
+.name-letters .lt.trava small{color:#ff9c9c}
+@keyframes travaGlow{0%,100%{box-shadow:0 0 0 rgba(224,82,82,0)}50%{box-shadow:0 0 16px rgba(224,82,82,.5)}}
+.lock-badge{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:9px 16px;border-radius:99px;
+  border:1px solid rgba(224,82,82,.5);background:rgba(224,82,82,.12);color:#ffb3b3;font-size:13px;font-weight:800;letter-spacing:.04em}
+.key-svg{width:150px;height:auto;margin:6px 0 2px;filter:drop-shadow(0 10px 26px rgba(201,162,75,.35))}
+.float-anim{animation:floaty 3.4s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+.timeline-7390{display:flex;gap:10px;margin-top:22px;width:100%;max-width:340px}
+.timeline-7390 .tl{flex:1;border:1px solid var(--line);border-radius:14px;padding:14px 6px;background:rgba(0,0,0,.35)}
+.timeline-7390 .tl b{font-family:var(--serif);font-size:26px;color:var(--gold3);display:block}
+.timeline-7390 .tl span{font-size:11px;color:var(--muted);font-weight:700;line-height:1.35;display:block;margin-top:3px}
+.testi-mini{display:grid;gap:9px;width:100%;max-width:340px;margin-top:18px;text-align:left}
+.testi-mini .tm{border:1px solid var(--line2);border-radius:13px;padding:11px 14px;background:rgba(0,0,0,.4);font-size:13.5px;line-height:1.45;color:var(--muted)}
+.testi-mini .tm b{color:var(--ink)}
+.testi-mini .tm .val{color:var(--gold3);font-weight:800}
+.stack-mini{width:100%;max-width:340px;margin-top:16px;text-align:left;display:grid;gap:7px}
+.stack-mini .sm{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--muted);
+  border-bottom:1px dashed rgba(255,255,255,.12);padding-bottom:7px}
+.stack-mini .sm b{color:var(--ink);font-weight:700}
+.stack-mini .sm .v{color:var(--faint);text-decoration:line-through;white-space:nowrap;font-weight:700}
+.price-reveal{margin-top:18px;opacity:0;transform:scale(.92);transition:.55s cubic-bezier(.2,1.4,.4,1)}
+.price-reveal.on{opacity:1;transform:none}
+.price-reveal .from{color:var(--faint);font-size:14px;font-weight:700}
+.price-reveal .from s{color:#f08a8a}
+.price-reveal .now{font-family:var(--serif);font-size:58px;font-weight:800;color:var(--gold3);line-height:1.05;text-shadow:0 0 40px rgba(201,162,75,.5)}
+.price-reveal .now small{font-size:24px;color:var(--gold)}
+.price-reveal .inst{color:var(--muted);font-size:14px;font-weight:700;margin-top:4px}
+.seal{width:118px;height:118px;margin:4px auto 2px;position:relative;display:grid;place-items:center}
+.seal svg{position:absolute;inset:0;width:100%;height:100%}
+.seal .seal-txt{text-align:center;font-family:var(--serif)}
+.seal .seal-txt b{font-size:32px;color:var(--gold3);display:block;line-height:1}
+.seal .seal-txt span{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:800;font-family:var(--sans)}
+.doors{display:flex;gap:12px;width:100%;max-width:340px;margin-top:20px}
+.door{flex:1;border-radius:14px;padding:16px 10px;font-size:13px;font-weight:700;line-height:1.45}
+.door.bad{border:1px solid rgba(224,82,82,.45);background:rgba(224,82,82,.08);color:#ffb3b3}
+.door.good{border:1px solid rgba(47,191,113,.5);background:rgba(47,191,113,.1);color:#a9ecca}
+.door b{display:block;font-family:var(--serif);font-size:17px;margin-bottom:4px;color:#fff}
 
-/* RESUMO MÊS */
-.resumo-card{background:var(--cacau);border-radius:16px;padding:16px;margin:12px 0;position:relative;overflow:hidden}
-.resumo-card::after{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:rgba(196,146,74,.15);border-radius:50%}
-.resumo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.res-item{background:rgba(255,255,255,.08);border-radius:10px;padding:10px 8px;text-align:center}
-.res-label{font-size:9px;color:rgba(253,250,247,.5);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
-.res-value{font-size:18px;font-weight:700;color:var(--white)}
+/* ---------- VSL cinematográfica: imagens em tela cheia ---------- */
+.bg-layer{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none;overflow:hidden}
+.bg-layer.on{opacity:1}
+.bg-layer img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.03)}
+.bg-layer.on img{animation:kenburns 42s ease-in-out infinite alternate}
+.bg-layer[data-bg="1"] img{object-position:50% 42%}
+.bg-layer[data-bg="3"] img{object-position:50% 55%}
+.bg-layer[data-bg="4"] img{object-position:50% 40%}
+.bg-layer[data-bg="5"] img{filter:brightness(1.12) saturate(1.15)}
+.bg-layer[data-bg="6"] img{filter:blur(7px) brightness(.5) saturate(1.1);transform:scale(1.12)}
+.bg-layer[data-bg="6"].on img{animation:kenburnsBlur 42s ease-in-out infinite alternate}
+.bg-layer[data-bg="7"] img{filter:brightness(1.18) saturate(1.2) sepia(.18)}
+@keyframes kenburns{from{transform:scale(1.03) translateY(0)}to{transform:scale(1.16) translateY(-2.5%)}}
+@keyframes kenburnsBlur{from{transform:scale(1.12)}to{transform:scale(1.24) translateY(-2%)}}
+.player-shade{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(2,3,8,.62) 0%,rgba(2,3,8,.08) 26%,rgba(2,3,8,0) 48%,rgba(2,3,8,.38) 72%,rgba(2,3,8,.88) 100%)}
+.scene{z-index:3;padding:96px 22px 132px;justify-content:flex-start;transition:opacity .55s ease}
+.scene .kicker{margin-bottom:8px;text-shadow:0 2px 12px #000}
+.impact{font-family:var(--sans);font-weight:800;font-size:clamp(30px,8.6vw,42px);line-height:1.06;letter-spacing:.01em;
+  text-transform:uppercase;color:#fff;text-shadow:0 3px 22px rgba(0,0,0,.9),0 1px 4px rgba(0,0,0,.9)}
+.impact em{font-style:normal;color:var(--gold2)}
+.impact .red{color:#ff8f8f}
+.scene .scene-sub{color:#e9e4d4;text-shadow:0 2px 12px rgba(0,0,0,.95);font-weight:600}
+[data-at]{opacity:0;transform:translateY(16px) scale(.97);transition:opacity .5s ease,transform .55s cubic-bezier(.2,1.3,.4,1);pointer-events:none}
+[data-at].in{opacity:1;transform:none}
+.head-swap{position:relative;width:100%}
+.head-swap .impact{position:absolute;left:0;right:0;top:0}
+.head-swap .impact:first-child{position:relative}
+.chip{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:10px 18px;border-radius:99px;
+  background:rgba(2,3,8,.72);border:1px solid var(--line);color:var(--gold3);font-weight:800;font-size:14.5px;
+  letter-spacing:.03em;text-shadow:none;backdrop-filter:blur(3px)}
+.chip.red{border-color:rgba(224,82,82,.6);color:#ffb3b3}
+.chip.green{border-color:rgba(47,191,113,.6);color:#a9ecca}
+.scene .name-letters{margin-top:22px}
+.scene .name-letters .lt{background:rgba(2,3,8,.72);backdrop-filter:blur(3px)}
+.scene .lock-badge{background:rgba(60,8,8,.78);backdrop-filter:blur(3px)}
+.big-stat{margin-top:18px;font-family:var(--serif);font-weight:800;font-size:clamp(40px,12vw,58px);color:#fff;line-height:1;
+  text-shadow:0 4px 30px rgba(0,0,0,.95)}
+.big-stat small{display:block;font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);margin-top:8px}
+.name-transform{margin-top:20px;width:100%;max-width:350px;border:1px solid var(--line);border-radius:18px;
+  background:rgba(2,3,8,.78);backdrop-filter:blur(5px);padding:18px 16px}
+.name-transform .nt-old{font-family:var(--serif);font-size:21px;color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(224,82,82,.8)}
+.name-transform .nt-arrow{color:var(--gold);font-size:20px;margin:5px 0}
+.name-transform .nt-new{font-family:var(--serif);font-size:33px;font-weight:800;color:var(--gold3);line-height:1.1;
+  text-shadow:0 0 26px rgba(201,162,75,.55)}
+.result-chips{display:grid;gap:9px;margin-top:16px;width:100%;max-width:350px}
+.result-chips .chip{margin-top:0;justify-content:center;font-size:15px;padding:12px 14px}
+.scene .testi-mini{margin-top:16px;gap:8px}
+.scene .testi-mini .tm{background:rgba(2,3,8,.8);backdrop-filter:blur(4px);color:#ddd6c4;border-color:rgba(201,162,75,.35)}
+.scene .timeline-7390{margin-top:16px}
+.scene .timeline-7390 .tl{background:rgba(2,3,8,.8);backdrop-filter:blur(4px)}
+.scene .timeline-7390 .tl b{font-size:34px}
+.product-card{margin-top:16px;width:100%;max-width:356px;border:1px solid var(--gold);border-radius:20px;
+  background:linear-gradient(180deg,rgba(16,23,54,.94),rgba(6,8,20,.96));padding:18px 18px 14px;
+  box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 44px rgba(201,162,75,.22);text-align:left}
+.product-card .pc-tag{text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.product-card .pc-title{font-family:var(--serif);font-size:25px;font-weight:800;text-align:center;color:var(--gold3);line-height:1.15;margin-top:5px}
+.product-card .pc-sub{text-align:center;color:var(--muted);font-size:12.5px;font-weight:700;margin-top:5px}
+.product-card .stack-mini{margin-top:13px;max-width:none}
+.product-card .price-reveal{text-align:center;margin-top:12px}
+.product-card .price-reveal .now{font-size:54px}
+.scene .seal{margin-top:14px;width:132px;height:132px}
+.scene .seal .seal-txt b{font-size:40px}
+.scene .doors{margin-top:18px}
+.scene .door{backdrop-filter:blur(4px);padding:20px 12px}
+.scene .door.good{box-shadow:0 0 34px rgba(47,191,113,.35)}
+.cta-chip{margin-top:18px;padding:15px 26px;border-radius:99px;background:linear-gradient(180deg,#38d47f,var(--green2));
+  color:#fff;font-weight:800;font-size:17px;letter-spacing:.03em;box-shadow:0 14px 40px rgba(47,191,113,.55)}
+.cta-chip.in{animation:ctaPulse 1.5s ease-in-out infinite}
+.player-name{z-index:5}
+.caption .hl{color:var(--gold2)}
+.play-overlay{background:rgba(2,3,8,.34);z-index:8}
+[data-at].gone{display:none!important}
+.scene[data-scene="5"] .impact,.scene[data-scene="6"] .impact,.scene[data-scene="4"] .impact{font-size:clamp(27px,7.6vw,36px)}
+.scene[data-scene="6"]{padding-top:82px}
+.scene .testi-mini .tm{padding:9px 13px;font-size:13px;line-height:1.4}
+.scene .name-letters{margin-top:16px}
+.name-transform{padding:14px 16px;margin-top:16px}
+.name-transform .nt-new{font-size:29px}
+.result-chips{gap:7px;margin-top:12px}
+.result-chips .chip{padding:10px 12px;font-size:13.5px}
+.product-card{padding:15px 16px 12px;margin-top:12px}
+.product-card .pc-title{font-size:23px}
+.product-card .pc-title br{display:none}
+.product-card .stack-mini{gap:5px;margin-top:10px}
+.product-card .stack-mini .sm{font-size:12.5px;padding-bottom:5px}
+.product-card .price-reveal{margin-top:9px}
+.product-card .price-reveal .now{font-size:46px}
+.chip{font-size:13.5px;padding:9px 15px}
+.head-swap{min-height:84px}
+.scene[data-scene="6"] .head-swap{min-height:38px}
+.scene[data-scene="6"] .impact{font-size:clamp(21px,6.2vw,28px);white-space:nowrap}
+.scene .seal{background:radial-gradient(circle,rgba(2,3,8,.6) 0%,rgba(2,3,8,.25) 62%,transparent 72%);border-radius:50%}
+@media(max-height:700px){
+  .scene{padding-top:84px;padding-bottom:124px}
+  .impact{font-size:clamp(26px,8vw,36px)}
+}
 
-/* BOTÃO ADD */
-.fab{position:fixed;bottom:20px;right:16px;width:52px;height:52px;background:var(--rose);border:none;border-radius:16px;font-size:24px;color:var(--white);cursor:pointer;box-shadow:0 4px 16px rgba(201,136,106,.5);z-index:100;display:flex;align-items:center;justify-content:center;transition:all .2s}
-.fab:active{transform:scale(.93)}
+/* legenda + player formato Tynk: so play/pause ao tocar no player.
+   Sem barra original, sem avancar, voltar, arrastar, velocidade ou tempo.
+   A unica barra e a falsa, fina e dourada, colada no rodape do player,
+   sem clique nem arrasto, que avanca rapido no comeco e desacelera. */
+/* Legenda: um unico elemento em caixa propria, fundo preto solido e
+   opaco, troca de texto instantanea. Nada de inline com fundo por
+   linha, que pintava o fundo da segunda linha sobre a primeira. */
+.caption-box{position:absolute;bottom:24px;left:10px;right:10px;z-index:6;text-align:center;pointer-events:none}
+.caption{display:inline-block;max-width:100%;color:#fff;background:#000;
+  padding:9px 14px;border-radius:10px;
+  font-size:clamp(15px,4.6vw,19px);font-weight:800;line-height:1.35;
+  opacity:1;transition:none;animation:none}
+.player{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tap-toggle{position:absolute;inset:0;z-index:7;background:transparent;border-radius:inherit;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tap-toggle:focus-visible{outline:2px solid rgba(201,162,75,.85);outline-offset:-2px}
+.fake-progress{position:absolute;left:0;right:0;bottom:0;height:5px;z-index:10;pointer-events:none;
+  background:rgba(255,255,255,.16)}
+.fake-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold2),var(--gold3));
+  box-shadow:0 0 10px rgba(201,162,75,.75)}
+.play-overlay{position:absolute;inset:0;z-index:8;display:grid;place-items:center;background:rgba(2,3,8,.45);pointer-events:none;transition:opacity .3s}
+.play-overlay.hide{opacity:0;pointer-events:none}
+.play-circle{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1c1505;font-size:34px;padding-left:6px;
+  box-shadow:0 18px 50px rgba(201,162,75,.45);animation:pulse 1.8s infinite}
+.play-overlay .po-txt{position:absolute;margin-top:150px;font-weight:800;font-size:15px;letter-spacing:.06em;color:#fff;text-shadow:0 2px 12px #000}
+.end-overlay{position:absolute;inset:0;z-index:8;display:none;place-items:center;background:rgba(2,3,8,.62);text-align:center;padding:30px}
+.end-overlay.on{display:grid}
+.end-overlay h3{font-family:var(--serif);font-size:28px;margin-bottom:8px}
+.end-overlay p{color:var(--muted);font-size:14.5px;margin-bottom:20px;line-height:1.55}
+.end-overlay .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.end-overlay .row button{padding:14px 20px;border-radius:13px;font-weight:800;font-size:15px;min-height:48px}
+.btn-ghost{border:1px solid var(--line);color:var(--gold2);background:rgba(201,162,75,.08)}
+.btn-solid{background:linear-gradient(180deg,#38d47f,var(--green2));color:#fff}
 
-/* OVERLAY / SHEET */
-.overlay{display:none;position:fixed;inset:0;background:rgba(44,24,16,.65);z-index:200;align-items:flex-end;justify-content:center}
-.overlay.show{display:flex}
-.sheet{background:var(--white);border-radius:24px 24px 0 0;padding:20px 18px max(28px,env(safe-area-inset-bottom));width:100%;max-width:520px;max-height:88vh;overflow-y:auto;animation:slideUp .28s ease}
-@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
-.sheet-handle{width:36px;height:4px;background:var(--nude2);border-radius:2px;margin:0 auto 18px}
-.sheet-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--cacau);margin-bottom:16px}
+.buy-zone{max-width:430px;margin:20px auto 0;display:none}
+.buy-zone.on{display:block;animation:stepIn .55s ease both}
+.buy-zone .cta{font-size:19px;padding:21px 20px;animation:ctaPulse 1.7s ease-in-out infinite}
+@keyframes ctaPulse{0%,100%{box-shadow:0 14px 34px rgba(47,191,113,.32)}50%{box-shadow:0 14px 48px rgba(47,191,113,.6)}}
+.buy-note{text-align:center;color:var(--faint);font-size:12.5px;margin-top:12px;line-height:1.6}
+.buy-note b{color:var(--muted)}
+.sound-hint{text-align:center;color:var(--faint);font-size:12.5px;margin-top:14px}
+.sound-hint b{color:var(--gold2)}
 
-/* FIELDS */
-.field{margin-bottom:12px}
-.field label{display:block;font-size:12px;font-weight:500;color:var(--text2);margin-bottom:5px}
-.field input,.field select,.field textarea{width:100%;padding:11px 13px;border:1.5px solid var(--nude2);border-radius:11px;font-size:15px;font-family:'Inter',sans-serif;color:var(--text);background:var(--white);outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none}
-.field input:focus,.field select:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(201,136,106,.15)}
-.field input::placeholder{color:#C4B0A4}
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.err{font-size:11px;color:#9B3A2A;margin-top:4px;display:none}
-.err.show{display:block}
+/* ---------- offer section ---------- */
+.offer{display:none;max-width:760px;margin:64px auto 0}
+.offer.on{display:block;animation:stepIn .6s ease both}
+.offer h2{font-family:var(--serif);font-size:clamp(28px,6vw,40px);line-height:1.18;text-align:center}
+.offer h2 em{color:var(--gold2);font-style:italic}
+.offer .lead{text-align:center;color:var(--muted);font-size:16px;line-height:1.65;max-width:580px;margin:14px auto 0}
+.offer .lead b{color:var(--gold3)}
+.card{border:1px solid var(--line2);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.012));padding:28px 24px;margin-top:26px}
+.card h3{font-family:var(--serif);font-size:23px;margin-bottom:16px}
+.card h3 em{color:var(--gold2);font-style:italic}
+.deliver{display:grid;gap:13px}
+.deliver li{list-style:none;display:flex;gap:13px;font-size:15.5px;line-height:1.55;color:var(--muted)}
+.deliver li b{color:var(--ink)}
+.deliver .ck{width:25px;height:25px;flex:0 0 25px;border-radius:50%;background:rgba(201,162,75,.15);border:1px solid var(--line);
+  color:var(--gold2);display:grid;place-items:center;font-size:13px;font-weight:800;margin-top:1px}
+.bonus-grid{display:grid;gap:14px;margin-top:26px}
+@media(min-width:680px){.bonus-grid{grid-template-columns:repeat(3,1fr)}}
+.bonus{border:1px solid var(--line);border-radius:20px;padding:24px 20px;background:
+  radial-gradient(300px 150px at 50% -20%,rgba(201,162,75,.16),transparent 70%),linear-gradient(180deg,var(--panel2),var(--panel));text-align:center}
+.bonus .b-tag{font-size:11px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.bonus .b-ico{font-size:34px;margin:14px 0 8px;color:var(--gold2)}
+.bonus h4{font-family:var(--serif);font-size:20px;line-height:1.25}
+.bonus p{color:var(--muted);font-size:13.5px;line-height:1.6;margin-top:9px}
+.bonus .b-val{margin-top:14px;font-size:14px;color:var(--faint);font-weight:700}
+.bonus .b-val s{color:#f08a8a}
+.bonus .b-val b{color:var(--green);display:block;font-size:15px;margin-top:2px}
+.stack-card{border:1px solid var(--gold);border-radius:24px;padding:30px 24px;margin-top:26px;position:relative;overflow:hidden;
+  background:radial-gradient(560px 260px at 50% -10%,rgba(201,162,75,.2),transparent 65%),linear-gradient(180deg,#101736,#0a0f22);
+  box-shadow:0 26px 70px rgba(0,0,0,.55)}
+.stack-card h3{font-family:var(--serif);font-size:25px;text-align:center;margin-bottom:20px}
+.stack-row{display:flex;justify-content:space-between;gap:16px;padding:12px 2px;border-bottom:1px dashed rgba(255,255,255,.13);font-size:15px;color:var(--muted)}
+.stack-row b{color:var(--ink);font-weight:700}
+.stack-row .v{white-space:nowrap;font-weight:800;color:var(--faint)}
+.stack-row.total{border-bottom:none;font-size:16px}
+.stack-row.total .v{color:#f08a8a;text-decoration:line-through}
+.stack-price{text-align:center;margin:22px 0 6px}
+.stack-price .sp-now{font-family:var(--serif);font-size:clamp(52px,13vw,72px);font-weight:800;color:var(--gold3);line-height:1.05;text-shadow:0 0 44px rgba(201,162,75,.45)}
+.stack-price .sp-now small{font-size:.42em;color:var(--gold)}
+.stack-price .sp-inst{color:var(--muted);font-size:15px;font-weight:700}
+.stack-price .sp-inst b{color:var(--ink)}
+.guarantee{display:flex;gap:22px;align-items:center}
+.guarantee .seal{flex:0 0 118px;margin:0}
+.guarantee h3{margin-bottom:8px}
+.guarantee p{color:var(--muted);font-size:15px;line-height:1.65}
+.guarantee p b{color:var(--gold3)}
+@media(max-width:560px){.guarantee{flex-direction:column;text-align:center}}
+.faq{display:grid;gap:10px;margin-top:26px}
+.faq details{border:1px solid var(--line2);border-radius:16px;background:rgba(255,255,255,.025);overflow:hidden}
+.faq summary{padding:18px 20px;font-weight:800;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:56px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font-size:24px;font-weight:400;flex:0 0 auto}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .fa{padding:0 20px 19px;color:var(--muted);font-size:15px;line-height:1.65}
+.final-cta{margin-top:34px;text-align:center}
+.final-cta .cta{max-width:520px;margin:0 auto;font-size:19px;padding:21px}
 
-.btn-primary{width:100%;padding:14px;background:var(--rose);color:var(--white);border:none;border-radius:13px;font-size:15px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:all .2s}
-.btn-primary:active{transform:scale(.98);background:#B87358}
-.btn-secondary{width:100%;padding:12px;background:transparent;color:var(--text2);border:1.5px solid var(--nude2);border-radius:13px;font-size:14px;font-weight:500;font-family:'Inter',sans-serif;cursor:pointer;margin-top:8px}
-.btn-danger{width:100%;padding:12px;background:transparent;color:#9B3A2A;border:1.5px solid #9B3A2A;border-radius:13px;font-size:14px;font-weight:500;font-family:'Inter',sans-serif;cursor:pointer;margin-top:8px}
 
-/* DETALHE DIA */
-.ped-detalhe{background:var(--nude);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}
-.ped-det-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
-.ped-det-nome{font-weight:700;font-size:14px;color:var(--cacau)}
-.ped-det-prod{font-size:12px;color:var(--text2);margin-top:2px}
-.ped-det-valor{font-weight:700;font-size:14px;color:var(--cacau)}
-.status-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
+/* ---------- depoimentos, mapa, calendário e urgência ---------- */
+.urgency{border:1px solid var(--gold);border-radius:22px;padding:26px 22px;margin-top:30px;text-align:center;position:relative;overflow:hidden;
+  background:radial-gradient(520px 240px at 50% -20%,rgba(201,162,75,.28),transparent 65%),linear-gradient(180deg,#131c42,#0a0f22);
+  box-shadow:0 22px 60px rgba(0,0,0,.5)}
+.urgency .u-tag{font-size:11px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2)}
+.urgency h3{font-family:var(--serif);font-size:clamp(24px,5.6vw,32px);line-height:1.2;margin-top:10px}
+.urgency h3 em{color:var(--gold2);font-style:italic}
+.urgency p{color:var(--muted);font-size:15px;line-height:1.65;max-width:560px;margin:12px auto 0}
+.urgency p b{color:var(--gold3)}
+.countdown{display:flex;gap:9px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.countdown .cd{min-width:70px;border:1px solid var(--line);border-radius:14px;padding:12px 8px 10px;background:rgba(2,3,8,.55)}
+.countdown .cd b{font-family:var(--serif);font-size:30px;color:var(--gold3);display:block;line-height:1;font-variant-numeric:tabular-nums}
+.countdown .cd span{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin-top:6px}
+.next-date{margin-top:18px;display:inline-block;border:1px solid rgba(47,191,113,.55);background:rgba(47,191,113,.12);color:#a9ecca;
+  border-radius:99px;padding:11px 18px;font-weight:800;font-size:14.5px;line-height:1.4}
+.offer h2.section-title{margin-top:52px}
+.testi-grid{display:grid;gap:14px;margin-top:26px}
+@media(min-width:680px){.testi-grid{grid-template-columns:repeat(3,1fr)}}
+.testi{border:1px solid var(--line);border-radius:20px;padding:24px 20px;text-align:left;position:relative;
+  background:radial-gradient(280px 150px at 50% -20%,rgba(201,162,75,.18),transparent 70%),linear-gradient(180deg,var(--panel2),var(--panel))}
+.testi .stars{color:var(--gold2);letter-spacing:.3em;font-size:13px}
+.testi blockquote{font-family:var(--serif);font-size:18.5px;line-height:1.5;margin-top:13px;color:var(--ink)}
+.testi blockquote b{color:var(--gold3)}
+.testi .who{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.14);font-size:13.5px;color:var(--muted);line-height:1.5}
+.testi .who b{color:var(--gold2);font-size:15px}
+.cta-repeat{max-width:520px;margin:30px auto 0;text-align:center}
+.cta-repeat .cta{font-size:19px;padding:21px}
+.map-pages{display:grid;gap:14px;margin-top:26px}
+@media(min-width:680px){.map-pages{grid-template-columns:repeat(3,1fr)}}
+.map-page{border:1px solid var(--line);border-radius:18px;padding:24px 20px;min-height:270px;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#141d45,#0a0f22);box-shadow:0 20px 46px rgba(0,0,0,.45)}
+.map-page::before{content:"";position:absolute;inset:9px;border:1px solid rgba(201,162,75,.25);border-radius:12px;pointer-events:none}
+.map-page .mp-tag{font-size:10.5px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);text-align:center}
+.map-page .mp-name{font-family:var(--serif);font-style:italic;font-size:24px;text-align:center;margin-top:14px;line-height:1.25;color:#fff;overflow-wrap:anywhere}
+.map-page .mp-num{font-family:var(--serif);font-size:74px;font-weight:800;color:var(--gold3);text-align:center;line-height:1.05;margin-top:8px;text-shadow:0 0 36px rgba(201,162,75,.5)}
+.map-page .mp-cap{text-align:center;color:var(--muted);font-size:13.5px;line-height:1.55;font-weight:600}
+.map-page h4{font-family:var(--serif);font-size:21px;text-align:center;margin-top:12px;line-height:1.3}
+.map-page h4 em{color:var(--gold2);font-style:italic}
+.missing-nums{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:18px}
+.missing-nums span{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);
+  font-family:var(--serif);font-size:21px;font-weight:800;color:var(--gold3);background:rgba(201,162,75,.12)}
+.mini-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:16px}
+.mini-cal span{aspect-ratio:1;display:grid;place-items:center;border-radius:6px;font-size:11px;font-weight:700;color:var(--muted);background:rgba(255,255,255,.045)}
+.mini-cal span.start{background:rgba(47,191,113,.25);color:#a9ecca;border:1px solid rgba(47,191,113,.6)}
+.mini-cal span.care{background:rgba(201,162,75,.26);color:var(--gold3);border:1px solid var(--gold)}
+.mini-cal span.end{background:rgba(224,82,82,.2);color:#ffb3b3;border:1px solid rgba(224,82,82,.55)}
+.mini-cal span.blank{background:transparent}
+.big-cal{border:1px solid var(--line);border-radius:22px;padding:26px 20px;margin-top:26px;
+  background:radial-gradient(520px 240px at 50% -20%,rgba(201,162,75,.16),transparent 65%),linear-gradient(180deg,var(--panel2),var(--panel))}
+.big-cal h3{font-family:var(--serif);font-size:clamp(24px,5.4vw,32px);text-align:center}
+.big-cal h3 em{color:var(--gold2);font-style:italic}
+.big-cal .cal-for{text-align:center;color:var(--muted);font-size:14.5px;font-weight:700;margin-top:7px}
+.big-cal .cal-for b{color:var(--gold3)}
+.cal-week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:20px}
+.cal-week span{text-align:center;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding-bottom:2px}
+.cal-month{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-month .d{aspect-ratio:1;display:grid;place-items:center;border-radius:11px;font-size:15px;font-weight:800;color:var(--muted);
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.cal-month .d.blank{background:transparent;border-color:transparent}
+.cal-month .d.start{background:rgba(47,191,113,.24);border-color:rgba(47,191,113,.7);color:#a9ecca;box-shadow:0 0 18px rgba(47,191,113,.18)}
+.cal-month .d.care{background:rgba(201,162,75,.26);border-color:var(--gold);color:var(--gold3)}
+.cal-month .d.end{background:rgba(224,82,82,.18);border-color:rgba(224,82,82,.6);color:#ffb3b3}
+.big-cal .cal-legend{margin-top:16px;font-size:12.5px}
+.big-cal .cal-note{text-align:center;color:var(--muted);font-size:15px;line-height:1.65;max-width:560px;margin:16px auto 0}
+.big-cal .cal-note b{color:var(--gold3)}
+@media(max-width:480px){.countdown{gap:7px;flex-wrap:nowrap}.countdown .cd{flex:1 1 0;min-width:0;padding:11px 2px 9px}.countdown .cd b{font-size:25px}.countdown .cd span{font-size:9px;letter-spacing:.07em}.cal-month .d{font-size:13.5px;border-radius:8px}}
 
-/* TOAST */
-.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--cacau);color:var(--white);padding:9px 18px;border-radius:20px;font-size:13px;font-weight:500;opacity:0;transition:all .3s;z-index:400;white-space:nowrap;pointer-events:none}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ---------- checkout modal ---------- */
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:end center;background:rgba(2,3,8,.78);backdrop-filter:blur(4px)}
+.modal.on{display:grid}
+@media(min-width:640px){.modal{place-items:center;padding:20px}}
+.modal-box{width:100%;max-width:480px;background:linear-gradient(180deg,#111a38,#0a0f22);border:1px solid var(--line);
+  border-radius:24px 24px 0 0;padding:28px 24px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  animation:sheetUp .35s ease both;max-height:92dvh;overflow:auto}
+@media(min-width:640px){.modal-box{border-radius:24px;padding-bottom:26px}}
+@keyframes sheetUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.modal-box h3{font-family:var(--serif);font-size:25px;text-align:center}
+.modal-box h3 em{color:var(--gold2);font-style:italic}
+.modal-box .m-sub{text-align:center;color:var(--muted);font-size:14px;margin:8px 0 20px;line-height:1.55}
+.order-line{display:flex;justify-content:space-between;gap:14px;font-size:14.5px;color:var(--muted);padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.12)}
+.order-line b{color:var(--ink)}
+.order-line .free{color:var(--green);font-weight:800}
+.order-line.grand{border-bottom:none;font-size:17px;padding-top:14px}
+.order-line.grand b{color:var(--gold3);font-family:var(--serif);font-size:24px}
+.field{margin-top:14px}
+.field label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+.field input{width:100%;padding:15px 16px;border-radius:13px;border:1px solid var(--line2);background:rgba(255,255,255,.04);
+  color:var(--ink);font-size:16px;outline:none}
+.field input:focus{border-color:var(--gold)}
+.pay-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.pay-opt{border:1px solid var(--line2);border-radius:14px;padding:15px 10px;text-align:center;font-weight:800;font-size:15px;transition:.15s;min-height:64px}
+.pay-opt small{display:block;color:var(--muted);font-weight:600;font-size:12.5px;margin-top:3px}
+.pay-opt.sel{border-color:var(--gold);background:rgba(201,162,75,.13);color:var(--gold3)}
+.modal .cta{margin-top:20px}
+.modal-close{width:100%;text-align:center;color:var(--faint);font-weight:700;font-size:14px;padding:14px;margin-top:6px;min-height:44px}
+.demo-note{margin-top:14px;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;color:var(--muted);
+  font-size:12.5px;line-height:1.6;text-align:center}
+.demo-note b{color:var(--gold2)}
 
-.mt8{margin-top:8px}
+/* ---------- VSL híbrida: pedras, calendário, depoimentos ---------- */
+.stones{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:20px 0 4px;max-width:352px}
+.stone{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;position:relative;
+  border:1px solid rgba(201,162,75,.45);background:radial-gradient(circle at 35% 30%,rgba(245,227,176,.22),rgba(2,3,8,.82) 68%);
+  font-family:var(--serif);font-weight:800;font-size:18px;color:#e9e4d4;backdrop-filter:blur(3px);
+  transition:box-shadow .6s ease,border-color .6s ease,color .6s ease,transform .6s ease}
+.stone small{position:absolute;bottom:3px;font-family:var(--sans);font-size:8.5px;font-weight:800;color:var(--gold)}
+.stone.lit{border-color:var(--gold2);color:#1c1505;background:radial-gradient(circle at 38% 30%,#fff3cf,var(--gold2) 58%,var(--gold));
+  box-shadow:0 0 26px rgba(232,200,119,.85),0 0 54px rgba(201,162,75,.45);transform:translateY(-3px)}
+.stone.lit small{color:#5c4712}
+.stones.mini .stone{width:36px;height:36px;font-size:15px}
+.cal-card{margin-top:16px;width:100%;max-width:348px;border:1px solid var(--line);border-radius:18px;
+  background:rgba(2,3,8,.82);backdrop-filter:blur(5px);padding:16px 16px 13px}
+.cal-card .cal-title{font-family:var(--serif);font-size:21px;font-weight:800;color:var(--gold3)}
+.cal-card .cal-sub{font-size:12px;font-weight:700;color:var(--muted);margin-top:2px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:13px}
+.cal-day{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;font-size:12px;font-weight:700;
+  color:var(--muted);background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06)}
+.cal-day.start{background:rgba(47,191,113,.22);border-color:rgba(47,191,113,.65);color:#a9ecca}
+.cal-day.care{background:rgba(201,162,75,.24);border-color:var(--gold);color:var(--gold3)}
+.cal-day.end{background:rgba(224,82,82,.18);border-color:rgba(224,82,82,.6);color:#ffb3b3}
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:12px;font-size:11.5px;font-weight:800;color:var(--muted)}
+.cal-legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:-1px}
+.bg-layer[data-bg="numero"] img,.bg-layer[data-bg="assunto"] img{object-position:50% 16%;filter:brightness(.72) saturate(1.05)}
+.bg-layer[data-bg="oferta"] img{filter:blur(6px) brightness(.48) saturate(1.1);transform:scale(1.12)}
+.bg-layer[data-bg="oferta"].on img{animation:kenburnsBlur 42s ease-in-out infinite alternate}
+.letter-strip .lt.trava{border-color:var(--gold);background:rgba(201,162,75,.2);box-shadow:0 0 14px rgba(201,162,75,.4)}
+.letter-strip .lt.trava small{color:var(--gold3)}
+.scene[data-scene="oferta"],.scene[data-scene="meio"]{padding-top:80px}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
+<div class="ambient" aria-hidden="true"><div class="ring-deco r1"></div><div class="ring-deco r2"></div></div>
 
-<div class="topbar">
-  <div class="logo">Confeiteira <span>Lucrativa</span></div>
-  <div class="topbar-sub">Calendário de Pedidos</div>
-</div>
+<main>
+  <!-- ================= QUIZ ================= -->
+  <section id="quizScreen" class="quiz-wrap" aria-label="Quiz Mapa do Nome">
+    <div class="quiz-top">
+      <button class="back-btn" id="backBtn" aria-label="Voltar" disabled>←</button>
+      <div class="segments" id="segments" aria-hidden="true"></div>
+      <div class="step-count" id="stepCount">1 / 9</div>
+    </div>
 
-<div class="mes-nav">
-  <button class="mes-btn" onclick="mudarMes(-1)">‹</button>
-  <div class="mes-label" id="mes-label"></div>
-  <button class="mes-btn" onclick="mudarMes(1)">›</button>
-</div>
+    <div class="brand" aria-hidden="true">
+      <div class="mark">Mapa do Nome</div>
+      <div class="rule"><i></i></div>
+    </div>
 
-<div class="legenda">
-  <div class="leg-item"><div class="leg-dot" style="background:#4F46E5"></div><div class="leg-label">Novo</div></div>
-  <div class="leg-item"><div class="leg-dot" style="background:#C2410C"></div><div class="leg-label">Confirmado</div></div>
-  <div class="leg-item"><div class="leg-dot" style="background:#92400E"></div><div class="leg-label">Em produção</div></div>
-  <div class="leg-item"><div class="leg-dot" style="background:#065F46"></div><div class="leg-label">Pronto</div></div>
-  <div class="leg-item"><div class="leg-dot" style="background:#166534"></div><div class="leg-label">Entregue</div></div>
-  <div class="leg-item"><div class="leg-dot" style="background:#991B1B"></div><div class="leg-label">Cancelado</div></div>
-</div>
+    <!-- 1 letra -->
+    <div class="step active" data-step="0">
+      <h1>Qual é a <em>primeira letra</em> do seu nome?</h1>
+      <p class="sub">Cada letra carrega um número, e alguns números <b>abrem portas</b>, outros travam. Vamos começar pela sua.</p>
+      <div class="grid letters" id="letterGrid"></div>
+    </div>
 
-<div class="cal-wrap" id="cal-wrap">
-  <div class="dias-semana">
-    <div class="dia-sem">Dom</div><div class="dia-sem">Seg</div>
-    <div class="dia-sem">Ter</div><div class="dia-sem">Qua</div>
-    <div class="dia-sem">Qui</div><div class="dia-sem">Sex</div>
-    <div class="dia-sem">Sáb</div>
+    <!-- 2 sexo -->
+    <div class="step" data-step="1">
+      <h1>Você é <em>homem ou mulher?</em></h1>
+      <p class="sub">A leitura do nome muda conforme a energia que ele carrega.</p>
+      <div class="sex-grid">
+        <button class="sex-card" data-val="Feminino">
+          <span class="sex-art"><img src="assets/img-bb3c8c81.webp" alt="Retrato ilustrado de mulher em fundo azul-marinho com luz dourada"></span>
+          <span class="lbl">Feminino<small>Energia receptiva</small></span>
+        </button>
+        <button class="sex-card" data-val="Masculino">
+          <span class="sex-art"><img src="assets/img-24186f51.webp" alt="Retrato ilustrado de homem em fundo azul-marinho com luz dourada"></span>
+          <span class="lbl">Masculino<small>Energia ativa</small></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3 mês -->
+    <div class="step" data-step="2">
+      <h1>Em que <em>mês</em> você nasceu?</h1>
+      <p class="sub">O mês de nascimento cruza com as letras do nome e revela onde a trava se forma.</p>
+      <div class="grid months" id="monthGrid"></div>
+    </div>
+
+    <!-- 4 dia -->
+    <div class="step" data-step="3">
+      <h1>E em que <em>dia</em> do mês?</h1>
+      <p class="sub">O dia carrega o seu número de destino: ele conversa com cada letra que você assina.</p>
+      <div class="grid days" id="dayGrid"></div>
+    </div>
+
+    <!-- 5 década -->
+    <div class="step" data-step="4">
+      <h1>Em qual <em>década</em> você nasceu?</h1>
+      <p class="sub">Quase lá. A década define o ciclo em que o seu nome foi ativado.</p>
+      <div class="grid decades" id="decadeGrid"></div>
+    </div>
+
+    <!-- 6 ano -->
+    <div class="step" data-step="5">
+      <h1>Qual o <em>ano</em> exato?</h1>
+      <p class="sub" id="yearSub">Selecione o ano do seu nascimento.</p>
+      <div class="grid years" id="yearGrid"></div>
+    </div>
+
+    <!-- 7 estado civil -->
+    <div class="step" data-step="6">
+      <h1>Qual é o seu <em>estado civil?</em></h1>
+      <p class="sub">Quem está perto de você pode destravar, ou travar ainda mais, o seu nome.</p>
+      <div class="list-opts" id="civilList"></div>
+    </div>
+
+    <!-- 8 desafio -->
+    <div class="step" data-step="7">
+      <h1>Hoje, qual é o seu <em>maior desafio?</em></h1>
+      <p class="sub">Seja sincera: é aqui que o peso do nome costuma aparecer mais.</p>
+      <div class="list-opts" id="challengeList"></div>
+    </div>
+
+    <!-- 9 nome -->
+    <div class="step" data-step="8">
+      <h1>Para revelar a leitura, qual é o seu <em>nome completo?</em></h1>
+      <p class="sub">Exatamente como você assina e se apresenta. É esse nome que age sobre a sua vida <b>milhares de vezes</b>.</p>
+      <form class="name-form" id="nameForm" novalidate>
+        <input class="name-input" id="nameInput" type="text" placeholder="Seu nome completo" autocomplete="name" autocapitalize="words">
+        <div class="name-err" id="nameErr" role="alert"></div>
+        <button class="cta gold" type="submit" style="margin-top:8px">Revelar a leitura do meu nome →</button>
+        <p class="privacy">🔒 Suas respostas são usadas apenas para montar a sua análise.</p>
+      </form>
+    </div>
+
+    <p class="quiz-foot">Análise numerológica personalizada · Leva menos de 1 minuto</p>
+  </section>
+
+  <!-- ================= LOADING ================= -->
+  <section id="loadingScreen" class="loading-wrap" aria-label="Analisando seu nome">
+    <div class="brand" aria-hidden="true"><div class="mark">Mapa do Nome</div><div class="rule"><i></i></div></div>
+    <div class="orb">
+      <svg viewBox="0 0 172 172" aria-hidden="true">
+        <defs><linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#c9a24b"/><stop offset="1" stop-color="#f5e3b0"/></linearGradient></defs>
+        <circle class="track" cx="86" cy="86" r="74"></circle>
+        <circle class="prog" id="orbProg" cx="86" cy="86" r="74"></circle>
+      </svg>
+      <div class="pct"><span id="orbPct">0</span><small>%</small></div>
+    </div>
+    <h2>Analisando o nome de</h2>
+    <div class="loading-name" id="loadingName"></div>
+    <div class="letter-strip" id="letterStrip" aria-hidden="true"></div>
+    <ul class="checks" id="checks">
+      <li><span class="dot">✓</span><span data-txt>Mapeando as letras do seu nome</span></li>
+      <li><span class="dot">✓</span><span data-txt>Cruzando com a sua data de nascimento</span></li>
+      <li><span class="dot">✓</span><span data-txt>Identificando as letras de trava</span></li>
+      <li><span class="dot">✓</span><span data-txt>Calculando o número do seu nome</span></li>
+      <li><span class="dot">✓</span><span data-txt>Preparando a sua leitura personalizada</span></li>
+    </ul>
+    <div class="loading-done" id="loadingDone">
+      <p>Leitura concluída. Encontramos um padrão no seu nome que precisa ser mostrado <b>agora</b>. Assista à análise completa, ela foi montada para você.</p>
+      <button class="cta gold" id="watchBtn">▶&nbsp; Assistir minha análise</button>
+      <p class="privacy">🔊 Ative o som do celular para ouvir a narração.</p>
+    </div>
+  </section>
+
+  <!-- ================= VSL + OFERTA ================= -->
+  <section id="vslScreen" class="vsl-screen" aria-label="Sua análise em vídeo">
+    <div class="vsl-inner">
+      <div class="vsl-head">
+        <div class="over">Análise concluída</div>
+        <h2 id="vslTitle">A leitura do seu nome está pronta</h2>
+        <p>Assista até o fim: eu mostro o número que mais pesa no seu nome, por que a mesma história se repete, e o mapa com o seu 2027 marcado dia por dia.</p>
+      </div>
+
+      <div class="player-col">
+        <div class="player" id="player">
+          <div class="player-name">
+            <div class="pn-label">Análise de</div>
+            <div class="pn-name" id="playerName"></div>
+          </div>
+
+          <!-- fundos ilustrativos em tela cheia -->
+          <div class="bg-layer on" data-bg="abertura"><img src="assets/img-4d7afe01.webp" alt="Cadeado dourado cercado de letras e números brilhantes"></div>
+          <div class="bg-layer" data-bg="numero"><img src="assets/img-bb3c8c81.webp" alt=""></div>
+          <div class="bg-layer" data-bg="assunto"><img src="assets/img-bb3c8c81.webp" alt=""></div>
+          <div class="bg-layer" data-bg="meio"><img src="assets/img-4d7afe01.webp" alt=""></div>
+          <div class="bg-layer" data-bg="oferta"><img src="assets/img-4d7afe01.webp" alt=""></div>
+          <div class="player-shade" aria-hidden="true"></div>
+
+          <!-- Abertura: pedras com as letras do nome dela -->
+          <div class="scene" data-scene="abertura">
+            <div class="kicker">As pedras do seu nome</div>
+            <div class="head-swap">
+              <div class="impact" data-seg="abertura" data-at="0" data-until="13.91">Olha bem pra<br><em>essas pedras</em></div>
+              <div class="impact" data-seg="abertura" data-at="13.91" data-until="25.21">Algumas pedras<br><em>acendem</em></div>
+              <div class="impact" data-seg="abertura" data-at="25.21">O número que<br><em>mais pesa</em></div>
+            </div>
+            <div class="stones" id="stonesAbertura"></div>
+            <div class="chip" data-seg="abertura" data-at="18.3" data-until="25.21">São essas ✦</div>
+            <p class="scene-sub" data-seg="abertura" data-at="28.67">O seu número já foi calculado<br>enquanto você respondia.</p>
+          </div>
+
+          <!-- Número que mais se repete -->
+          <div class="scene" data-scene="numero">
+            <div class="kicker">A sua leitura</div>
+            <div class="impact" id="numeroHeadline" data-seg="numero" data-at="0">O seu número</div>
+            <div class="big-num" id="numeroBig" data-seg="numero" data-at="0">?</div>
+            <div class="stones mini" id="stonesNumero"></div>
+            <div class="chip" id="numeroChip" data-seg="numero" data-at="2">O número que mais se repete no seu nome</div>
+          </div>
+
+          <!-- Assunto marcado no quiz -->
+          <div class="scene" data-scene="assunto">
+            <div class="kicker">O que tira o seu sono</div>
+            <div class="impact" id="assuntoHeadline" data-seg="assunto" data-at="0">O seu desafio</div>
+            <div class="chip red" id="assuntoChip" data-seg="assunto" data-at="0">Você marcou no quiz</div>
+            <p class="scene-sub" id="assuntoSub" data-seg="assunto" data-at="4.2"></p>
+          </div>
+
+          <!-- Meio: história que volta, fechadura, mapa, calendário, depoimentos -->
+          <div class="scene" data-scene="meio">
+            <div class="kicker" id="meioKicker">A história que volta</div>
+            <div class="head-swap">
+              <div class="impact" data-seg="meio" data-at="0" data-until="25.98">Em março,<br><em>tudo de novo</em></div>
+              <div class="impact" data-seg="meio" data-at="25.98" data-until="47.21">Chave boa,<br><em>fechadura travada</em></div>
+              <div class="impact" data-seg="meio" data-at="47.21" data-until="70.41">O mapa<br><em>As Letras que Pesam</em></div>
+              <div class="impact" data-seg="meio" data-at="70.41" data-until="91.19">Seu 2027<br><em>dia por dia</em></div>
+              <div class="impact" data-seg="meio" data-at="91.19" data-until="128.08">Quem já<br><em>abriu o mapa</em></div>
+              <div class="impact" data-seg="meio" data-at="128.08">A chave certa<br><em>no dia certo</em></div>
+            </div>
+            <div class="chip" data-seg="meio" data-at="22.76" data-until="25.98">O que a gente não enxerga, a gente repete</div>
+            <div class="chip green" data-seg="meio" data-at="41.35" data-until="47.21">Sem trocar de nome · sem cartório · sem avisar ninguém</div>
+            <div class="result-chips" data-seg="meio" data-at="49.33" data-until="70.41">
+              <div class="chip" data-seg="meio" data-at="55.84" data-until="70.41">Por que esse número pesa tanto na sua vida</div>
+              <div class="chip" data-seg="meio" data-at="60.89" data-until="70.41">Os números que faltam, com exercício pra destravar</div>
+            </div>
+            <div class="cal-card" data-seg="meio" data-at="70.41" data-until="91.19">
+              <div class="cal-title">2027 marcado pra você</div>
+              <div class="cal-sub">Cada dia do ano com a energia do seu nome</div>
+              <div class="cal-grid" id="calGrid" aria-hidden="true"></div>
+              <div class="cal-legend">
+                <span><i style="background:rgba(47,191,113,.55)"></i>Começar</span>
+                <span><i style="background:rgba(201,162,75,.7)"></i>Cuidar do que é seu</span>
+                <span><i style="background:rgba(224,82,82,.55)"></i>Encerrar</span>
+              </div>
+            </div>
+            <div class="chip green" data-seg="meio" data-at="83.58" data-until="91.19">Seu próximo dia de começar já está marcado</div>
+            <div class="testi-mini" data-seg="meio" data-at="91.19" data-until="128.08">
+              <div class="tm" data-seg="meio" data-at="91.19" data-until="128.08"><b>Marlene</b>, 52 anos, Belo Horizonte: “Eu me reconheci em cada página, chorei lendo. Era a minha vida escrita ali.”</div>
+              <div class="tm" data-seg="meio" data-at="102.17" data-until="128.08"><b>Cida</b>, Porto Alegre: três semanas depois, recebeu de volta <span class="val">quase R$ 4 mil</span> dados como perdidos e pagou a dívida que tirava o sono dela.</div>
+              <div class="tm" data-seg="meio" data-at="117.1" data-until="128.08"><b>Edna</b>, viúva, Caxias do Sul: voltou a sair, conheceu um homem bom na data que o mapa marcou e hoje está <span class="val">namorando</span>, depois de anos sozinha.</div>
+            </div>
+          </div>
+
+          <!-- Oferta: stack, preço, garantia, duas escolhas -->
+          <div class="scene" data-scene="oferta">
+            <div class="kicker">O que você recebe hoje</div>
+            <div class="head-swap">
+              <div class="impact" data-seg="oferta" data-at="0" data-until="54.96">Feito para<br><em>o seu nome</em></div>
+              <div class="impact" data-seg="oferta" data-at="54.96" data-until="71.08">Leia primeiro,<br><em>decida depois</em></div>
+              <div class="impact" data-seg="oferta" data-at="71.08" data-until="88.51">Em poucos minutos<br><em>no seu celular</em></div>
+              <div class="impact" data-seg="oferta" data-at="88.51">Duas escolhas.<br><em>Uma é sua.</em></div>
+            </div>
+            <div class="product-card" data-seg="oferta" data-at="0" data-until="54.96">
+              <div class="pc-tag">✦ Mapa personalizado ✦</div>
+              <div class="pc-title">As Letras que Pesam</div>
+              <div class="pc-sub">Seu nome completo e sua data de nascimento</div>
+              <div class="stack-mini">
+                <div class="sm" data-seg="oferta" data-at="3.27" data-until="54.96"><span><b>Mapa completo</b>, letra por letra, com 2027 dia por dia</span><span class="v">R$ 47</span></div>
+                <div class="sm" data-seg="oferta" data-at="13.07" data-until="54.96"><span>Presente · Calendário 2027 em PDF pra imprimir</span><span class="v">R$ 37</span></div>
+                <div class="sm" data-seg="oferta" data-at="22.44" data-until="54.96"><span>Presente · Guia dos números que faltam</span><span class="v">R$ 47</span></div>
+                <div class="sm" data-seg="oferta" data-at="28.53" data-until="54.96"><span>Presente · Ritual de abertura do mês</span><span class="v">R$ 57</span></div>
+                <div class="sm" data-seg="oferta" data-at="36.16" data-until="54.96"><span><b>Somando tudo</b></span><span class="v" style="color:#f08a8a">R$ 188</span></div>
+              </div>
+              <div class="price-reveal" id="priceReveal">
+                <div class="from">Hoje, só nesta página:</div>
+                <div class="now"><small>R$</small> 47</div>
+                <div class="inst">uma vez só, no Pix ou no cartão</div>
+              </div>
+            </div>
+            <div class="seal" data-seg="oferta" data-at="54.96" data-until="71.08" aria-hidden="true">
+              <svg viewBox="0 0 118 118"><circle cx="59" cy="59" r="54" fill="none" stroke="#e8c877" stroke-width="2"/>
+              <circle cx="59" cy="59" r="46" fill="none" stroke="#e8c877" stroke-width="1" stroke-dasharray="3 5"/></svg>
+              <div class="seal-txt"><b>30</b><span>dias de garantia</span></div>
+            </div>
+            <div class="chip green" data-seg="oferta" data-at="61.06" data-until="71.08">Dinheiro de volta inteiro · sem pergunta · sem burocracia</div>
+            <div class="cta-chip" data-seg="oferta" data-at="71.08" data-until="88.51">👇 Quero meu mapa por R$ 47</div>
+            <div class="doors" data-seg="oferta" data-at="88.51">
+              <div class="door bad"><b>🚪 Fechar a tela</b>Mais um ano carregando o mesmo peso</div>
+              <div class="door good"><b>✦ Abrir o mapa</b>Ler o que o seu nome tenta te mostrar</div>
+            </div>
+            <div class="chip" data-seg="oferta" data-at="94.6" data-until="98.09">As suas letras já estão acesas ✦</div>
+            <div class="cta-chip" data-seg="oferta" data-at="98.09">👇 Quero meu mapa por R$ 47</div>
+          </div>
+
+          <div class="caption-box"><span class="caption" id="caption">Toque em assistir para começar a sua análise.</span></div>
+
+          <button type="button" class="tap-toggle" id="tapToggle" aria-label="Assistir minha análise"></button>
+          <div class="play-overlay" id="playOverlay" aria-hidden="true">
+            <div class="play-circle">▶</div>
+            <div class="po-txt" id="playOverlayText">ASSISTIR MINHA ANÁLISE</div>
+          </div>
+
+          <div class="fake-progress" aria-hidden="true"><div class="fake-progress-fill" id="fakeProgressFill"></div></div>
+
+          <div class="end-overlay" id="endOverlay">
+            <div>
+              <h3>As suas letras já estão acesas.</h3>
+              <p>Agora é com você: receba o seu mapa em poucos minutos ou assista novamente.</p>
+              <div class="row">
+                <button class="btn-solid" data-checkout>Quero meu mapa por R$ 47</button>
+                <button class="btn-ghost" id="replayBtn">↺ Assistir novamente</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="buy-zone" id="buyZone">
+          <button class="cta" data-checkout>Quero meu mapa por R$ 47</button>
+          <p class="buy-note"><b>R$ 47 uma vez só</b>, no Pix ou no cartão · Garantia de 30 dias<br>Em poucos minutos no seu celular, com os 3 presentes</p>
+        </div>
+        <p class="sound-hint" id="soundHint">🔊 <b>Ative o som</b> para ouvir a narração do vídeo.</p>
+        <audio id="audioA" preload="auto"></audio>
+        <audio id="audioB" preload="auto"></audio>
+      </div>
+
+      <!-- ============ OFERTA ============ -->
+      <div class="offer" id="offer">
+        <div class="urgency">
+          <div class="u-tag">✦ A virada do ano ✦</div>
+          <h3 id="urgencyTitle">Janeiro de 2027 já está <em>marcado para você</em></h3>
+          <p>O seu mapa foi feito para você entrar em 2027 sabendo quais são os seus dias. Quem deixa para depois entra no ano novo <b>repetindo a mesma história</b>, e em março já está vivendo tudo de novo.</p>
+          <div class="countdown" id="countdown" aria-label="Tempo que falta para 1 de janeiro de 2027">
+            <div class="cd"><b id="cdDays">0</b><span>dias</span></div>
+            <div class="cd"><b id="cdHours">00</b><span>horas</span></div>
+            <div class="cd"><b id="cdMins">00</b><span>minutos</span></div>
+            <div class="cd"><b id="cdSecs">00</b><span>segundos</span></div>
+          </div>
+          <p id="countdownLabel" style="margin-top:14px;font-size:13.5px;font-weight:700">para a virada de 1 de janeiro de 2027</p>
+          <div><span class="next-date" id="nextDateChip">Seu próximo dia de começar já está marcado no mapa</span></div>
+        </div>
+
+        <h2 class="section-title">Quem já abriu o mapa <em>conta assim</em></h2>
+        <div class="testi-grid">
+          <article class="testi">
+            <div class="stars" aria-hidden="true">✦ ✦ ✦ ✦ ✦</div>
+            <blockquote>“Eu me reconheci em cada página, <b>chorei lendo</b>. Era a minha vida escrita ali.”</blockquote>
+            <div class="who"><b>Marlene</b>, 52 anos<br>Belo Horizonte</div>
+          </article>
+          <article class="testi">
+            <div class="stars" aria-hidden="true">✦ ✦ ✦ ✦ ✦</div>
+            <blockquote>“Três semanas depois de abrir o mapa, recebi de volta <b>quase R$ 4 mil</b> que eu já tinha dado como perdidos. Paguei a dívida que tirava o meu sono.”</blockquote>
+            <div class="who"><b>Cida</b>, 47 anos<br>Porto Alegre</div>
+          </article>
+          <article class="testi">
+            <div class="stars" aria-hidden="true">✦ ✦ ✦ ✦ ✦</div>
+            <blockquote>“Voltei a sair e conheci um homem bom <b>na data que o mapa marcou</b>. Hoje estou namorando, depois de anos sozinha.”</blockquote>
+            <div class="who"><b>Edna</b>, 63 anos, viúva<br>Caxias do Sul</div>
+          </article>
+        </div>
+        <div class="cta-repeat">
+          <button class="cta" data-checkout>Quero meu mapa por R$ 47</button>
+          <p class="buy-note"><b>R$ 47 uma vez só</b>, no Pix ou no cartão · Garantia de 30 dias</p>
+        </div>
+
+        <h2 class="section-title">É assim que o <em>seu mapa</em> chega</h2>
+        <p class="lead">Feito com o seu nome completo e a sua data de nascimento. Veja as primeiras páginas, já com os seus dados:</p>
+        <div class="map-pages">
+          <div class="map-page">
+            <div class="mp-tag">As Letras que Pesam</div>
+            <div class="mp-name" id="mapName">Seu nome completo</div>
+            <div class="mp-num" id="mapNumber">?</div>
+            <p class="mp-cap" id="mapNumberCap">o número que mais se repete nas letras do seu nome, e por que ele pesa tanto na sua vida</p>
+          </div>
+          <div class="map-page">
+            <div class="mp-tag">Página do seu mapa</div>
+            <h4>Os números<br><em>que faltam</em></h4>
+            <div class="missing-nums" id="mapMissing"></div>
+            <p class="mp-cap" style="margin-top:18px" id="mapMissingCap">É bem ali que você costuma travar. Cada um vem com um exercício simples pra destravar.</p>
+          </div>
+          <div class="map-page">
+            <div class="mp-tag">Seu ano marcado</div>
+            <h4>Janeiro de <em>2027</em></h4>
+            <div class="mini-cal" id="miniCal" aria-hidden="true"></div>
+            <p class="mp-cap" style="margin-top:14px">O ano inteiro vem marcado assim, dia por dia, até dezembro.</p>
+          </div>
+        </div>
+
+        <div class="big-cal">
+          <h3>Seu janeiro de 2027, <em>dia por dia</em></h3>
+          <p class="cal-for" id="calFor">Marcado a partir do seu nome e da sua data de nascimento</p>
+          <div class="cal-week" aria-hidden="true"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+          <div class="cal-month" id="janCal"></div>
+          <div class="cal-legend">
+            <span><i style="background:rgba(47,191,113,.55)"></i>Dia de começar</span>
+            <span><i style="background:rgba(201,162,75,.7)"></i>Dia de cuidar do que é seu</span>
+            <span><i style="background:rgba(224,82,82,.55)"></i>Dia de encerrar</span>
+          </div>
+          <p class="cal-note" id="calNote">E janeiro é só o começo: <b>os 12 meses de 2027</b> vêm marcados desse jeito no seu mapa, pra você saber a energia de cada dia antes dele chegar.</p>
+        </div>
+        <div class="cta-repeat">
+          <button class="cta" data-checkout>Quero meu mapa por R$ 47</button>
+          <p class="buy-note">Em poucos minutos no seu celular, com os 3 presentes · Garantia de 30 dias</p>
+        </div>
+
+        <h2 class="section-title">O que você recebe no mapa <em>As Letras que Pesam</em></h2>
+        <p class="lead">Calculado com o <b>seu nome completo</b> e a <b>sua data de nascimento</b>. Em poucos minutos ele chega no seu celular, pronto pra você ler com calma e conferir com a sua vida.</p>
+
+        <div class="card">
+          <h3>Dentro do seu <em>mapa</em></h3>
+          <ul class="deliver">
+            <li><span class="ck">✓</span><span><b>O número que mais pesa no seu nome</b>: por que ele puxa você sempre pro mesmo lugar.</span></li>
+            <li><span class="ck">✓</span><span><b>Os números que faltam</b>: é bem ali que você costuma travar, com um exercício simples pra destravar cada um.</span></li>
+            <li><span class="ck">✓</span><span><b>Seu 2027 inteiro marcado, dia por dia</b>: o dia de começar, o dia de cuidar do que é seu e o dia de encerrar o que já devia ter acabado.</span></li>
+            <li><span class="ck">✓</span><span><b>Seu próximo dia de começar</b> já vem marcado, pra você entrar nele sabendo exatamente o que fazer.</span></li>
+            <li><span class="ck">✓</span><span><b>Sem trocar de nome</b>: sem cartório, sem documento novo, sem avisar ninguém.</span></li>
+          </ul>
+        </div>
+
+        <div class="bonus-grid">
+          <div class="bonus">
+            <div class="b-tag">Presente 1</div><div class="b-ico">✦</div>
+            <h4>Calendário 2027 pra imprimir</h4>
+            <p>O seu ano marcado em PDF, pra imprimir e guardar na bolsa. Você olha o dia e sabe a energia dele.</p>
+            <div class="b-val"><s>R$ 37</s><b>Grátis hoje</b></div>
+          </div>
+          <div class="bonus">
+            <div class="b-tag">Presente 2</div><div class="b-ico">♪</div>
+            <h4>Guia dos números que faltam</h4>
+            <p>O exercício de cada número que falta no seu nome, pra destravar um por um, no seu ritmo.</p>
+            <div class="b-val"><s>R$ 47</s><b>Grátis hoje</b></div>
+          </div>
+          <div class="bonus">
+            <div class="b-tag">Presente 3</div><div class="b-ico">❦</div>
+            <h4>Ritual de abertura do mês</h4>
+            <p>Pra começar cada mês alinhada com o seu número, sem forçar a fechadura errada de novo.</p>
+            <div class="b-val"><s>R$ 57</s><b>Grátis hoje</b></div>
+          </div>
+        </div>
+
+        <div class="stack-card">
+          <h3>Resumo do seu investimento</h3>
+          <div class="stack-row"><span><b>Mapa As Letras que Pesam</b>, completo, com 2027 dia por dia</span><span class="v">R$ 47</span></div>
+          <div class="stack-row"><span>Presente · Calendário 2027 em PDF pra imprimir</span><span class="v">R$ 37</span></div>
+          <div class="stack-row"><span>Presente · Guia dos números que faltam</span><span class="v">R$ 47</span></div>
+          <div class="stack-row"><span>Presente · Ritual de abertura do mês</span><span class="v">R$ 57</span></div>
+          <div class="stack-row total"><span><b>Somando tudo</b></span><span class="v">R$ 188</span></div>
+          <div class="stack-price">
+            <div class="sp-now"><small>R$</small> 47</div>
+            <div class="sp-inst">uma vez só, no <b>Pix</b> ou no <b>cartão</b></div>
+          </div>
+          <button class="cta" data-checkout style="margin-top:22px;font-size:19px;padding:21px">Quero meu mapa por R$ 47</button>
+          <p class="buy-note">Garantia de 30 dias · Em poucos minutos no seu celular</p>
+        </div>
+
+        <div class="card guarantee">
+          <div class="seal" aria-hidden="true">
+            <svg viewBox="0 0 118 118"><circle cx="59" cy="59" r="54" fill="none" stroke="#c9a24b" stroke-width="2"/>
+            <circle cx="59" cy="59" r="46" fill="none" stroke="#c9a24b" stroke-width="1" stroke-dasharray="3 5"/></svg>
+            <div class="seal-txt"><b>30</b><span>dias de garantia</span></div>
+          </div>
+          <div>
+            <h3>Leia primeiro, <em>decida depois</em>.</h3>
+            <p>Abre o mapa, lê com calma, vai conferindo com a sua vida. Se em até <b>30 dias</b> você não se reconhecer ali, é só pedir e o <b>dinheiro volta inteiro</b>, sem pergunta, sem burocracia. Tem numerólogo que cobra mais de R$ 200 pra responder uma única pergunta. Aqui, <b>o risco é todo meu</b>.</p>
+          </div>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>E se eu não me reconhecer no mapa?</summary>
+            <div class="fa">Você tem 30 dias pra ler com calma. Se não se reconhecer ali, é só pedir e o dinheiro volta inteiro, sem pergunta e sem burocracia.</div>
+          </details>
+          <details>
+            <summary>Preciso trocar de nome ou ir ao cartório?</summary>
+            <div class="fa">Não. A trava pode ser destravada sem trocar de nome, sem cartório e sem avisar ninguém. O mapa mostra onde ela está e o que fazer com ela.</div>
+          </details>
+          <details>
+            <summary>Como e quando recebo o meu mapa?</summary>
+            <div class="fa">Depois do pagamento, em poucos minutos o mapa chega no seu celular, junto com os três presentes.</div>
+          </details>
+          <details>
+            <summary>Já tentei de tudo e a história se repete. Por que agora?</summary>
+            <div class="fa">Porque ninguém nunca parou pra mostrar qual é o seu padrão. E o que a gente não enxerga, a gente repete. O mapa mostra o número que pesa, os que faltam e os dias certos de 2027 pra usar a chave certa no dia certo.</div>
+          </details>
+        </div>
+
+        <div class="final-cta">
+          <h2 style="margin-bottom:14px">As suas letras já estão <em>acesas</em>.</h2>
+          <p class="lead" style="margin-bottom:24px">Você pode fechar essa tela e entrar em 2027 carregando o mesmo peso, repetindo a mesma história. Ou pode, daqui a um minuto, estar lendo o que o seu nome tenta te mostrar faz tempo, com janeiro já marcado pra você.</p>
+          <button class="cta" data-checkout>Quero meu mapa por R$ 47</button>
+          <p class="buy-note"><b>R$ 47 uma vez só</b>, no Pix ou no cartão · Garantia de 30 dias</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= CHECKOUT (placeholder) ================= -->
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Finalizar pedido">
+  <div class="modal-box">
+    <h3>Finalizar meu <em>Mapa</em></h3>
+    <p class="m-sub" id="checkoutSub">Confirme seus dados para receber o mapa em poucos minutos.</p>
+    <div class="order-line"><span><b>Mapa As Letras que Pesam</b></span><span>R$ 47,00</span></div>
+    <div class="order-line"><span>Presente · Calendário 2027 em PDF</span><span class="free">Grátis</span></div>
+    <div class="order-line"><span>Presente · Guia dos números que faltam</span><span class="free">Grátis</span></div>
+    <div class="order-line"><span>Presente · Ritual de abertura do mês</span><span class="free">Grátis</span></div>
+    <div class="order-line grand"><span>Total hoje</span><b id="checkoutTotal">R$ 47</b></div>
+
+    <div class="field"><label for="ckName">Nome completo</label><input id="ckName" type="text" autocomplete="name" placeholder="Como você assina"></div>
+    <div class="field"><label for="ckEmail">E-mail para receber o mapa</label><input id="ckEmail" type="email" autocomplete="email" placeholder="seu@email.com"></div>
+    <div class="field"><label for="ckWhats">WhatsApp</label><input id="ckWhats" type="tel" autocomplete="tel" placeholder="(00) 00000-0000"></div>
+
+    <div class="pay-row" role="group" aria-label="Forma de pagamento">
+      <button class="pay-opt sel" data-pay="pix">Pix<small>R$ 47 uma vez só · aprovação imediata</small></button>
+      <button class="pay-opt" data-pay="card">Cartão<small>R$ 47 uma vez só</small></button>
+    </div>
+
+    <button class="cta" id="payBtn">Pagar R$ 47 no Pix →</button>
+    <div class="demo-note" id="demoNote" hidden><b>Checkout de demonstração:</b> esta página foi montada para comparação. Conecte aqui o seu link de checkout (Hotmart ou outro) para ativar as vendas. Nenhum pagamento foi feito.</div>
+    <button class="modal-close" id="modalClose">Voltar e continuar assistindo</button>
   </div>
-  <div class="cal-grid" id="cal-grid"></div>
-  <div id="resumo-mes"></div>
 </div>
-
-<button class="fab" onclick="openPedidoSheet(null)">＋</button>
-
-<!-- SHEET: PEDIDO -->
-<div class="overlay" id="sheet-pedido">
-  <div class="sheet">
-    <div class="sheet-handle"></div>
-    <div class="sheet-title" id="sheet-ped-title">Novo pedido</div>
-    <div class="field">
-      <label>Cliente *</label>
-      <input id="ped-cliente" type="text" placeholder="Nome da cliente">
-      <div class="err" id="err-cliente">Informe o nome do cliente</div>
-    </div>
-    <div class="field">
-      <label>Produto *</label>
-      <input id="ped-produto" type="text" placeholder="Ex: Bolo de aniversário">
-      <div class="err" id="err-produto">Informe o produto</div>
-    </div>
-    <div class="field">
-      <label>Telefone</label>
-      <input id="ped-fone" type="tel" placeholder="(44) 99999-9999">
-    </div>
-    <div class="field-row">
-      <div class="field">
-        <label>Data de entrega *</label>
-        <input id="ped-data" type="date">
-        <div class="err" id="err-data">Informe a data</div>
-      </div>
-      <div class="field">
-        <label>Horário</label>
-        <input id="ped-hora" type="time">
-      </div>
-    </div>
-    <div class="field-row">
-      <div class="field">
-        <label>Valor total (R$)</label>
-        <input id="ped-valor" type="number" placeholder="0,00" min="0" step="0.01" value="0" oninput="calcRestante()">
-      </div>
-      <div class="field">
-        <label>Sinal (R$)</label>
-        <input id="ped-sinal" type="number" placeholder="0,00" min="0" step="0.01" value="0" oninput="calcRestante()">
-      </div>
-    </div>
-    <div id="restante-box" style="font-size:12px;color:var(--text2);margin-bottom:8px;padding:8px 12px;background:var(--nude);border-radius:8px">Restante: R$0,00</div>
-    <div class="field">
-      <label>Forma de pagamento</label>
-      <select id="ped-pgto">
-        <option>PIX</option><option>Cartão de crédito</option>
-        <option>Cartão de débito</option><option>Dinheiro</option><option>Transferência</option>
-      </select>
-    </div>
-    <div class="field">
-      <label>Status</label>
-      <select id="ped-status">
-        <option value="novo">🆕 Novo</option>
-        <option value="confirmado">✅ Confirmado</option>
-        <option value="producao">🟠 Em produção</option>
-        <option value="pronto">🟢 Pronto</option>
-        <option value="entregue">📦 Entregue</option>
-        <option value="cancelado">❌ Cancelado</option>
-      </select>
-    </div>
-    <div class="field">
-      <label>Observações</label>
-      <input id="ped-obs" type="text" placeholder="Ex: Sem glúten, tema unicórnio…">
-    </div>
-    <input type="hidden" id="ped-id">
-    <button class="btn-primary mt8" onclick="savePedido()">Salvar pedido</button>
-    <button class="btn-danger" id="btn-del" onclick="deletePedido()" style="display:none">Excluir pedido</button>
-    <button class="btn-secondary" onclick="closeSheet('sheet-pedido')">Cancelar</button>
-  </div>
-</div>
-
-<!-- SHEET: DETALHE DIA -->
-<div class="overlay" id="sheet-dia">
-  <div class="sheet">
-    <div class="sheet-handle"></div>
-    <div class="sheet-title" id="sheet-dia-title"></div>
-    <div id="sheet-dia-body"></div>
-    <button class="btn-primary mt8" onclick="openPedidoNoDia()">+ Pedido neste dia</button>
-    <button class="btn-secondary" onclick="closeSheet('sheet-dia')">Fechar</button>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
 
 <script>
-// ── ESTADO ──────────────────────────────────────────
-let pedidos = [];
-let hoje = new Date();
-let mesAtual = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
-let _diaSelecionado = null;
+(function(){
+"use strict";
+var $=function(s,c){return (c||document).querySelector(s)};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
 
-const STATUS = {
-  novo:      { label:'Novo',        cls:'chip-novo',       badge:'s-novo' },
-  confirmado:{ label:'Confirmado',  cls:'chip-confirmado', badge:'s-confirmado' },
-  producao:  { label:'Em produção', cls:'chip-producao',   badge:'s-producao' },
-  pronto:    { label:'Pronto',      cls:'chip-pronto',     badge:'s-pronto' },
-  entregue:  { label:'Entregue',    cls:'chip-entregue',   badge:'s-entregue' },
-  cancelado: { label:'Cancelado',   cls:'chip-cancelado',  badge:'s-cancelado' }
-};
+/* ============ estado ============ */
+var answers={letra:"",sexo:"",mes:"",dia:"",decada:"",ano:"",civil:"",desafio:"",nome:""};
+var step=0, TOTAL_STEPS=9;
 
-const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho',
-               'Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+/* ============ quiz: montar opções ============ */
+var seg=$("#segments");
+for(var i=0;i<TOTAL_STEPS;i++){seg.appendChild(document.createElement("span"))}
+var segEls=$$("span",seg);
 
-// ── PERSIST ──────────────────────────────────────────
-function save() {
-  try { localStorage.setItem('kcl_cal', JSON.stringify(pedidos)); } catch(e){}
+function makeOpt(parent,label,val,cls){
+  var b=document.createElement("button");
+  b.type="button";b.className=cls||"opt";b.innerHTML=label;b.dataset.val=val;
+  parent.appendChild(b);return b;
 }
-function load() {
-  try {
-    const raw = localStorage.getItem('kcl_cal');
-    if (raw) pedidos = JSON.parse(raw);
-  } catch(e){}
+var letterGrid=$("#letterGrid");
+"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(function(L){makeOpt(letterGrid,L,L)});
+var months=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+var monthGrid=$("#monthGrid");
+months.forEach(function(m,idx){makeOpt(monthGrid,m,String(idx+1))});
+var dayGrid=$("#dayGrid");
+for(var d=1;d<=31;d++){makeOpt(dayGrid,String(d),String(d))}
+var decadeGrid=$("#decadeGrid");
+[1930,1940,1950,1960,1970,1980,1990,2000].forEach(function(dec){
+  makeOpt(decadeGrid,dec+"<small>"+dec+" a "+(dec+9)+"</small>",String(dec));
+});
+function buildYears(dec){
+  var yg=$("#yearGrid");yg.innerHTML="";
+  for(var y=dec;y<=dec+9;y++){makeOpt(yg,String(y),String(y))}
+  bindGrid(yg,"ano");
+  $("#yearSub").textContent="Você nasceu na década de "+dec+". Qual o ano exato?";
 }
-
-// ── HELPERS ──────────────────────────────────────────
-const fmt = v => 'R$\u00A0' + (Math.round(v*100)/100).toFixed(2).replace('.',',');
-const safeNum = id => { const v=parseFloat(document.getElementById(id)?.value); return isNaN(v)?0:v; };
-
-function toast(msg) {
-  const t=document.getElementById('toast');
-  t.textContent=msg; t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2200);
-}
-
-function openSheet(id) { document.getElementById(id).classList.add('show'); }
-function closeSheet(id) { document.getElementById(id).classList.remove('show'); }
-document.querySelectorAll('.overlay').forEach(o=>{
-  o.addEventListener('click',e=>{ if(e.target===o) o.classList.remove('show'); });
+var civilOpts=[
+  ["♡","Solteiro(a)","Sua energia está voltada só para você"],
+  ["⚭","Casado(a)","Vocês dividem a mesma frequência em casa"],
+  ["◐","Divorciado(a)","Um ciclo se fechou, outro pode abrir"],
+  ["✦","Viúvo(a)","Uma história que segue viva na sua energia"]
+];
+var civilList=$("#civilList");
+civilOpts.forEach(function(o){
+  var b=document.createElement("button");b.type="button";b.className="list-opt";b.dataset.val=o[1];
+  b.innerHTML='<span class="ico">'+o[0]+'</span><span><span class="tt">'+o[1]+'</span><span class="ds" style="display:block">'+o[2]+'</span></span><span class="arr">›</span>';
+  civilList.appendChild(b);
+});
+var challengeOpts=[
+  ["◉","Finanças","O dinheiro entra, mas não fica. Sempre falta no fim do mês."],
+  ["♡","Relacionamentos","Você se entrega, mas sente que nunca é correspondida como merece."],
+  ["✚","Saúde","O corpo cobra: cansaço, peso, dores que vão e voltam."],
+  ["✦","Propósito","Você sente que nasceu para mais, mas a vida não anda."]
+];
+var challengeList=$("#challengeList");
+challengeOpts.forEach(function(o){
+  var b=document.createElement("button");b.type="button";b.className="list-opt";b.dataset.val=o[1];
+  b.innerHTML='<span class="ico">'+o[0]+'</span><span><span class="tt">'+o[1]+'</span><span class="ds" style="display:block">'+o[2]+'</span></span><span class="arr">›</span>';
+  challengeList.appendChild(b);
 });
 
-// ── MÊS ──────────────────────────────────────────────
-function mudarMes(delta) {
-  mesAtual = new Date(mesAtual.getFullYear(), mesAtual.getMonth()+delta, 1);
-  renderCal();
-}
-
-function renderCal() {
-  const ano = mesAtual.getFullYear();
-  const mes = mesAtual.getMonth();
-  document.getElementById('mes-label').textContent = MESES[mes] + ' ' + ano;
-
-  const primeiroDia = new Date(ano, mes, 1).getDay();
-  const ultimoDia = new Date(ano, mes+1, 0).getDate();
-  const diasAnteriores = new Date(ano, mes, 0).getDate();
-
-  const grid = document.getElementById('cal-grid');
-  grid.innerHTML = '';
-
-  // dias do mês anterior
-  for (let i=primeiroDia-1; i>=0; i--) {
-    grid.appendChild(criarCelula(diasAnteriores-i, ano, mes-1, true));
-  }
-  // dias do mês atual
-  for (let d=1; d<=ultimoDia; d++) {
-    grid.appendChild(criarCelula(d, ano, mes, false));
-  }
-  // completar grade
-  const total = primeiroDia + ultimoDia;
-  const resto = total % 7 === 0 ? 0 : 7 - (total % 7);
-  for (let d=1; d<=resto; d++) {
-    grid.appendChild(criarCelula(d, ano, mes+1, true));
-  }
-
-  renderResumo(ano, mes);
-}
-
-function criarCelula(dia, ano, mes, outroMes) {
-  const cell = document.createElement('div');
-  cell.className = 'dia-cell' + (outroMes?' outro-mes':'');
-
-  const dataStr = `${ano}-${String(mes+1).padStart(2,'0')}-${String(dia).padStart(2,'0')}`;
-  const ehHoje = !outroMes && ano===hoje.getFullYear() && mes===hoje.getMonth() && dia===hoje.getDate();
-  if (ehHoje) cell.classList.add('hoje');
-
-  const pedsDia = pedidos.filter(p=>p.data===dataStr && p.status!=='cancelado');
-
-  let html = `<div class="dia-num">${dia}</div>`;
-  const max = 2;
-  pedsDia.slice(0,max).forEach(p=>{
-    const s = STATUS[p.status]||STATUS.novo;
-    html += `<div class="pedido-chip ${s.cls}" title="${p.cliente}">${p.cliente.split(' ')[0]}</div>`;
+/* ============ quiz: navegação ============ */
+var stepEls=$$(".step");
+function showStep(n){
+  step=n;
+  stepEls.forEach(function(el,idx){el.classList.toggle("active",idx===n)});
+  segEls.forEach(function(s,idx){
+    s.className=idx<n?"done":(idx===n?"now":"");
   });
-  if (pedsDia.length > max) {
-    html += `<div class="mais-badge">+${pedsDia.length-max} mais</div>`;
-  }
-  cell.innerHTML = html;
-
-  cell.addEventListener('click', ()=>abrirDia(dia, mes, ano, dataStr, outroMes));
-  return cell;
+  $("#stepCount").textContent=(n+1)+" / "+TOTAL_STEPS;
+  $("#backBtn").disabled=n===0;
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(n===8){setTimeout(function(){$("#nameInput").focus({preventScroll:true})},350)}
 }
+$("#backBtn").addEventListener("click",function(){if(step>0)showStep(step-1)});
 
-function abrirDia(dia, mes, ano, dataStr, outroMes) {
-  _diaSelecionado = dataStr;
-  const label = `${String(dia).padStart(2,'0')}/${String(mes+1).padStart(2,'0')}/${ano}`;
-  document.getElementById('sheet-dia-title').textContent = label;
-
-  const pedsDia = pedidos.filter(p=>p.data===dataStr);
-  const body = document.getElementById('sheet-dia-body');
-
-  if (pedsDia.length===0) {
-    body.innerHTML=`<div style="text-align:center;padding:24px 0;color:var(--text2);font-size:13px">Nenhum pedido neste dia.</div>`;
-  } else {
-    body.innerHTML = pedsDia.map(p=>{
-      const s=STATUS[p.status]||STATUS.novo;
-      const restante = Math.max(0,p.valor-p.sinal);
-      return `<div class="ped-detalhe" onclick="openPedidoSheet('${p.id}');closeSheet('sheet-dia')">
-        <div class="ped-det-header">
-          <div>
-            <div class="ped-det-nome">${p.cliente}</div>
-            <div class="ped-det-prod">${p.produto}${p.hora?' · '+p.hora:''}</div>
-          </div>
-          <div class="ped-det-valor">${fmt(p.valor)}</div>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <span class="status-badge" style="background:var(--${s.badge}-bg,#eee);color:var(--${s.badge},#333)">${s.label}</span>
-          ${restante>0?`<span style="font-size:11px;color:#9B3A2A;font-weight:600">Resta ${fmt(restante)}</span>`:'<span style="font-size:11px;color:#166534;font-weight:600">Pago ✓</span>'}
-        </div>
-      </div>`;
-    }).join('');
-  }
-  openSheet('sheet-dia');
+var advancing=false;
+function choose(key,val,btn){
+  if(advancing)return;
+  answers[key]=val;
+  var wrap=btn.parentElement;
+  $$(".sel",wrap).forEach(function(el){el.classList.remove("sel")});
+  btn.classList.add("sel");
+  advancing=true;
+  setTimeout(function(){
+    advancing=false;
+    if(key==="decada"){buildYears(parseInt(val,10))}
+    if(step<TOTAL_STEPS-1)showStep(step+1);
+  },300);
 }
-
-function openPedidoNoDia() {
-  closeSheet('sheet-dia');
-  openPedidoSheet(null, _diaSelecionado);
+function bindGrid(grid,key){
+  $$("button",grid).forEach(function(b){
+    b.addEventListener("click",function(){choose(key,b.dataset.val,b)});
+  });
 }
-
-// ── RESUMO MÊS ───────────────────────────────────────
-function renderResumo(ano, mes) {
-  const mesStr = `${ano}-${String(mes+1).padStart(2,'0')}`;
-  const pedsMes = pedidos.filter(p=>p.data?.startsWith(mesStr));
-  const entregues = pedsMes.filter(p=>p.status==='entregue');
-  const fat = entregues.reduce((s,p)=>s+p.valor,0);
-  const emProd = pedsMes.filter(p=>p.status==='producao').length;
-
-  document.getElementById('resumo-mes').innerHTML = `
-    <div class="resumo-card">
-      <div class="resumo-grid">
-        <div class="res-item">
-          <div class="res-label">Pedidos</div>
-          <div class="res-value">${pedsMes.filter(p=>p.status!=='cancelado').length}</div>
-        </div>
-        <div class="res-item">
-          <div class="res-label">Em produção</div>
-          <div class="res-value">${emProd}</div>
-        </div>
-        <div class="res-item">
-          <div class="res-label">Faturado</div>
-          <div class="res-value" style="font-size:14px">${fmt(fat)}</div>
-        </div>
-      </div>
-    </div>`;
-}
-
-// ── PEDIDO SHEET ──────────────────────────────────────
-function openPedidoSheet(id, dataPreenchida=null) {
-  const isNew = !id;
-  document.getElementById('sheet-ped-title').textContent = isNew?'Novo pedido':'Editar pedido';
-  document.getElementById('btn-del').style.display = isNew?'none':'block';
-  document.getElementById('ped-id').value = id||'';
-
-  ['ped-cliente','ped-produto','ped-fone','ped-obs','ped-hora'].forEach(x=>document.getElementById(x).value='');
-  ['ped-valor','ped-sinal'].forEach(x=>document.getElementById(x).value='0');
-  document.getElementById('ped-pgto').value='PIX';
-  document.getElementById('ped-status').value='novo';
-  document.getElementById('ped-data').value = dataPreenchida||'';
-  document.getElementById('restante-box').textContent='Restante: R$0,00';
-  ['err-cliente','err-produto','err-data'].forEach(x=>document.getElementById(x).classList.remove('show'));
-
-  if (!isNew) {
-    const p=pedidos.find(x=>x.id===id);
-    if (!p) return;
-    document.getElementById('ped-cliente').value=p.cliente;
-    document.getElementById('ped-produto').value=p.produto;
-    document.getElementById('ped-fone').value=p.fone||'';
-    document.getElementById('ped-data').value=p.data||'';
-    document.getElementById('ped-hora').value=p.hora||'';
-    document.getElementById('ped-valor').value=p.valor;
-    document.getElementById('ped-sinal').value=p.sinal;
-    document.getElementById('ped-pgto').value=p.pgto||'PIX';
-    document.getElementById('ped-status').value=p.status||'novo';
-    document.getElementById('ped-obs').value=p.obs||'';
-    calcRestante();
-  }
-  openSheet('sheet-pedido');
-}
-
-function calcRestante() {
-  const v=safeNum('ped-valor'), s=safeNum('ped-sinal');
-  const r=Math.max(0,v-s);
-  document.getElementById('restante-box').textContent=`Restante: ${fmt(r)}`;
-}
-
-function savePedido() {
-  const cliente=document.getElementById('ped-cliente').value.trim();
-  const produto=document.getElementById('ped-produto').value.trim();
-  const data=document.getElementById('ped-data').value;
-  let valid=true;
-  document.getElementById('err-cliente').classList.toggle('show',!cliente); if(!cliente) valid=false;
-  document.getElementById('err-produto').classList.toggle('show',!produto); if(!produto) valid=false;
-  document.getElementById('err-data').classList.toggle('show',!data); if(!data) valid=false;
-  if (!valid) return;
-
-  const valor=safeNum('ped-valor'), sinal=safeNum('ped-sinal');
-  const ped={
-    id: document.getElementById('ped-id').value||'p_'+Date.now(),
-    cliente, produto,
-    fone: document.getElementById('ped-fone').value,
-    data,
-    hora: document.getElementById('ped-hora').value,
-    valor, sinal, restante:Math.max(0,valor-sinal),
-    pgto: document.getElementById('ped-pgto').value,
-    status: document.getElementById('ped-status').value,
-    obs: document.getElementById('ped-obs').value
-  };
-
-  const idx=pedidos.findIndex(x=>x.id===ped.id);
-  if (idx>=0) pedidos[idx]=ped; else pedidos.push(ped);
-  save(); closeSheet('sheet-pedido');
-  toast('✅ Pedido salvo!');
-  renderCal();
-}
-
-function deletePedido() {
-  const id=document.getElementById('ped-id').value;
-  if (!id||!confirm('Excluir este pedido?')) return;
-  pedidos=pedidos.filter(x=>x.id!==id);
-  save(); closeSheet('sheet-pedido');
-  toast('🗑 Pedido excluído');
-  renderCal();
-}
-
-// ── INIT ──────────────────────────────────────────────
-window.addEventListener('DOMContentLoaded',()=>{
-  load();
-  renderCal();
+bindGrid(letterGrid,"letra");
+bindGrid(monthGrid,"mes");
+bindGrid(dayGrid,"dia");
+bindGrid(decadeGrid,"decada");
+bindGrid(civilList,"civil");
+bindGrid(challengeList,"desafio");
+$$(".sex-card").forEach(function(b){
+  b.addEventListener("click",function(){choose("sexo",b.dataset.val,b)});
 });
+
+/* ============ numerologia (mapa letra→número) ============ */
+var NUM={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,I:9,J:1,K:2,L:3,M:4,N:5,O:6,P:7,Q:8,R:9,S:1,T:2,U:3,V:4,W:5,X:6,Y:7,Z:8};
+function stripAccents(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"")}
+function nameLetters(nome){
+  return stripAccents(nome).toUpperCase().replace(/[^A-Z]/g,"").split("").map(function(ch){
+    return {ch:ch,n:NUM[ch]||0};
+  });
+}
+function travaSet(letters){
+  /* número que mais se repete nas letras do nome; empate, o menor */
+  var count={};
+  letters.forEach(function(l){count[l.n]=(count[l.n]||0)+1});
+  var best=1,bestCount=-1;
+  for(var n=1;n<=9;n++){if((count[n]||0)>bestCount){bestCount=count[n]||0;best=n}}
+  var set={};set[best]=true;return set;
+}
+function renderLetters(container,nome,animate){
+  container.innerHTML="";
+  var letters=nameLetters(nome).slice(0,24);
+  var trava=travaSet(letters);
+  letters.forEach(function(l,idx){
+    var s=document.createElement("span");
+    s.className="lt"+(trava[l.n]?" trava":"");
+    s.innerHTML=l.ch+"<small>"+l.n+"</small>";
+    container.appendChild(s);
+    if(animate){setTimeout(function(){s.classList.add("on")},120*idx)}
+    else{s.classList.add("on")}
+  });
+}
+
+/* ============ nome → loading ============ */
+$("#nameForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var nome=$("#nameInput").value.trim().replace(/\s+/g," ");
+  if(nome.length<3||nome.indexOf(" ")<0){
+    $("#nameErr").textContent="Digite seu nome e sobrenome, do jeito que você assina.";
+    $("#nameInput").focus();return;
+  }
+  $("#nameErr").textContent="";
+  answers.nome=nome;
+  startLoading();
+});
+
+function firstName(){return answers.nome.split(" ")[0]}
+
+function startLoading(){
+  $("#quizScreen").style.display="none";
+  var ls=$("#loadingScreen");ls.classList.add("active");
+  window.scrollTo(0,0);
+  $("#loadingName").textContent=answers.nome;
+  renderLetters($("#letterStrip"),answers.nome,true);
+  buildSequence();
+
+  var checks=$$("#checks li");
+  var texts=[
+    "Mapeando as letras de "+answers.nome,
+    "Cruzando com "+answers.dia+"/"+answers.mes+"/"+answers.ano,
+    "Identificando as letras de trava",
+    "Calculando o número do seu nome",
+    "Preparando a leitura de "+firstName()
+  ];
+  checks.forEach(function(li,idx){
+    li.className="";$("[data-txt]",li).textContent=texts[idx];
+  });
+  $("#loadingDone").classList.remove("on");
+
+  var DUR=5200,elapsed=0;
+  var prog=$("#orbProg"),pct=$("#orbPct"),CIRC=465;
+  var iv=setInterval(function(){
+    elapsed+=60;
+    var p=Math.min(1,elapsed/DUR);
+    var eased=1-Math.pow(1-p,2);
+    pct.textContent=Math.round(eased*100);
+    prog.style.strokeDashoffset=String(CIRC*(1-eased));
+    var activeIdx=Math.min(checks.length-1,Math.floor(p*checks.length));
+    checks.forEach(function(li,idx){
+      li.className=idx<activeIdx||p>=1?"done":(idx===activeIdx?"doing":"");
+    });
+    if(p>=1){
+      clearInterval(iv);
+      setTimeout(function(){
+        var done=$("#loadingDone");done.classList.add("on");
+        done.scrollIntoView({behavior:"smooth",block:"center"});
+      },350);
+    }
+  },60);
+}
+
+/* ============ VSL híbrida personalizada, voz feminina ============
+   A página monta a sequência conforme o quiz: abertura, o trecho do
+   número que mais se repete nas letras do nome completo dela, o
+   trecho do assunto marcado, meio e oferta. Cada trecho tem suas
+   legendas com tempos relativos ao próprio áudio, máx. 2 linhas. */
+var SEG_CUES = {"abertura":{"d":32.44,"c":[[0.0,2.0,"Olha bem pra essas pedras."],[2.0,3.0,"É o seu nome."],[3.0,7.99,"E tem um número escondido nele, que aparece mais do que todos os"],[7.99,8.53,"outros."],[8.53,10.69,"Cada letra tem o seu número."],[10.69,13.91,"O A vale um, o B vale dois, o C vale três."],[13.91,18.3,"E quando a roda para no seu nome, algumas pedras acendem."],[18.3,19.06,"São essas."],[19.06,24.05,"Na numerologia, o número que mais se repete é o que mais pesa na"],[24.05,25.21,"vida da pessoa."],[25.21,28.67,"É ele que puxa você, sempre, pro mesmo lugar."],[28.67,32.44,"E o seu já foi calculado enquanto você respondia."]]},"numero1":{"d":21.8,"c":[[0.0,1.48,"O seu é o número um."],[1.48,3.86,"O um é o número de quem resolve."],[3.86,5.56,"Quebrou, você conserta."],[5.56,7.49,"Apertou, você dá um jeito."],[7.49,10.97,"E todo mundo em volta já se acostumou com isso."],[10.97,15.42,"Só que, na hora em que é você quem precisa, ninguém percebe."],[15.42,18.24,"Você virou a pessoa forte da história."],[18.24,21.8,"E pessoa forte chora escondido, pra ninguém ver."]]},"numero2":{"d":20.04,"c":[[0.0,1.66,"O seu é o número dois."],[1.66,4.46,"O dois é o número de quem sente tudo."],[4.46,9.05,"Você lê a cara de cada um, e segura uma resposta aqui, outra"],[9.05,11.04,"ali, só pra não ter briga."],[11.04,13.39,"E fica tudo em paz, menos você."],[13.39,17.82,"Porque o que você engole vai pesando, até o dia em que uma"],[17.82,20.04,"bobagem faz tudo transbordar."]]},"numero3":{"d":21.16,"c":[[0.0,1.61,"O seu é o número três."],[1.61,4.67,"O três é o número de quem ilumina o lugar."],[4.67,7.22,"Ideia não falta, vontade não falta."],[7.22,10.14,"E você começa sempre com o coração todo."],[10.14,14.71,"Só que no meio do caminho aparece outra coisa, e mais outra, e"],[14.71,17.15,"aquela primeira fica pela metade."],[17.15,21.16,"E de noite vem a pergunta: por que eu não termino nada?"]]},"numero4":{"d":21.04,"c":[[0.0,1.8,"O seu é o número quatro."],[1.8,5.41,"O quatro é o número de quem segura a casa em pé."],[5.41,9.09,"Conta, horário, compromisso, tudo passa por você."],[9.09,10.82,"Se você parar, desanda."],[10.82,12.85,"E por isso você nunca para."],[12.85,16.38,"Só que ninguém vê o tamanho do que você segura."],[16.38,21.04,"E qualquer imprevisto parece que vai derrubar tudo de uma vez."]]},"numero5":{"d":20.08,"c":[[0.0,1.63,"O seu é o número cinco."],[1.63,5.73,"O cinco é o número de quem não nasceu pra viver em gaiola."],[5.73,8.98,"Você se adapta, recomeça, dá a volta por cima."],[8.98,13.05,"Só que, quando a coisa finalmente vai dar certo, bate uma"],[13.05,16.62,"inquietação, e você vai embora um pouquinho antes."],[16.62,20.08,"Aí olha pra trás e pensa: e se eu tivesse ficado?"]]},"numero6":{"d":18.6,"c":[[0.0,1.64,"O seu é o número seis."],[1.64,4.03,"O seis é o número de quem cuida."],[4.03,7.84,"Da casa, da família, dos amigos, de quem nem pediu."],[7.84,10.23,"Todo mundo sabe onde achar colo."],[10.23,15.06,"Só que no fim do dia, quando a casa finalmente fica quieta, você"],[15.06,18.6,"percebe que ninguém perguntou como você estava."]]},"numero7":{"d":18.04,"c":[[0.0,1.62,"O seu é o número sete."],[1.62,5.67,"O sete é o número de quem enxerga por baixo das coisas."],[5.67,9.94,"Você percebe a mentira antes de a pessoa terminar a frase."],[9.94,13.55,"Só que você guarda tanto, que acham que é frieza."],[13.55,18.04,"E por dentro você está sentindo tudo, sem ter com quem falar."]]},"numero8":{"d":20.84,"c":[[0.0,1.67,"O seu é o número oito."],[1.67,4.26,"O oito é o número de quem comanda."],[4.26,9.12,"Você vê o problema antes de todo mundo, e já sabe o que tem que"],[9.12,9.89,"ser feito."],[9.89,12.32,"Só que, se você soltar, desanda."],[12.32,13.92,"Então você não solta."],[13.92,17.42,"Nem o trabalho, nem a família, nem o dinheiro."],[17.42,20.84,"E faz tempo que você não descansa de verdade."]]},"numero9":{"d":20.08,"c":[[0.0,1.63,"O seu é o número nove."],[1.63,4.08,"O nove é o número de quem perdoa."],[4.08,8.66,"Você entende o lado de todo mundo, dá mais uma chance, espera"],[8.66,9.71,"mais um pouco."],[9.71,14.43,"Só que tem história que já acabou faz tempo, e continua morando"],[14.43,15.56,"dentro de você."],[15.56,20.08,"E enquanto ela mora aí, não sobra lugar pra nada novo entrar."]]},"assunto_financas":{"d":21.16,"c":[[0.0,4.17,"E você marcou que são as finanças que tiram o seu sono."],[4.17,5.92,"Então pensa no seu mês."],[5.92,10.75,"O dinheiro entra, aparece uma conta, aparece alguém precisando,"],[10.75,12.44,"aparece um imprevisto."],[12.44,14.94,"E quando chega a sua vez, já foi."],[14.94,19.85,"Você trabalha, você se esforça, e a sensação é de que o dinheiro"],[19.85,21.16,"escorre pela mão."]]},"assunto_relacionamentos":{"d":21.52,"c":[[0.0,4.46,"E você marcou que são os relacionamentos que tiram o seu sono."],[4.46,7.63,"Então pensa em quem já passou pela sua vida."],[7.63,12.28,"Muda o rosto, muda o nome, e chega uma hora em que você escuta a"],[12.28,15.55,"mesma frase, e sente o mesmo aperto no peito."],[15.55,20.06,"Você dá tudo de si, e mesmo assim parece que nunca é escolhida"],[20.06,21.52,"do jeito que merece."]]},"assunto_saude":{"d":18.96,"c":[[0.0,3.99,"E você marcou que é a sua saúde que tira o seu sono."],[3.99,5.91,"Então pensa no seu corpo."],[5.91,10.88,"O cansaço que não passa, a cabeça que não desliga, a energia que"],[10.88,12.44,"some no meio do dia."],[12.44,17.33,"Você cuida de todo mundo, e vai deixando você por último, até o"],[17.33,18.96,"corpo cobrar a conta."]]},"assunto_proposito":{"d":17.48,"c":[[0.0,4.01,"E você marcou que é o seu propósito que tira o seu sono."],[4.01,6.09,"Então pensa na sua vida hoje."],[6.09,10.58,"Você faz o que tem que fazer, cumpre tudo, e mesmo assim sente"],[10.58,12.25,"que falta alguma coisa."],[12.25,16.75,"Como se você estivesse vivendo a vida que esperavam de você, e"],[16.75,17.48,"não a sua."]]},"meio":{"d":134.96,"c":[[0.0,4.1,"Aí vira o ano, você promete que agora vai ser diferente."],[4.1,7.03,"E em março já está vivendo tudo de novo."],[7.03,11.27,"Mudaram as pessoas, mudou o lugar, e a história é a mesma."],[11.27,13.17,"E olha que você já tentou."],[13.17,17.63,"Já conversou, já rezou, já leu horóscopo, já jurou que era a"],[17.63,18.44,"última vez."],[18.44,22.76,"Só que ninguém nunca parou pra mostrar qual é o seu padrão."],[22.76,25.98,"E o que a gente não enxerga, a gente repete."],[25.98,29.2,"Pensa numa chave boa numa fechadura travada."],[29.2,31.98,"Você força, força, e a porta não abre."],[31.98,33.81,"O problema não é a chave."],[33.81,34.76,"E não é você."],[34.76,37.18,"É a trava que ninguém te mostrou."],[37.18,41.35,"No seu nome, essa trava tem número, tem letra e tem data."],[41.35,46.09,"E ela pode ser destravada, sem trocar de nome, sem cartório, sem"],[46.09,47.21,"avisar ninguém."],[47.21,49.33,"É isso que o seu mapa mostra."],[49.33,53.99,"O mapa As Letras que Pesam, calculado com o seu nome completo e"],[53.99,55.84,"a sua data de nascimento."],[55.84,60.52,"Quando você abre, entende por que esse número pesa tanto na sua"],[60.52,60.89,"vida."],[60.89,65.43,"Descobre os números que faltam no seu nome, que é bem ali que"],[65.43,70.18,"você costuma travar, com um exercício simples pra destravar cada"],[70.18,70.41,"um."],[70.41,75.0,"E recebe o seu ano de dois mil e vinte e sete inteiro marcado,"],[75.0,79.66,"dia por dia: o dia de começar, o dia de cuidar do que é seu e o"],[79.66,83.58,"dia de encerrar o que já devia ter acabado faz tempo."],[83.58,87.46,"O seu próximo dia de começar já apareceu no seu mapa."],[87.46,91.19,"Imagina entrar nele sabendo exatamente o que fazer."],[91.19,95.5,"A Marlene, de cinquenta e dois anos, de Belo Horizonte, me"],[95.5,100.02,"escreveu assim: eu me reconheci em cada página, chorei lendo,"],[100.02,102.17,"era a minha vida escrita ali."],[102.17,106.63,"E a Cida, de Porto Alegre, contou que três semanas depois de"],[106.63,111.38,"abrir o mapa, recebeu de volta um dinheiro que ela já tinha dado"],[111.38,115.69,"como perdido, quase quatro mil reais, e pagou a dívida que"],[115.69,117.1,"tirava o sono dela."],[117.1,121.48,"A Edna, viúva, de Caxias do Sul, voltou a sair, conheceu um"],[121.48,125.63,"homem bom na data que o mapa marcou pra ela, e hoje está"],[125.63,128.08,"namorando depois de anos sozinha."],[128.08,129.03,"Não é mágica."],[129.03,133.55,"É você parando de forçar a fechadura errada, e usando a chave"],[133.55,134.96,"certa no dia certo."]]},"oferta":{"d":101.72,"c":[[0.0,3.27,"Agora presta atenção no que você recebe hoje."],[3.27,7.91,"O seu mapa completo, letra por letra, com o número que pesa, os"],[7.91,12.48,"números que faltam e o seu dois mil e vinte e sete marcado dia"],[12.48,13.07,"por dia."],[13.07,17.49,"Junto vão três presentes: o calendário de dois mil e vinte e"],[17.49,21.99,"sete em PDF pra imprimir e guardar na bolsa, de trinta e sete"],[21.99,22.44,"reais."],[22.44,26.92,"O guia dos números que faltam, com o exercício de cada um, de"],[26.92,28.53,"quarenta e sete reais."],[28.53,33.23,"E o ritual de abertura do mês, pra começar cada mês alinhada com"],[33.23,36.16,"o seu número, de cinquenta e sete reais."],[36.16,39.72,"Somando tudo, daria cento e oitenta e oito reais."],[39.72,41.39,"Mas você não paga isso."],[41.39,45.87,"Tem numerólogo que cobra mais de duzentos reais pra responder"],[45.87,47.27,"uma única pergunta."],[47.27,51.74,"O seu mapa inteiro, com os três presentes, sai por quarenta e"],[51.74,54.96,"sete reais, uma vez só, no Pix ou no cartão."],[54.96,57.43,"E você lê primeiro, decide depois."],[57.43,61.06,"Abre, lê com calma, vai conferindo com a sua vida."],[61.06,65.67,"Se em até trinta dias você não se reconhecer ali, é só pedir, e"],[65.67,69.7,"o dinheiro volta inteiro, sem pergunta, sem burocracia."],[69.7,71.08,"O risco é todo meu."],[71.08,75.73,"Então toca no botão aqui embaixo, coloca seu nome, seu e-mail e"],[75.73,79.93,"seu WhatsApp, e em poucos minutos o seu mapa chega no seu"],[79.93,80.52,"celular."],[80.52,84.7,"Você pode fechar essa tela agora, e entrar em mais um ano"],[84.7,88.51,"carregando o mesmo peso, repetindo a mesma história."],[88.51,93.06,"Ou pode, daqui a um minuto, estar lendo o que o seu nome tenta"],[93.06,94.6,"te mostrar faz tempo."],[94.6,96.86,"As suas letras já estão acesas."],[96.86,98.09,"Agora é com você."],[98.09,101.72,"Clica em Quero meu mapa por quarenta e sete reais."]]}};
+var NUMERO_TITULOS = {
+  1:"Quem <em>resolve</em>", 2:"Quem <em>sente tudo</em>", 3:"Quem <em>ilumina</em>",
+  4:"Quem segura <em>a casa em pé</em>", 5:"Quem não nasceu <em>pra gaiola</em>",
+  6:"Quem <em>cuida</em>", 7:"Quem enxerga <em>por baixo</em>",
+  8:"Quem <em>comanda</em>", 9:"Quem <em>perdoa</em>"
+};
+var NUMERO_NOMES = {1:"um",2:"dois",3:"três",4:"quatro",5:"cinco",6:"seis",7:"sete",8:"oito",9:"nove"};
+var ASSUNTO_MAP = {
+  "Finanças":{key:"assunto_financas", headline:"O dinheiro <em>escorre pela mão</em>",
+    chip:"Você marcou: Finanças", sub:"Entra, aparece uma conta, aparece um imprevisto.<br>E quando chega a sua vez, já foi."},
+  "Relacionamentos":{key:"assunto_relacionamentos", headline:"Nunca é escolhida<br><em>como merece</em>",
+    chip:"Você marcou: Relacionamentos", sub:"Muda o rosto, muda o nome.<br>E a mesma frase volta, com o mesmo aperto no peito."},
+  "Saúde":{key:"assunto_saude", headline:"Você, sempre<br><em>por último</em>",
+    chip:"Você marcou: Saúde", sub:"O cansaço que não passa, a cabeça que não desliga.<br>Até o corpo cobrar a conta."},
+  "Propósito":{key:"assunto_proposito", headline:"Falta<br><em>alguma coisa</em>",
+    chip:"Você marcou: Propósito", sub:"Você cumpre tudo, e mesmo assim sente o vazio.<br>Como se vivesse a vida que esperavam de você."}
+};
+function dominantNumber(nome){
+  var letters = nameLetters(nome), count = {}, best = 1, bestCount = -1;
+  letters.forEach(function(l){ count[l.n] = (count[l.n]||0) + 1; });
+  for(var n = 1; n <= 9; n++){
+    if((count[n]||0) > bestCount){ bestCount = count[n]||0; best = n; }
+  }
+  return best;
+}
+function renderStones(container, nome, dom){
+  container.innerHTML = "";
+  nameLetters(nome).slice(0, 24).forEach(function(l){
+    var s = document.createElement("span");
+    s.className = "stone" + (l.n === dom ? " is-dom" : "");
+    s.innerHTML = l.ch + "<small>" + l.n + "</small>";
+    container.appendChild(s);
+  });
+}
+function buildCalendar(){
+  var grid = $("#calGrid");
+  if(!grid || grid.children.length) return;
+  var marks = {3:"start", 9:"care", 14:"end", 18:"start", 23:"care", 27:"end", 30:"start"};
+  for(var d = 1; d <= 31; d++){
+    var cell = document.createElement("span");
+    cell.className = "cal-day" + (marks[d] ? " " + marks[d] : "");
+    cell.textContent = d;
+    grid.appendChild(cell);
+  }
+}
+
+
+/* ============ página abaixo do player: prova, mapa, calendário, virada ============ */
+function reduceNum(n){ while(n > 9){ n = String(n).split("").reduce(function(a,c){ return a + (+c); }, 0); } return n; }
+function januaryMarks(){
+  var bd = parseInt(answers.dia, 10) || 1, bm = parseInt(answers.mes, 10) || 1;
+  var personalYear = reduceNum(bd + bm + 2 + 0 + 2 + 7);
+  var personalMonth = reduceNum(personalYear + 1);
+  var marks = {};
+  for(var d = 1; d <= 31; d++){
+    var v = reduceNum(personalMonth + d);
+    if(v === 1) marks[d] = "start";
+    else if(v === 4 || v === 6) marks[d] = "care";
+    else if(v === 9) marks[d] = "end";
+  }
+  return marks;
+}
+function fillCalendar(el, marks, blankCls, dayCls){
+  if(!el) return;
+  el.innerHTML = "";
+  var firstDow = new Date(2027, 0, 1).getDay();
+  for(var i = 0; i < firstDow; i++){
+    var b = document.createElement("span");
+    b.className = blankCls; el.appendChild(b);
+  }
+  for(var d = 1; d <= 31; d++){
+    var c = document.createElement("span");
+    c.className = dayCls + (marks[d] ? " " + marks[d] : "");
+    c.textContent = d;
+    el.appendChild(c);
+  }
+}
+var WEEKDAYS = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+function populateOffer(){
+  if(!answers.nome) return;
+  var nome = answers.nome, primeiro = firstName();
+  $("#urgencyTitle").innerHTML = primeiro + ", seu janeiro de 2027 já está <em>marcado</em>";
+  $("#mapName").textContent = nome;
+  $("#mapNumber").textContent = domNumber;
+  $("#mapNumberCap").textContent = "o número " + NUMERO_NOMES[domNumber] + " é o que mais se repete nas letras do seu nome, e o seu mapa mostra por que ele pesa tanto na sua vida";
+  var present = {};
+  nameLetters(nome).forEach(function(l){ present[l.n] = true; });
+  var missing = [];
+  for(var n = 1; n <= 9; n++){ if(!present[n]) missing.push(n); }
+  var box = $("#mapMissing"); box.innerHTML = "";
+  if(missing.length){
+    missing.forEach(function(n){
+      var sp = document.createElement("span"); sp.textContent = n; box.appendChild(sp);
+    });
+    $("#mapMissingCap").textContent = "Falta" + (missing.length > 1 ? "m" : "") + " no seu nome, e é bem ali que você costuma travar. Cada número vem com um exercício simples pra destravar.";
+  }else{
+    box.innerHTML = '<span style="width:auto;height:auto;border-radius:99px;padding:12px 20px;font-size:16px;font-family:var(--sans)">Nenhum número falta</span>';
+    $("#mapMissingCap").textContent = "Todos os números aparecem no seu nome. O seu mapa mostra como usar cada um a seu favor.";
+  }
+  var marks = januaryMarks();
+  fillCalendar($("#janCal"), marks, "d blank", "d");
+  fillCalendar($("#miniCal"), marks, "blank", "");
+  $("#calFor").innerHTML = "Marcado para <b>" + nome.replace(/&/g,"&amp;").replace(/</g,"&lt;") + "</b>, a partir do seu nome e da sua data de nascimento";
+  var nextStart = null;
+  for(var d = 1; d <= 31; d++){ if(marks[d] === "start"){ nextStart = d; break; } }
+  if(nextStart){
+    var wd = WEEKDAYS[new Date(2027, 0, nextStart).getDay()];
+    $("#nextDateChip").textContent = "✦ Seu primeiro dia de começar em 2027: " + nextStart + " de janeiro, " + wd;
+    $("#calNote").innerHTML = "Seu primeiro dia de começar cai em <b>" + nextStart + " de janeiro, " + wd + "</b>. E janeiro é só o começo: <b>os 12 meses de 2027</b> vêm marcados desse jeito no seu mapa, pra você saber a energia de cada dia antes dele chegar.";
+  }
+}
+var countdownTimer = null;
+function startCountdown(){
+  var target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+  function tickCd(){
+    var diff = target - Date.now();
+    if(diff <= 0){
+      $("#cdDays").textContent = "0"; $("#cdHours").textContent = "00";
+      $("#cdMins").textContent = "00"; $("#cdSecs").textContent = "00";
+      $("#countdownLabel").textContent = "2027 já começou. Janeiro continua marcado pra você, e ainda dá tempo de entrar nele sabendo os seus dias.";
+      if(countdownTimer) clearInterval(countdownTimer);
+      return;
+    }
+    var sec = Math.floor(diff / 1000);
+    $("#cdDays").textContent = Math.floor(sec / 86400);
+    $("#cdHours").textContent = ("0" + Math.floor(sec % 86400 / 3600)).slice(-2);
+    $("#cdMins").textContent = ("0" + Math.floor(sec % 3600 / 60)).slice(-2);
+    $("#cdSecs").textContent = ("0" + (sec % 60)).slice(-2);
+  }
+  tickCd();
+  if(countdownTimer) clearInterval(countdownTimer);
+  countdownTimer = setInterval(tickCd, 1000);
+}
+
+/* sequência montada para ela */
+var sequence = [], offsets = [], DURATION = 312, domNumber = 1;
+var REVEAL_SEG = "oferta", REVEAL_AT = 36.16, PRICE_AT = 47.27;
+function buildSequence(){
+  domNumber = dominantNumber(answers.nome);
+  var assunto = ASSUNTO_MAP[answers.desafio] || ASSUNTO_MAP["Finanças"];
+  var keys = ["abertura", "numero" + domNumber, assunto.key, "meio", "oferta"];
+  sequence = keys.map(function(k){
+    return {key:k, src:"assets/audio/" + k + ".mp3", dur:SEG_CUES[k].d, cues:SEG_CUES[k].c};
+  });
+  offsets = []; var acc = 0;
+  sequence.forEach(function(s){ offsets.push(acc); acc += s.dur; });
+  DURATION = acc;
+  /* textos personalizados das cenas */
+  $("#numeroHeadline").innerHTML = NUMERO_TITULOS[domNumber];
+  $("#numeroBig").textContent = domNumber;
+  $("#numeroChip").textContent = "O número " + NUMERO_NOMES[domNumber] + " é o que mais se repete no seu nome";
+  $("#assuntoHeadline").innerHTML = assunto.headline;
+  $("#assuntoChip").textContent = assunto.chip;
+  $("#assuntoSub").innerHTML = assunto.sub;
+  renderStones($("#stonesAbertura"), answers.nome, domNumber);
+  renderStones($("#stonesNumero"), answers.nome, domNumber);
+  buildCalendar();
+  populateOffer();
+  $("#fakeProgressFill").style.width = "0%";
+  segIdx = 0; curTime = 0; lastCueKey = "";
+  loadSegment(0, activeAudio, 0);
+  preloadNext();
+}
+
+/* dois áudios em ping-pong: o próximo trecho já vem carregado,
+   então a troca acontece sem pausa perceptível */
+var playing = false, curTime = 0, revealed = false, rafId = null;
+var segIdx = 0, lastCueKey = "";
+var activeAudio = $("#audioA"), standbyAudio = $("#audioB");
+var sceneEls = $$(".scene"), bgEls = $$(".bg-layer"), timedEls = $$("[data-at]"),
+    captionEl = $("#caption");
+
+function loadSegment(idx, el, atTime){
+  el.src = sequence[idx].src;
+  el.preload = "auto";
+  el.playbackRate = 1;
+  el.muted = false;
+  if(atTime > 0){
+    var seekOnce = function(){
+      el.removeEventListener("loadedmetadata", seekOnce);
+      try{ el.currentTime = atTime; }catch(e){}
+    };
+    el.addEventListener("loadedmetadata", seekOnce);
+  }
+  el.load();
+}
+function preloadNext(){
+  if(segIdx + 1 < sequence.length) loadSegment(segIdx + 1, standbyAudio, 0);
+}
+function localTime(){ return activeAudio.currentTime || 0; }
+function globalTime(){ return (offsets[segIdx] || 0) + localTime(); }
+function cueAt(seg, t){
+  for(var i = 0; i < seg.cues.length; i++){
+    if(t >= seg.cues[i][0] && t < seg.cues[i][1]) return i;
+  }
+  return t < seg.cues[0][0] ? 0 : seg.cues.length - 1;
+}
+function highlightCaption(text){
+  var safe = text.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+  return safe.replace(/(quarenta e sete reais|cento e oitenta e oito reais|As Letras que Pesam|Quero meu mapa por quarenta e sete reais|número que mais se repete|números que faltam|dois mil e vinte e sete|trinta dias)/gi, '<span class="hl">$1</span>');
+}
+/* Barra falsa estilo Tynk: prende a lead sem mostrar tempo nenhum.
+   Avanca rapido no comeco e desacelera: cerca de 50% no primeiro
+   minuto, 75% aos dois minutos e meio, 90% na revelacao do preco,
+   e so completa no fim real da VSL. Nao recebe clique nem arrasto. */
+function fakeProgress(t){
+  if(DURATION <= 0) return 0;
+  if(t >= DURATION) return 100;
+  var priceAt = (offsets[sequence.length - 1] || 0) + PRICE_AT;
+  var marks = [[0, 0], [60, 50], [150, 75], [priceAt, 90], [DURATION, 100]];
+  for(var i = 1; i < marks.length; i++){
+    if(t <= marks[i][0]){
+      var t0 = marks[i-1][0], p0 = marks[i-1][1];
+      var t1 = marks[i][0], p1 = marks[i][1];
+      if(t1 <= t0) return p1;
+      return p0 + (p1 - p0) * ((t - t0) / (t1 - t0));
+    }
+  }
+  return 100;
+}
+function renderPlayer(){
+  if(!sequence.length) return;
+  var seg = sequence[segIdx], t = localTime();
+  curTime = globalTime();
+  sceneEls.forEach(function(el){ el.classList.toggle("on", el.dataset.scene === seg.key || (seg.key.indexOf("numero") === 0 && el.dataset.scene === "numero") || (seg.key.indexOf("assunto") === 0 && el.dataset.scene === "assunto")); });
+  bgEls.forEach(function(el){
+    var bg = el.dataset.bg;
+    var on = bg === seg.key ||
+      (bg === "numero" && seg.key.indexOf("numero") === 0) ||
+      (bg === "assunto" && seg.key.indexOf("assunto") === 0);
+    el.classList.toggle("on", on);
+  });
+  var sceneKey = seg.key.indexOf("numero") === 0 ? "numero" :
+                 seg.key.indexOf("assunto") === 0 ? "assunto" : seg.key;
+  timedEls.forEach(function(el){
+    var show = el.dataset.seg === sceneKey &&
+      t >= parseFloat(el.dataset.at) &&
+      t < (el.dataset.until ? parseFloat(el.dataset.until) : Infinity);
+    if(show){
+      if(el.classList.contains("gone")){ el.classList.remove("gone"); void el.offsetWidth; }
+      el.classList.add("in");
+    }else{
+      el.classList.remove("in");
+      el.classList.add("gone");
+    }
+  });
+  /* pedras do número dela acendem na abertura e ficam acesas na leitura */
+  var lit = (seg.key === "abertura" && t >= 13.91) || seg.key.indexOf("numero") === 0;
+  $$(".stone.is-dom").forEach(function(s){ s.classList.toggle("lit", lit); });
+  /* legenda: um único elemento, troca instantânea e atômica */
+  var idx = cueAt(seg, t), cueKey = seg.key + ":" + idx;
+  if(cueKey !== lastCueKey){
+    captionEl.innerHTML = highlightCaption(seg.cues[idx][2]);
+    lastCueKey = cueKey;
+  }
+  $("#fakeProgressFill").style.width = fakeProgress(curTime) + "%";
+  $("#priceReveal").classList.toggle("on", seg.key === "oferta" && t >= PRICE_AT);
+  if(seg.key === REVEAL_SEG && t >= REVEAL_AT && !revealed){
+    revealed = true;
+    $("#buyZone").classList.add("on");
+    $("#offer").classList.add("on");
+    $("#soundHint").style.display = "none";
+  }
+}
+function tick(){
+  if(!playing) return;
+  renderPlayer();
+  rafId = requestAnimationFrame(tick);
+}
+function playAudioEl(el){
+  el.playbackRate = 1;
+  el.muted = false;
+  var pr = el.play();
+  if(pr && pr.catch) pr.catch(function(){
+    playing = false;
+    showPlayOverlay();
+  });
+}
+function showPlayOverlay(){
+  $("#playOverlayText").textContent = globalTime() > 1 ? "TOQUE PARA CONTINUAR" : "ASSISTIR MINHA ANÁLISE";
+  $("#tapToggle").setAttribute("aria-label", globalTime() > 1 ? "Continuar a análise" : "Assistir minha análise");
+  $("#playOverlay").classList.remove("hide");
+}
+function playVideo(){
+  if(segIdx >= sequence.length - 1 && localTime() >= sequence[segIdx].dur - 0.15){
+    seekTo(0);
+  }
+  $("#endOverlay").classList.remove("on");
+  $("#playOverlay").classList.add("hide");
+  $("#tapToggle").disabled = false;
+  $("#tapToggle").setAttribute("aria-label", "Pausar a análise");
+  playing = true; lastCueKey = "";
+  playAudioEl(activeAudio);
+  renderPlayer();
+  if(rafId) cancelAnimationFrame(rafId);
+  rafId = requestAnimationFrame(tick);
+}
+function pauseVideo(){
+  playing = false;
+  if(rafId) cancelAnimationFrame(rafId);
+  activeAudio.pause();
+  renderPlayer();
+  if(!$("#endOverlay").classList.contains("on")) showPlayOverlay();
+}
+function onSegmentEnded(){
+  if(segIdx < sequence.length - 1){
+    segIdx++;
+    var old = activeAudio;
+    activeAudio = standbyAudio;
+    standbyAudio = old;
+    lastCueKey = "";
+    if(playing) playAudioEl(activeAudio);
+    preloadNext();
+    renderPlayer();
+  }else{
+    playing = false;
+    if(rafId) cancelAnimationFrame(rafId);
+    renderPlayer();
+    $("#fakeProgressFill").style.width = "100%";
+    $("#playOverlay").classList.add("hide");
+    $("#tapToggle").disabled = true;
+    $("#buyZone").classList.add("on");
+    $("#offer").classList.add("on");
+    $("#endOverlay").classList.add("on");
+  }
+}
+[$("#audioA"), $("#audioB")].forEach(function(el){
+  el.addEventListener("ended", function(){ if(el === activeAudio) onSegmentEnded(); });
+  el.addEventListener("timeupdate", function(){
+    if(el === activeAudio && !el.seeking) renderPlayer();
+  });
+  el.addEventListener("seeked", function(){
+    if(el === activeAudio){ lastCueKey = ""; renderPlayer(); }
+  });
+});
+/* Player formato Tynk: tocar em qualquer lugar do player pausa e
+   retoma, com icone grande de play enquanto pausado. Os botoes da
+   tela final (comprar e assistir novamente) nao pausam nem retomam. */
+$("#tapToggle").addEventListener("click", function(){
+  if($("#endOverlay").classList.contains("on")) return;
+  playing ? pauseVideo() : playVideo();
+});
+function restartVideo(){
+  $("#fakeProgressFill").style.width = "0%";
+  seekTo(0);
+  playVideo();
+}
+$("#replayBtn").addEventListener("click", restartVideo);
+/* Uso interno apenas, para o assistir novamente da tela final.
+   Nao existe controle na tela para avancar ou voltar. */
+function seekTo(t){
+  t = Math.max(0, Math.min(DURATION - 0.05, t));
+  var idx = 0;
+  for(var i = 0; i < sequence.length; i++){ if(t >= offsets[i]) idx = i; }
+  var local = t - offsets[idx];
+  $("#endOverlay").classList.remove("on");
+  lastCueKey = "";
+  if(idx === segIdx){
+    try{ activeAudio.currentTime = local; }catch(e){}
+    renderPlayer();
+  }else{
+    var wasPlaying = playing;
+    activeAudio.pause();
+    segIdx = idx;
+    loadSegment(idx, activeAudio, local);
+    preloadNext();
+    if(wasPlaying) playAudioEl(activeAudio);
+    renderPlayer();
+  }
+  /* oferta, depois de revelada, nao esconde de novo ao assistir novamente */
+}
+document.addEventListener("visibilitychange", function(){
+  if(document.hidden && playing) pauseVideo();
+});
+
+/* ============ entrar na VSL ============ */
+$("#watchBtn").addEventListener("click",function(){
+  $("#loadingScreen").classList.remove("active");
+  $("#vslScreen").classList.add("active");
+  window.scrollTo(0,0);
+  $("#playerName").textContent=answers.nome;
+  $("#vslTitle").innerHTML=firstName()+", a leitura do seu nome está pronta";
+  $("#ckName").value=answers.nome;
+  $("#offer").classList.add("on");
+  populateOffer();
+  startCountdown();
+  if(!sequence.length)buildSequence();
+  renderPlayer();
+  playVideo();
+});
+
+/* ============ checkout placeholder ============ */
+var modal=$("#checkoutModal");
+$$("[data-checkout]").forEach(function(b){
+  b.addEventListener("click",function(){
+    pauseVideo();
+    $("#checkoutSub").textContent=firstName()
+      ? firstName()+", confirme seus dados para receber o mapa em poucos minutos."
+      : "Confirme seus dados para receber o mapa em poucos minutos.";
+    modal.classList.add("on");
+    document.body.style.overflow="hidden";
+  });
+});
+function closeModal(){modal.classList.remove("on");document.body.style.overflow=""}
+$("#modalClose").addEventListener("click",closeModal);
+modal.addEventListener("click",function(e){if(e.target===modal)closeModal()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+
+var payMethod="pix";
+$$(".pay-opt").forEach(function(b){
+  b.addEventListener("click",function(){
+    $$(".pay-opt").forEach(function(x){x.classList.remove("sel")});
+    b.classList.add("sel");
+    payMethod=b.dataset.pay;
+    $("#payBtn").textContent=payMethod==="pix"?"Pagar R$ 47 no Pix →":"Pagar R$ 47 no cartão →";
+    $("#checkoutTotal").textContent="R$ 47";
+  });
+});
+$("#payBtn").addEventListener("click",function(){
+  $("#demoNote").hidden=false;
+  $("#demoNote").scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+showStep(0);
+})();
 </script>
 </body>
 </html>
