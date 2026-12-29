@@ -7,3 +7,5 @@ cp entrega/ano-completo.html public/entrega/ano-completo.html
 cp entrega/3-meses.html public/entrega/3-meses.html
 for f in assets/*.b64; do base64 -d "$f" > "public/assets/$(basename "$f" .b64)"; done
 for f in assets/audio/*.b64; do base64 -d "$f" > "public/assets/audio/$(basename "$f" .b64)"; done
+cp upsell.html public/upsell.html
+cp downsell.html public/downsell.html
