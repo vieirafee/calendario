@@ -6,6 +6,23 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>Mapa do Nome: Quiz e VSL Express</title>
+<!-- Meta Pixel: Mapa do Nome -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1805557957656824');
+fbq('track', 'ViewContent', {content_name: 'Mapa do Nome', content_category: 'Quiz VSL'});
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1805557957656824&ev=ViewContent&noscript=1"
+/></noscript>
+<!-- End Meta Pixel -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1397,6 +1414,21 @@ var sequence = [], offsets = [], DURATION = 312, domNumber = 1;
    "O seu mapa inteiro, com os três presentes, sai por quarenta e
    sete reais"). Antes disso, rolar pra baixo não mostra nada. */
 var REVEAL_SEG = "oferta", PRICE_AT = 47.27, REVEAL_AT = PRICE_AT;
+/* Retenção da VSL no pixel: cada marco dispara uma vez por visita,
+   para o funil mostrar onde elas abandonam sem duplicar em replay. */
+var vslTracked = {};
+function trackVSL(name){
+  if(vslTracked[name]) return;
+  vslTracked[name] = true;
+  if(window.fbq) fbq('trackCustom', name, {content_name: 'Mapa do Nome'});
+}
+function trackVSLProgress(){
+  if(!DURATION) return;
+  var pct = curTime / DURATION;
+  if(pct >= 0.25) trackVSL('VSL25');
+  if(pct >= 0.50) trackVSL('VSL50');
+  if(pct >= 0.75) trackVSL('VSL75');
+}
 function buildSequence(){
   domNumber = dominantNumber(answers.nome);
   var assunto = ASSUNTO_MAP[answers.desafio] || ASSUNTO_MAP["Finanças"];
@@ -1520,9 +1552,11 @@ function renderPlayer(){
     lastCueKey = cueKey;
   }
   $("#fakeProgressFill").style.width = fakeProgress(curTime) + "%";
+  trackVSLProgress();
   $("#priceReveal").classList.toggle("on", seg.key === "oferta" && t >= PRICE_AT);
   if(seg.key === REVEAL_SEG && t >= REVEAL_AT && !revealed){
     revealed = true;
+    trackVSL('VSLPitch');
     $("#buyZone").classList.add("on");
     $("#offer").classList.add("on");
     $("#soundHint").style.display = "none";
@@ -1556,6 +1590,7 @@ function playVideo(){
   $("#tapToggle").disabled = false;
   $("#tapToggle").setAttribute("aria-label", "Pausar a análise");
   playing = true; lastCueKey = "";
+  trackVSL('VSLPlay');
   playAudioEl(activeAudio);
   renderPlayer();
   if(rafId) cancelAnimationFrame(rafId);
@@ -1588,6 +1623,7 @@ function onSegmentEnded(){
     $("#buyZone").classList.add("on");
     $("#offer").classList.add("on");
     $("#endOverlay").classList.add("on");
+    trackVSL('VSLComplete');
   }
 }
 [$("#audioA"), $("#audioB")].forEach(function(el){
@@ -1659,6 +1695,10 @@ $("#watchBtn").addEventListener("click",function(){
 var modal=$("#checkoutModal");
 $$("[data-checkout]").forEach(function(b){
   b.addEventListener("click",function(){
+    if(window.fbq){
+      fbq('trackCustom', 'BuyButtonClick', {content_name: 'Mapa do Nome', value: 47.00, currency: 'BRL'});
+      fbq('track', 'InitiateCheckout', {content_name: 'Mapa do Nome', value: 47.00, currency: 'BRL'});
+    }
     pauseVideo();
     $("#checkoutSub").textContent=firstName()
       ? firstName()+", confirme seus dados para receber o mapa em poucos minutos."
