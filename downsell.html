@@ -212,7 +212,7 @@ document.getElementById('tapToggle').addEventListener('click',function(){
   var w=document.getElementById('wiapy_upsell');
   if(w)w.addEventListener('click',function(e){
     if(e.target&&e.target.tagName==='BUTTON'){
-      try{if(window.fbq)fbq('track','InitiateCheckout',{value:17,currency:'BRL',content_name:'Próximos 3 Meses'});}catch(err){}
+      try{if(window.fbq)fbq('trackCustom','BuyButtonClick',{value:17,currency:'BRL',content_name:'Próximos 3 Meses'});}catch(err){}
     }
   },true);
 })();

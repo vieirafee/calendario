@@ -212,7 +212,7 @@ document.getElementById('tapToggle').addEventListener('click',function(){
   var w=document.getElementById('wiapy_upsell');
   if(w)w.addEventListener('click',function(e){
     if(e.target&&e.target.tagName==='BUTTON'){
-      try{if(window.fbq)fbq('track','InitiateCheckout',{value:37,currency:'BRL',content_name:'Mapa Completo de 2027'});}catch(err){}
+      try{if(window.fbq)fbq('trackCustom','BuyButtonClick',{value:37,currency:'BRL',content_name:'Mapa Completo de 2027'});}catch(err){}
     }
   },true);
 })();

@@ -1680,7 +1680,6 @@ $$("[data-checkout]").forEach(function(b){
   b.addEventListener("click",function(){
     if(window.fbq){
       fbq('trackCustom', 'BuyButtonClick', {content_name: 'Mapa do Nome', value: 47.00, currency: 'BRL'});
-      fbq('track', 'InitiateCheckout', {content_name: 'Mapa do Nome', value: 47.00, currency: 'BRL'});
     }
     pauseVideo();
     window.location.href=CHECKOUT_URL;
