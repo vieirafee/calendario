@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="es-MX">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Assinatura do Nome: como assinar para destravar</title>
+<title>Firma del Nombre: cómo firmar para desbloquear</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Manrope:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
@@ -57,16 +57,16 @@ li{margin:7px 0}
 </head>
 <body>
 <main class="wrap">
-<div class="brand">Mapa do Nome</div>
+<div class="brand">Mapa del Nombre</div>
 
 <section id="formBox" class="card no-print">
-<h1>Assinatura do <em>Nome</em></h1>
-<p class="sub">Como assinar para destravar. Digite seu nome completo e receba o desenho da sua assinatura nova, feito a partir do número que mais se repete nas suas letras.</p>
-<label for="nome">Nome completo</label>
-<input id="nome" autocomplete="name" placeholder="Exemplo: Maria Aparecida Silva">
+<h1>Firma del <em>Nombre</em></h1>
+<p class="sub">Cómo firmar para desbloquear. Escribe tu nombre completo y recibe el diseño de tu firma nueva, hecho desde el número que más se repite en tus letras.</p>
+<label for="nome">Nombre completo</label>
+<input id="nome" autocomplete="name" placeholder="Ejemplo: María Fernanda Rojas">
 <div class="err" id="err"></div>
-<button class="btn" id="gerar">Montar minha assinatura agora</button>
-<p class="sub" style="margin-top:16px">Guarde esta página nos favoritos. Você pode voltar quantas vezes quiser.</p>
+<button class="btn" id="gerar">Armar mi firma ahora</button>
+<p class="sub" style="margin-top:16px">Guarda esta página en tus favoritos. Puedes volver cuantas veces quieras.</p>
 </section>
 
 <article id="mapa" class="hidden"></article>
@@ -74,7 +74,7 @@ li{margin:7px 0}
 <script>
 
 var NUM={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,I:9,J:1,K:2,L:3,M:4,N:5,O:6,P:7,Q:8,R:9,S:1,T:2,U:3,V:4,W:5,X:6,Y:7,Z:8};
-var MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+var MESES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 function semAcento(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function letras(nome){return semAcento(nome).toUpperCase().replace(/[^A-Z]/g,"").split("").map(function(c){return{ch:c,n:NUM[c]}})}
 function dominante(ls){var c={},best=1,bc=-1;ls.forEach(function(l){c[l.n]=(c[l.n]||0)+1});for(var n=1;n<=9;n++){if((c[n]||0)>bc){bc=c[n]||0;best=n}}return{num:best,vezes:bc,contagem:c}}
@@ -89,55 +89,55 @@ function primeiro(nome){return nome.split(" ")[0]}
 function mostrar(html){document.getElementById("mapa").innerHTML=html;document.getElementById("mapa").classList.remove("hidden");document.getElementById("formBox").classList.add("hidden");window.scrollTo(0,0)}
 function botaoPdf(rotulo){return '<button class="btn gold no-print" onclick="window.print()">'+rotulo+'</button>'}
 var TEMAS={
-1:{t:"Mês de começar",d:"Plante uma semente nova. Decida, peça, venda, proponha. O que você iniciar neste mês ganha força própria.",a:"Faça uma proposta concreta e marque a data do primeiro passo."},
-2:{t:"Mês de parcerias",d:"Escute mais e negocie com calma. Acordo bom neste mês vale mais que pressa. Cuide de quem caminha com você.",a:"Tenha uma conversa importante sem pressa e feche um acordo claro."},
-3:{t:"Mês de aparecer",d:"Sua voz está em alta. Mostre seu trabalho, conte sua história, aceite convites. Gente certa aparece quando você aparece.",a:"Publique, anuncie ou apresente algo seu para o mundo."},
-4:{t:"Mês de organizar",d:"Coloque a casa e as contas em ordem. Papel, exame, contrato e gaveta. O que você arruma agora sustenta o resto do ano.",a:"Organize uma área inteira da vida e termine o que está aberto."},
-5:{t:"Mês de movimento",d:"Mudança pede passagem. Viagem curta, curso, troca de rotina. Não segure o que já pediu para sair.",a:"Mude uma coisa que está travada há meses."},
-6:{t:"Mês de cuidar de você",d:"Casa, corpo e coração pedem atenção. Cuide de quem ama, mas coloque você na lista, com hora marcada.",a:"Marque um cuidado seu e cumpra como compromisso sério."},
-7:{t:"Mês de silêncio e estudo",d:"Recolha, estude, ore, pense. Resposta importante chega no quieto, não no barulho. Evite decisão grande no impulso.",a:"Separe um tempo de silêncio por semana e anote o que repetir na sua cabeça."},
-8:{t:"Mês de dinheiro",d:"Negocie, cobre, precifique e organize suas contas. Este é o mês de olhar para o dinheiro sem medo e sem vergonha.",a:"Faça uma ação de dinheiro por semana: cobrar, vender, negociar ou guardar."},
-9:{t:"Mês de encerrar",d:"Feche ciclos, perdoe, doe e solte. O que você encerra com gratidão abre espaço para o novo entrar.",a:"Encerre uma pendência antiga e agradeça o que ela ensinou."}};
+1:{t:"Mes de comenzar",d:"Siembra una semilla nueva. Decide, pide, vende, propone. Lo que inicies este mes gana fuerza propia.",a:"Haz una propuesta concreta y marca la fecha del primer paso."},
+2:{t:"Mes de alianzas",d:"Escucha más y negocia con calma. Un buen acuerdo este mes vale más que la prisa. Cuida a quien camina contigo.",a:"Ten una conversación importante sin prisa y cierra un acuerdo claro."},
+3:{t:"Mes de aparecer",d:"Tu voz está en alto. Muestra tu trabajo, cuenta tu historia, acepta invitaciones. La gente correcta aparece cuando tú apareces.",a:"Publica, anuncia o presenta algo tuyo al mundo."},
+4:{t:"Mes de organizar",d:"Pon la casa y las cuentas en orden. Papeles, exámenes, contratos y cajones. Lo que ordenas ahora sostiene el resto del año.",a:"Organiza un área completa de tu vida y termina lo que está abierto."},
+5:{t:"Mes de movimiento",d:"El cambio pide paso. Viaje corto, curso, cambio de rutina. No retengas lo que ya pidió salir.",a:"Cambia algo que lleva meses trabado."},
+6:{t:"Mes de cuidarte",d:"Casa, cuerpo y corazón piden atención. Cuida a quien amas, pero ponte en la lista, con hora marcada.",a:"Agenda un cuidado para ti y cúmplelo como un compromiso serio."},
+7:{t:"Mes de silencio y estudio",d:"Recógete, estudia, ora, piensa. La respuesta importante llega en la calma, no en el ruido. Evita decisiones grandes por impulso.",a:"Aparta un tiempo de silencio por semana y anota lo que se repita en tu cabeza."},
+8:{t:"Mes de dinero",d:"Negocia, cobra, pon precio y organiza tus cuentas. Este es el mes de mirar el dinero sin miedo y sin vergüenza.",a:"Haz una acción de dinero por semana: cobrar, vender, negociar o guardar."},
+9:{t:"Mes de cerrar",d:"Cierra ciclos, perdona, dona y suelta. Lo que cierras con gratitud abre espacio para que entre lo nuevo.",a:"Cierra un pendiente antiguo y agradece lo que te enseñó."}};
 function mesHtml(m,dom,detalhe){
  var pm=reduzir(m+2027+dom),tema=TEMAS[pm];
- var h='<div class="month"><h3>'+MESES[m-1]+'</h3><p><span class="tag care">Mês pessoal '+pm+'</span> <b>'+tema.t+'</b></p><p>'+tema.d+'</p>';
- h+='<p><span class="tag money">Dinheiro</span>'+lista(diasDoMes(m,dom,8))+'</p>';
+ var h='<div class="month"><h3>'+MESES[m-1]+'</h3><p><span class="tag care">Mes personal '+pm+'</span> <b>'+tema.t+'</b></p><p>'+tema.d+'</p>';
+ h+='<p><span class="tag money">Dinero</span>'+lista(diasDoMes(m,dom,8))+'</p>';
  h+='<p><span class="tag love">Amor</span>'+lista(diasDoMes(m,dom,2))+'</p>';
  if(detalhe){
-  h+='<p><span class="tag start">Começar</span>'+lista(diasDoMes(m,dom,1))+'</p>';
+  h+='<p><span class="tag start">Comenzar</span>'+lista(diasDoMes(m,dom,1))+'</p>';
   h+='<p><span class="tag care">Cuidar</span>'+lista(diasDoMes(m,dom,6))+'</p>';
-  h+='<p><span class="tag end">Encerrar</span>'+lista(diasDoMes(m,dom,9))+'</p>';
-  h+='<p><b>Ação do mês:</b> '+tema.a+'</p>';
+  h+='<p><span class="tag end">Cerrar</span>'+lista(diasDoMes(m,dom,9))+'</p>';
+  h+='<p><b>Acción del mes:</b> '+tema.a+'</p>';
  }
  return h+'</div>';
 }
 
 
 var ESTILOS={
-1:{t:"Assinatura de quem comanda a própria vida",d:"Seu traço precisa ser firme e para cima. Comece com a primeira letra grande, bem desenhada, e termine com o traço final subindo, como uma seta apontando para frente. Nada de assinatura encolhida no canto do papel.",regra:"Primeira letra grande, traço final subindo e ponto final depois do nome, como quem decide e encerra."},
-2:{t:"Assinatura de quem acolhe sem se apagar",d:"Seu traço pede curvas suaves e letras ligadas umas nas outras, sem quebrar no meio. Assinatura picotada espalha sua energia. Letra ligada mostra presença e continuidade.",regra:"Letras ligadas, curvas redondas e seu nome inteiro legível, sem apagar nenhuma letra."},
-3:{t:"Assinatura de quem aparece",d:"Seu traço pede movimento e alegria. Capriche na primeira letra, deixe o nome respirar no papel e termine com um floreio leve subindo. Assinatura escondida não combina com você.",regra:"Nome espaçoso, primeira letra caprichada e floreio final subindo, sem exagero."},
-4:{t:"Assinatura de quem sustenta",d:"Seu traço pede base firme. Assine sobre uma linha imaginária reta, com letras claras e um traço de apoio embaixo do nome, como uma fundação. É a assinatura de quem constrói para durar.",regra:"Letras claras sobre linha reta e um traço firme de apoio embaixo do nome inteiro."},
-5:{t:"Assinatura de quem se move",d:"Seu traço pede velocidade e liberdade. Assine de uma vez, sem parar no meio, com o traço final longo e subindo. Se travar no meio do nome, você trava junto.",regra:"Um movimento só, do começo ao fim, com traço final longo apontando para frente."},
-6:{t:"Assinatura de quem cuida e também se cuida",d:"Seu traço pede capricho e carinho com o próprio nome. Escreva seu primeiro nome por inteiro, bem bonito, como quem escreve o nome de alguém que ama. Porque é.",regra:"Primeiro nome inteiro e caprichado, letras redondas e nenhum risco sobre o nome."},
-7:{t:"Assinatura de quem enxerga fundo",d:"Seu traço pede elegância e mistério na medida. Letras um pouco inclinadas para frente, nome legível e um ponto final discreto. Você não precisa se explicar no papel.",regra:"Letras inclinadas para frente, nome legível e ponto final discreto."},
-8:{t:"Assinatura de quem comanda",d:"Seu traço pede tamanho e presença. Assine grande, ocupando o espaço, com a primeira letra imponente e o traço final subindo com força. Assinatura pequena cobra preço de quem nasceu para comandar.",regra:"Assinatura grande, primeira letra imponente e traço final subindo com força."},
-9:{t:"Assinatura de quem fecha ciclos",d:"Seu traço pede completude. Escreva o nome inteiro, sem abreviar, e feche com um traço que abraça o nome por baixo, como quem agradece e encerra. Nome cortado deixa ciclo aberto.",regra:"Nome inteiro, sem abreviação, com traço final abraçando o nome por baixo."}};
+1:{t:"Firma de quien manda en su propia vida",d:"Tu trazo necesita ser firme y hacia arriba. Empieza con la primera letra grande, bien dibujada, y termina con el trazo final subiendo, como una flecha apuntando hacia adelante. Nada de firma encogida en la esquina del papel.",regra:"Primera letra grande, trazo final subiendo y punto final después del nombre, como quien decide y cierra."},
+2:{t:"Firma de quien acoge sin apagarse",d:"Tu trazo pide curvas suaves y letras unidas unas con otras, sin romperse en el medio. Una firma cortada dispersa tu energía. La letra unida muestra presencia y continuidad.",regra:"Letras unidas, curvas redondas y tu nombre completo legible, sin borrar ninguna letra."},
+3:{t:"Firma de quien aparece",d:"Tu trazo pide movimiento y alegría. Capricha la primera letra, deja que el nombre respire en el papel y termina con un adorno leve subiendo. Una firma escondida no combina contigo.",regra:"Nombre espacioso, primera letra caprichada y adorno final subiendo, sin exagerar."},
+4:{t:"Firma de quien sostiene",d:"Tu trazo pide base firme. Firma sobre una línea imaginaria recta, con letras claras y un trazo de apoyo debajo del nombre, como un cimiento. Es la firma de quien construye para durar.",regra:"Letras claras sobre línea recta y un trazo firme de apoyo debajo del nombre completo."},
+5:{t:"Firma de quien se mueve",d:"Tu trazo pide velocidad y libertad. Firma de una vez, sin parar en el medio, con el trazo final largo y subiendo. Si te trabas en el medio del nombre, te trabas tú también.",regra:"Un solo movimiento, del comienzo al final, con trazo final largo apuntando hacia adelante."},
+6:{t:"Firma de quien cuida y también se cuida",d:"Tu trazo pide capricho y cariño con tu propio nombre. Escribe tu primer nombre completo, bien bonito, como quien escribe el nombre de alguien que ama. Porque lo es.",regra:"Primer nombre completo y caprichado, letras redondas y ninguna raya sobre el nombre."},
+7:{t:"Firma de quien ve profundo",d:"Tu trazo pide elegancia y misterio en su medida. Letras un poco inclinadas hacia adelante, nombre legible y un punto final discreto. No necesitas explicarte en el papel.",regra:"Letras inclinadas hacia adelante, nombre legible y punto final discreto."},
+8:{t:"Firma de quien manda",d:"Tu trazo pide tamaño y presencia. Firma grande, ocupando el espacio, con la primera letra imponente y el trazo final subiendo con fuerza. Una firma pequeña le cobra caro a quien nació para mandar.",regra:"Firma grande, primera letra imponente y trazo final subiendo con fuerza."},
+9:{t:"Firma de quien cierra ciclos",d:"Tu trazo pide completitud. Escribe el nombre completo, sin abreviar, y cierra con un trazo que abraza el nombre por debajo, como quien agradece y cierra. Un nombre cortado deja el ciclo abierto.",regra:"Nombre completo, sin abreviatura, con trazo final abrazando el nombre por debajo."}};
 function gerar(nome){
  var ls=letras(nome),dom=dominante(ls),e=ESTILOS[dom.num],p=primeiro(nome);
  var iniciais=nome.split(" ").map(function(x){return x[0]}).join("");
  var html=""
- +'<section class="card cover"><div class="kicker">Assinatura do Nome</div><h1>Como assinar para <em>destravar</em></h1><div class="name">'+esc(nome)+'</div><p>Seu número que mais se repete é o</p><div class="bignum">'+dom.num+'</div><div class="letters">'+letrasHtml(ls,dom.num)+'</div><p><b>'+e.t+'</b></p></section>'
- +'<section class="card"><div class="kicker">Seu desenho</div><h2>Sua assinatura nova, '+esc(p)+'</h2><p>'+e.d+'</p><div class="sig">'+esc(nome)+'<small>Modelo para treinar</small></div><div class="callout"><p><b>Sua regra de ouro:</b> '+e.regra+'</p></div><h3>O que apagar da assinatura antiga</h3><ul><li>Risco sobre o próprio nome. Nome riscado passa peso e negação toda vez que você assina.</li><li>Letra que some no meio. Se o seu nome não aparece, você também não aparece.</li><li>Traço final caindo para baixo. Ele puxa sua energia para o chão no fim de cada documento.</li><li>Assinar correndo e encolhida no canto. Seu nome merece o espaço inteiro.</li></ul></section>'
- +'<section class="card"><div class="kicker">Treino de 21 dias</div><h2>Como firmar a assinatura nova</h2><ol><li>Separe um caderno só para isso. Todo dia, escreva sua assinatura nova 10 vezes, devagar, seguindo a sua regra de ouro.</li><li>Nos primeiros 7 dias, treine só no caderno. Do dia 8 em diante, use a assinatura nova em tudo que não for documento oficial.</li><li>Quando ela sair natural, sem pensar, passe a usar em tudo. Assinatura nova precisa virar hábito, não esforço.</li><li>Nos seus dias de cuidar de cada mês, escreva seu nome completo em uma folha limpa e releia sua regra de ouro.</li></ol><p>Suas iniciais de poder são <b>'+esc(iniciais)+'</b>. Use em agendas, cadernos e anotações como marca sua, sempre do mesmo jeito.</p></section>'
- +'<section class="card"><div class="kicker">Onde usar</div><h2>Assinatura nova, vida nova</h2><ul><li>Contratos, recibos e documentos: assine grande, legível e sem pressa.</li><li>Redes sociais e mensagens: apresente seu nome sempre do mesmo jeito, sem trocar de apelido toda hora.</li><li>Quando se apresentar pessoalmente, diga seu nome devagar, olhando nos olhos. Nome dito com presença abre porta.</li><li>Uma vez por mês, confira se a assinatura voltou ao desenho antigo. Se voltou, retome o treino por 7 dias.</li></ul><div class="callout"><p>'+esc(p)+', cada assinatura é um voto em você mesma. Vote certo, todos os dias.</p></div></section>'
- +botaoPdf("Baixar ou imprimir minha assinatura em PDF")
- +'<p class="foot">Assinatura do Nome, feita para '+esc(nome)+'.</p>';
+ +'<section class="card cover"><div class="kicker">Firma del Nombre</div><h1>Cómo firmar para <em>desbloquear</em></h1><div class="name">'+esc(nome)+'</div><p>Tu número que más se repite es el</p><div class="bignum">'+dom.num+'</div><div class="letters">'+letrasHtml(ls,dom.num)+'</div><p><b>'+e.t+'</b></p></section>'
+ +'<section class="card"><div class="kicker">Tu diseño</div><h2>Tu firma nueva, '+esc(p)+'</h2><p>'+e.d+'</p><div class="sig">'+esc(nome)+'<small>Modelo para practicar</small></div><div class="callout"><p><b>Tu regla de oro:</b> '+e.regra+'</p></div><h3>Qué borrar de la firma antigua</h3><ul><li>Raya sobre tu propio nombre. Un nombre tachado transmite peso y negación cada vez que firmas.</li><li>Letra que desaparece en el medio. Si tu nombre no aparece, tú tampoco apareces.</li><li>Trazo final cayendo hacia abajo. Arrastra tu energía al suelo al final de cada documento.</li><li>Firmar corriendo y encogida en la esquina. Tu nombre merece el espacio completo.</li></ul></section>'
+ +'<section class="card"><div class="kicker">Práctica de 21 días</div><h2>Cómo afirmar la firma nueva</h2><ol><li>Aparta un cuaderno solo para esto. Cada día, escribe tu firma nueva 10 veces, despacio, siguiendo tu regla de oro.</li><li>Los primeros 7 días, practica solo en el cuaderno. Desde el día 8, usa la firma nueva en todo lo que no sea documento oficial.</li><li>Cuando salga natural, sin pensar, empieza a usarla en todo. La firma nueva necesita volverse hábito, no esfuerzo.</li><li>En tus días de cuidar de cada mes, escribe tu nombre completo en una hoja limpia y vuelve a leer tu regla de oro.</li></ol><p>Tus iniciales de poder son <b>'+esc(iniciais)+'</b>. Úsalas en agendas, cuadernos y notas como marca tuya, siempre de la misma manera.</p></section>'
+ +'<section class="card"><div class="kicker">Dónde usarla</div><h2>Firma nueva, vida nueva</h2><ul><li>Contratos, recibos y documentos: firma grande, legible y sin prisa.</li><li>Redes sociales y mensajes: presenta tu nombre siempre de la misma manera, sin cambiar de apodo a cada rato.</li><li>Cuando te presentes en persona, di tu nombre despacio, mirando a los ojos. Un nombre dicho con presencia abre puertas.</li><li>Una vez al mes, revisa si la firma volvió al diseño antiguo. Si volvió, retoma la práctica por 7 días.</li></ul><div class="callout"><p>'+esc(p)+', cada firma es un voto por ti misma. Vota bien, todos los días.</p></div></section>'
+ +botaoPdf("Descargar o imprimir mi firma en PDF")
+ +'<p class="foot">Firma del Nombre, hecha para '+esc(nome)+'.</p>';
  mostrar(html);
 }
 document.getElementById("gerar").addEventListener("click",function(){
  var nome=document.getElementById("nome").value.trim().replace(/\s+/g," ");
- if(nome.length<3||nome.indexOf(" ")<0){document.getElementById("err").textContent="Digite seu nome e sobrenome, do jeito que você assina.";return}
+ if(nome.length<3||nome.indexOf(" ")<0){document.getElementById("err").textContent="Escribe tu nombre y tu apellido, tal como lo firmas.";return}
  gerar(nome);
 });
 var q=new URLSearchParams(location.search);

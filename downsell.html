@@ -1,20 +1,13 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="es-MX">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Próximos 3 Meses · As Letras que Pesam</title>
-<script src="https://wiapy.com/sell/1.0.0/sell.min.js"></script>
-<!-- Meta Pixel: Mapa do Nome -->
-<script>
-!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1805557957656824');
-fbq('track','ViewContent',{content_name:'Próximos 3 Meses',content_category:'Downsell',value:17,currency:'BRL'});
-</script>
-<!-- Microsoft Clarity -->
-<script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","100tvkwgwx6");</script>
+<!-- TODO Hotmart: conectar el checkout de este producto y reemplazar el enlace #checkout del boton de aceptar. -->
+<!-- TODO: agregar el pixel de Meta de la cuenta ES MX/CO cuando este creado. -->
+<title>Próximos 3 Meses · Las Letras que Pesan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -67,10 +60,9 @@ body.pitch .offer-zone{display:block;animation:stepIn .5s ease both}
 .price-box .inst{color:var(--muted);font-size:14px;margin-top:4px}
 .guarantee{color:var(--muted);font-size:14px;line-height:1.55;margin:14px auto 0;max-width:380px}
 .guarantee b{color:var(--gold3)}
-/* Botão de aceitar da Wiapy escondido até o pitch revelar o preço.
-   O link de recusar do script fica visível desde o início. */
-#wiapy_upsell button{display:none!important}
-body.pitch #wiapy_upsell button{display:block!important}
+/* Boton de aceptar escondido hasta que el pitch revela el precio. */
+.cta{display:none;text-decoration:none;text-align:center;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1c1505;font-size:17px;font-weight:800;padding:18px 24px;border-radius:16px;line-height:1.35}
+body.pitch .cta{display:block}
 .refusal-fallback{display:block;text-align:center;margin:18px auto 0;color:var(--muted);font-size:14px;text-decoration:underline;max-width:430px}
 .section{max-width:520px;margin:36px auto 0}
 .section h2{font-family:var(--serif);font-size:24px;text-align:center;margin-bottom:16px}
@@ -86,65 +78,47 @@ ul.check li::before{content:"✦";position:absolute;left:4px;color:var(--gold2)}
 <body>
 <div class="ambient" aria-hidden="true"></div>
 <main>
-  <div class="brand"><div class="mark">As Letras que Pesam</div></div>
-  <div class="alert"><b>Tudo bem, o seu mapa já está garantido.</b><p>Nada aqui muda a sua compra. Antes de sair, veja a opção menor, feita para quem quer começar com calma.</p></div>
-  <h1>Comece pelos <em>próximos 3 meses</em></h1>
-  <p class="sub">Janeiro, fevereiro e março de 2027, mês a mês, calculados com o seu nome. Sem precisar do ano inteiro agora.</p>
+  <div class="brand"><div class="mark">Las Letras que Pesan</div></div>
+  <div class="alert"><b>Está bien, tu mapa ya está asegurado.</b><p>Nada aquí cambia tu compra. Antes de salir, mira la opción más pequeña, hecha para quien quiere empezar con calma.</p></div>
+  <h1>Empieza por los <em>próximos 3 meses</em></h1>
+  <p class="sub">Enero, febrero y marzo de 2027, mes a mes, calculados con tu nombre. Sin necesitar el año entero ahora.</p>
   <div class="player-col">
     <div class="player" id="player">
-      <div class="bg"><img src="/assets/img-4d7afe01.webp" alt=""></div>
+      <div class="bg"><img src="assets/img-4d7afe01.webp" alt=""></div>
       <div class="shade"></div>
-      <div class="scene" data-scene="abertura"><div class="kicker">Uma opção menor</div><div class="impact">Comece<br><em>com calma</em></div><div class="chip">O seu mapa já está garantido</div></div><div class="scene" data-scene="mecanismo"><div class="kicker">Janeiro a março de 2027</div><div class="impact">Os primeiros<br><em>3 meses</em></div><div class="months" style="grid-template-columns:repeat(3,1fr)"><span>JAN</span><span>FEV</span><span>MAR</span></div><div class="chip">Dinheiro, amor e uma ação prática por mês</div></div><div class="scene" data-scene="oferta"><div class="kicker">Só nesta página</div><div class="impact">De <em>R$ 47</em><br>por R$ 17</div><div class="chip">Garantia de 30 dias, sem burocracia</div></div>
-      <div class="caption-box"><span class="caption" id="caption">Toque em assistir para continuar.</span></div>
-      <button type="button" class="tap-toggle" id="tapToggle" aria-label="Assistir"></button>
-      <div class="play-overlay" id="playOverlay"><div class="play-circle">▶</div><div class="po-txt" id="playOverlayText">ASSISTIR AGORA</div></div>
+      <div class="scene" data-scene="apertura"><div class="kicker">Una opción más pequeña</div><div class="impact">Empieza<br><em>con calma</em></div><div class="chip">Tu mapa ya está asegurado</div></div><div class="scene" data-scene="mecanismo"><div class="kicker">Enero a marzo de 2027</div><div class="impact">Los primeros<br><em>3 meses</em></div><div class="months" style="grid-template-columns:repeat(3,1fr)"><span>ENE</span><span>FEB</span><span>MAR</span></div><div class="chip">Dinero, amor y una acción práctica por mes</div></div><div class="scene" data-scene="oferta"><div class="kicker">Solo en esta página</div><div class="impact">De <em>199 pesos</em><br>por 69 pesos</div><div class="chip">Garantía de 30 días, sin trámites</div></div>
+      <div class="caption-box"><span class="caption" id="caption">Toca ver para continuar.</span></div>
+      <button type="button" class="tap-toggle" id="tapToggle" aria-label="Ver"></button>
+      <div class="play-overlay" id="playOverlay"><div class="play-circle">▶</div><div class="po-txt" id="playOverlayText">VER AHORA</div></div>
       <div class="fake-progress" aria-hidden="true"><div class="fake-progress-fill" id="fakeProgressFill"></div></div>
     </div>
   </div>
 
   <div class="offer-zone" id="offerZone">
     <div class="price-box">
-      <div class="from">Fora daqui: <s>R$ 47</s> · Só nesta página:</div>
-      <div class="now"><small>R$</small> 17</div>
-      <div class="inst">uma vez só, adicionado ao seu pedido</div>
+      <div class="from">Fuera de aquí: <s>199 pesos</s> · Solo en esta página:</div>
+      <div class="now">69 <small>pesos</small></div>
+      <div class="inst">una sola vez, agregado a tu pedido</div>
     </div>
-    <div id="wiapy_upsell"></div>
-    <p class="guarantee"><b>Garantia de 30 dias.</b> Você abre, lê com calma e confere com a sua vida. Se não fizer sentido, o dinheiro volta inteiro, sem pergunta e sem burocracia.</p>
+    <!-- TODO Hotmart: reemplazar #checkout por el enlace de checkout de este producto. -->
+    <a class="cta" href="#checkout">SÍ, QUIERO LOS PRÓXIMOS 3 MESES POR 69 PESOS</a>
+    <p class="guarantee"><b>Garantía de 30 días.</b> Lo abres, lo lees con calma y lo comparas con tu vida. Si no tiene sentido, el dinero vuelve completo, sin preguntas y sin trámites.</p>
   </div>
-  <a class="refusal-fallback" id="refusalFallback" href="https://mapa.universoutil.online/entrega">Não, obrigada, quero só o meu mapa</a>
+  <a class="refusal-fallback" id="refusalFallback" href="entrega.html">No, gracias, quiero solo mi mapa</a>
 
   <div class="section">
-    <h2>O que você recebe <em>hoje</em></h2>
-    <div class="card"><ul class="check"><li>Janeiro, fevereiro e março de 2027 calculados com o seu nome</li><li>Tema do seu mês pessoal em cada mês</li><li>Dias de dinheiro e dias de amor marcados</li><li>Dias de começar, cuidar do que é seu e encerrar</li><li>Uma ação prática para cada mês</li><li>Acesso imediato junto do seu mapa, com garantia de 30 dias</li></ul></div>
+    <h2>Lo que recibes <em>hoy</em></h2>
+    <div class="card"><ul class="check"><li>Enero, febrero y marzo de 2027 calculados con tu nombre</li><li>Tema de tu mes personal en cada mes</li><li>Días de dinero y días de amor marcados</li><li>Días de comenzar, cuidar lo tuyo y cerrar</li><li>Una acción práctica para cada mes</li><li>Acceso inmediato junto a tu mapa, con garantía de 30 días</li></ul></div>
   </div>
   <div class="section">
-    <h2>Quem já <em>abriu o mapa</em></h2>
-    <div class="card"><div class="stars">★★★★★</div><b>Marta, 51 anos, Goiânia</b>: começou janeiro no dia marcado e conseguiu <b>o acordo da dívida</b> logo no primeiro mês.</div><div class="card"><div class="stars">★★★★★</div><b>Lúcia, 44 anos, Fortaleza</b>: usou os dias de começar de fevereiro e março para tirar do papel <b>o negócio de bolos</b> que adiava há anos.</div>
+    <h2>Quienes ya <em>abrieron el mapa</em></h2>
+    <div class="card"><div class="stars">★★★★★</div><b>Teresa, 52 años, Monterrey</b>: empezó enero en el día marcado y logró <b>el acuerdo de su deuda</b> en el primer mes.</div><div class="card"><div class="stars">★★★★★</div><b>Rosa Elena, 45 años, Mérida</b>: usó los días de comenzar de febrero y marzo para sacar adelante <b>su negocio de pasteles</b>, el que aplazaba desde hace años.</div>
   </div>
 </main>
 <script>
-initWiapyUpsell({
-  linkUrl: "https://pay.wiapy.com/checkout/6b3439fc5b076a486565811f",
-  linkText: "SIM, QUERO OS PRÓXIMOS 3 MESES POR R$ 17",
-  styles: {
-    backgroundColor: "#c9a24b",
-    hoverBackgroundColor: "#e8c877",
-    color: "#1c1505",
-    fontSize: "17px",
-    fontWeight: "800",
-    padding: "18px 24px",
-    borderRadius: "16px",
-    fontFamily: "Manrope, system-ui, sans-serif"
-  },
-  refusalLinkUrl: "https://mapa.universoutil.online/entrega",
-  refusalLinkText: "Não, obrigada, quero só o meu mapa",
-  refusalLinkColor: "#a9aec4"
-});
-</script>
-<script>
-var SEGMENTS=[{"key": "abertura", "src": "/assets/audio/downsell-abertura.mp3", "start": 0, "duration": 16.28, "cues": [[0, 0.67, "Tudo bem."], [0.67, 3.14, "O seu mapa As Letras que Pesam já"], [3.14, 6.05, "está garantido, e nada do que eu disser"], [6.05, 7.17, "aqui muda isso."], [7.17, 9.86, "Mas antes de você sair desta página,"], [9.86, 12.55, "deixa eu te mostrar uma opção menor,"], [12.55, 16.28, "feita justamente para quem quer começar com calma."]], "text": "Tudo bem. O seu mapa As Letras que Pesam já está garantido, e nada do que eu disser aqui muda isso. Mas antes de você sair desta página, deixa eu te mostrar uma opção menor, feita justamente para quem quer começar com calma."}, {"key": "mecanismo", "src": "/assets/audio/downsell-mecanismo.mp3", "start": 16.28, "duration": 34.8, "cues": [[16.28, 19.13, "Você não precisa do ano inteiro agora."], [19.13, 21.98, "Os próximos três meses já dizem muito."], [21.98, 24.98, "Janeiro, fevereiro e março de dois mil e"], [24.98, 26.78, "vinte e sete, mês a mês,"], [26.78, 28.73, "calculados com o seu nome."], [28.73, 30.98, "Cada mês vem com o tema do seu"], [30.98, 33.46, "mês pessoal, os dias de dinheiro,"], [33.46, 34.66, "os dias de amor,"], [34.66, 36.08, "os dias de começar,"], [36.08, 38.11, "de cuidar do que é seu e de"], [38.11, 39.76, "encerrar o que já deu."], [39.76, 42.23, "E uma ação prática para cada mês,"], [42.23, 45.61, "para você saber exatamente onde colocar a sua"], [45.61, 47.86, "energia logo no começo do ano,"], [47.86, 51.08, "que é quando a história costuma se repetir."]], "text": "Você não precisa do ano inteiro agora. Os próximos três meses já dizem muito. Janeiro, fevereiro e março de dois mil e vinte e sete, mês a mês, calculados com o seu nome. Cada mês vem com o tema do seu mês pessoal, os dias de dinheiro, os dias de amor, os dias de começar, de cuidar do que é seu e de encerrar o que já deu. E uma ação prática para cada mês, para você saber exatamente onde colocar a sua energia logo no começo do ano, que é quando a história costuma se repetir."}, {"key": "oferta", "src": "/assets/audio/downsell-oferta.mp3", "start": 51.08, "duration": 33.04, "cues": [[51.08, 54.83, "Fora daqui, os Próximos Três Meses custam quarenta"], [54.83, 55.81, "e sete reais."], [55.81, 58.74, "Para você, que acabou de garantir o seu"], [58.74, 60.99, "mapa, sai por dezessete reais,"], [60.99, 63.09, "uma vez só, só nesta página."], [63.09, 65.8, "Com a mesma garantia de trinta dias."], [65.8, 67.75, "Você abre, lê com calma e,"], [67.75, 69.33, "se não fizer sentido,"], [69.33, 71.2, "pede o dinheiro de volta,"], [71.2, 73.46, "sem pergunta e sem burocracia."], [73.46, 76.24, "Toca no botão aqui embaixo e começa o"], [76.24, 78.94, "ano sabendo o que fazer em cada mês."], [78.94, 80.82, "O seu nome já está aceso."], [80.82, 83.37, "Agora é só dar o primeiro passo no"], [83.37, 84.12, "dia certo."]], "text": "Fora daqui, os Próximos Três Meses custam quarenta e sete reais. Para você, que acabou de garantir o seu mapa, sai por dezessete reais, uma vez só, só nesta página. Com a mesma garantia de trinta dias. Você abre, lê com calma e, se não fizer sentido, pede o dinheiro de volta, sem pergunta e sem burocracia. Toca no botão aqui embaixo e começa o ano sabendo o que fazer em cada mês. O seu nome já está aceso. Agora é só dar o primeiro passo no dia certo."}];
-var PITCH_AT=55.81;
-var TOTAL=84.12;
+var SEGMENTS=[{"key": "apertura", "src": "assets/audio/downsell-apertura.mp3", "start": 0.0, "duration": 14.4, "cues": [[0.0, 1.91, "Está bien. Tu mapa Las Letras"], [1.91, 3.75, "que Pesan ya está asegurado,"], [3.75, 5.0, "y nada de lo que yo"], [5.0, 6.38, "diga aquí cambia eso."], [6.38, 8.15, "Pero antes de salir de esta"], [8.15, 10.72, "página, déjame mostrarte una opción más"], [10.72, 13.22, "pequeña, hecha justo para quien quiere"], [13.22, 14.4, "empezar con calma."]], "text": "Está bien. Tu mapa Las Letras que Pesan ya está asegurado, y nada de lo que yo diga aquí cambia eso. Pero antes de salir de esta página, déjame mostrarte una opción más pequeña, hecha justo para quien quiere empezar con calma."}, {"key": "mecanismo", "src": "assets/audio/downsell-mecanismo.mp3", "start": 14.4, "duration": 31.2, "cues": [[14.4, 16.61, "No necesitas el año entero ahora."], [16.61, 18.76, "Los próximos tres meses ya dicen"], [18.76, 20.91, "mucho. Enero, febrero y marzo de"], [20.91, 22.99, "dos mil veintisiete, mes a mes,"], [22.99, 24.67, "calculados con tu nombre."], [24.67, 26.41, "Cada mes viene con el tema"], [26.41, 27.69, "de tu mes personal,"], [27.69, 28.96, "los días de dinero,"], [28.96, 30.1, "los días de amor,"], [30.1, 31.51, "los días de comenzar,"], [31.51, 32.99, "de cuidar lo tuyo y de"], [32.99, 34.53, "cerrar lo que ya dio lo"], [34.53, 35.74, "que tenía que dar."], [35.74, 37.82, "Y una acción práctica para cada"], [37.82, 40.3, "mes, para que sepas exactamente dónde"], [40.3, 42.45, "poner tu energía al comienzo del"], [42.45, 45.6, "año, que es cuando la historia suele repetirse."]], "text": "No necesitas el año entero ahora. Los próximos tres meses ya dicen mucho. Enero, febrero y marzo de dos mil veintisiete, mes a mes, calculados con tu nombre. Cada mes viene con el tema de tu mes personal, los días de dinero, los días de amor, los días de comenzar, de cuidar lo tuyo y de cerrar lo que ya dio lo que tenía que dar. Y una acción práctica para cada mes, para que sepas exactamente dónde poner tu energía al comienzo del año, que es cuando la historia suele repetirse."}, {"key": "oferta", "src": "assets/audio/downsell-oferta.mp3", "start": 45.6, "duration": 31.8, "cues": [[45.6, 47.75, "Fuera de aquí, los Próximos Tres"], [47.75, 50.17, "Meses cuestan ciento noventa y nueve"], [50.17, 52.12, "pesos. Para ti, que acabas de"], [52.12, 54.34, "asegurar tu mapa, sale en sesenta"], [54.34, 56.22, "y nueve pesos, una sola vez,"], [56.22, 57.57, "solo en esta página."], [57.57, 59.72, "Con la misma garantía de treinta"], [59.72, 61.53, "días. Lo abres, lo lees con"], [61.53, 63.48, "calma y, si no tiene sentido,"], [63.48, 65.23, "pides tu dinero de vuelta,"], [65.23, 67.18, "sin preguntas y sin trámites."], [67.18, 68.79, "Toca el botón de abajo y"], [68.79, 71.01, "empieza el año sabiendo qué hacer"], [71.01, 72.69, "en cada mes. Tu nombre ya"], [72.69, 75.11, "está encendido. Ahora solo falta dar"], [75.11, 77.4, "el primer paso en el día correcto."]], "text": "Fuera de aquí, los Próximos Tres Meses cuestan ciento noventa y nueve pesos. Para ti, que acabas de asegurar tu mapa, sale en sesenta y nueve pesos, una sola vez, solo en esta página. Con la misma garantía de treinta días. Lo abres, lo lees con calma y, si no tiene sentido, pides tu dinero de vuelta, sin preguntas y sin trámites. Toca el botón de abajo y empieza el año sabiendo qué hacer en cada mes. Tu nombre ya está encendido. Ahora solo falta dar el primer paso en el día correcto."}];
+var PITCH_AT=51.32;
+var TOTAL=77.4;
 var audios=SEGMENTS.map(function(s){var a=new Audio(s.src);a.preload='auto';return a;});
 var cur=0, playing=false, started=false, pitchShown=false, playedTracked=false;
 var captionEl=document.getElementById('caption');
@@ -156,7 +130,7 @@ function globalTime(){return SEGMENTS[cur].start+audios[cur].currentTime;}
 function fakePct(t){
   var p=t/TOTAL;
   if(p<=0)return 0; if(p>=1)return 100;
-  // avanca rapido no comeco e desacelera, 90% no pitch
+  // avanza rapido al comienzo y desacelera, 90% en el pitch
   var pitchP=PITCH_AT/TOTAL;
   if(p<pitchP){return 90*Math.pow(p/pitchP,0.55);}
   return 90+10*(p-pitchP)/(1-pitchP);
@@ -181,8 +155,8 @@ audios.forEach(function(a,i){
   a.addEventListener('ended',function(){
     if(i<audios.length-1){cur=i+1;audios[cur].play();}
     else{playing=false;fill.style.width='100%';overlay.classList.remove('hide');
-      document.getElementById('playOverlayText').textContent='ASSISTIR NOVAMENTE';
-      captionEl.textContent='Toque para assistir novamente.';track('UpsellComplete');}
+      document.getElementById('playOverlayText').textContent='VER DE NUEVO';
+      captionEl.textContent='Toca para verlo de nuevo.';track('UpsellComplete');}
   });
 });
 document.getElementById('tapToggle').addEventListener('click',function(){
@@ -193,29 +167,9 @@ document.getElementById('tapToggle').addEventListener('click',function(){
     requestAnimationFrame(update);return;
   }
   if(playing){audios[cur].pause();playing=false;overlay.classList.remove('hide');
-    document.getElementById('playOverlayText').textContent='CONTINUAR ASSISTINDO';}
+    document.getElementById('playOverlayText').textContent='SEGUIR VIENDO';}
   else{audios[cur].play();playing=true;overlay.classList.add('hide');requestAnimationFrame(update);}
 });
-/* Recusar visível desde o início, com o parâmetro da Wiapy propagado.
-   Quando o script oficial renderiza o link dele, o reserva sai de cena. */
-(function(){
-  var fb=document.getElementById('refusalFallback');
-  var sell=new URLSearchParams(location.search).get('wiapy_sell');
-  if(fb&&sell){try{var u=new URL(fb.href);u.searchParams.set('wiapy_sell',sell);fb.href=u.toString();}catch(e){}}
-  var tries=0;
-  var iv=setInterval(function(){
-    tries++;
-    var a=document.querySelector('#wiapy_upsell a');
-    if(a){if(fb)fb.style.display='none';clearInterval(iv);}
-    if(tries>40)clearInterval(iv);
-  },300);
-  var w=document.getElementById('wiapy_upsell');
-  if(w)w.addEventListener('click',function(e){
-    if(e.target&&e.target.tagName==='BUTTON'){
-      try{if(window.fbq)fbq('trackCustom','BuyButtonClick',{value:17,currency:'BRL',content_name:'Próximos 3 Meses'});}catch(err){}
-    }
-  },true);
-})();
 </script>
 </body>
 </html>

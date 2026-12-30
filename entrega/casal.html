@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="es-MX">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mapa do Casal: a compatibilidade dos dois nomes</title>
+<title>Mapa de la Pareja: la compatibilidad de los dos nombres</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Manrope:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
@@ -57,18 +57,18 @@ li{margin:7px 0}
 </head>
 <body>
 <main class="wrap">
-<div class="brand">Mapa do Nome</div>
+<div class="brand">Mapa del Nombre</div>
 
 <section id="formBox" class="card no-print">
-<h1>Mapa do <em>Casal</em></h1>
-<p class="sub">A compatibilidade dos dois nomes. Digite o seu nome completo e o nome completo dele ou dela, e veja onde vocês se encontram, onde travam e quais são os dias de amor de vocês em 2027.</p>
-<label for="nome1">Seu nome completo</label>
-<input id="nome1" autocomplete="name" placeholder="Exemplo: Maria Aparecida Silva">
-<label for="nome2">Nome completo dele ou dela</label>
-<input id="nome2" placeholder="Exemplo: João Carlos Santos">
+<h1>Mapa de la <em>Pareja</em></h1>
+<p class="sub">La compatibilidad de los dos nombres. Escribe tu nombre completo y el nombre completo de él o de ella, y mira dónde se encuentran, dónde se traban y cuáles son sus días de amor en 2027.</p>
+<label for="nome1">Tu nombre completo</label>
+<input id="nome1" autocomplete="name" placeholder="Ejemplo: María Fernanda Rojas">
+<label for="nome2">Nombre completo de él o de ella</label>
+<input id="nome2" placeholder="Ejemplo: Juan Carlos Rojas">
 <div class="err" id="err"></div>
-<button class="btn" id="gerar">Montar o mapa do casal agora</button>
-<p class="sub" style="margin-top:16px">Guarde esta página nos favoritos. Você pode voltar quantas vezes quiser.</p>
+<button class="btn" id="gerar">Armar el mapa de la pareja ahora</button>
+<p class="sub" style="margin-top:16px">Guarda esta página en tus favoritos. Puedes volver cuantas veces quieras.</p>
 </section>
 
 <article id="mapa" class="hidden"></article>
@@ -76,7 +76,7 @@ li{margin:7px 0}
 <script>
 
 var NUM={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,I:9,J:1,K:2,L:3,M:4,N:5,O:6,P:7,Q:8,R:9,S:1,T:2,U:3,V:4,W:5,X:6,Y:7,Z:8};
-var MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+var MESES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 function semAcento(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function letras(nome){return semAcento(nome).toUpperCase().replace(/[^A-Z]/g,"").split("").map(function(c){return{ch:c,n:NUM[c]}})}
 function dominante(ls){var c={},best=1,bc=-1;ls.forEach(function(l){c[l.n]=(c[l.n]||0)+1});for(var n=1;n<=9;n++){if((c[n]||0)>bc){bc=c[n]||0;best=n}}return{num:best,vezes:bc,contagem:c}}
@@ -91,42 +91,42 @@ function primeiro(nome){return nome.split(" ")[0]}
 function mostrar(html){document.getElementById("mapa").innerHTML=html;document.getElementById("mapa").classList.remove("hidden");document.getElementById("formBox").classList.add("hidden");window.scrollTo(0,0)}
 function botaoPdf(rotulo){return '<button class="btn gold no-print" onclick="window.print()">'+rotulo+'</button>'}
 var TEMAS={
-1:{t:"Mês de começar",d:"Plante uma semente nova. Decida, peça, venda, proponha. O que você iniciar neste mês ganha força própria.",a:"Faça uma proposta concreta e marque a data do primeiro passo."},
-2:{t:"Mês de parcerias",d:"Escute mais e negocie com calma. Acordo bom neste mês vale mais que pressa. Cuide de quem caminha com você.",a:"Tenha uma conversa importante sem pressa e feche um acordo claro."},
-3:{t:"Mês de aparecer",d:"Sua voz está em alta. Mostre seu trabalho, conte sua história, aceite convites. Gente certa aparece quando você aparece.",a:"Publique, anuncie ou apresente algo seu para o mundo."},
-4:{t:"Mês de organizar",d:"Coloque a casa e as contas em ordem. Papel, exame, contrato e gaveta. O que você arruma agora sustenta o resto do ano.",a:"Organize uma área inteira da vida e termine o que está aberto."},
-5:{t:"Mês de movimento",d:"Mudança pede passagem. Viagem curta, curso, troca de rotina. Não segure o que já pediu para sair.",a:"Mude uma coisa que está travada há meses."},
-6:{t:"Mês de cuidar de você",d:"Casa, corpo e coração pedem atenção. Cuide de quem ama, mas coloque você na lista, com hora marcada.",a:"Marque um cuidado seu e cumpra como compromisso sério."},
-7:{t:"Mês de silêncio e estudo",d:"Recolha, estude, ore, pense. Resposta importante chega no quieto, não no barulho. Evite decisão grande no impulso.",a:"Separe um tempo de silêncio por semana e anote o que repetir na sua cabeça."},
-8:{t:"Mês de dinheiro",d:"Negocie, cobre, precifique e organize suas contas. Este é o mês de olhar para o dinheiro sem medo e sem vergonha.",a:"Faça uma ação de dinheiro por semana: cobrar, vender, negociar ou guardar."},
-9:{t:"Mês de encerrar",d:"Feche ciclos, perdoe, doe e solte. O que você encerra com gratidão abre espaço para o novo entrar.",a:"Encerre uma pendência antiga e agradeça o que ela ensinou."}};
+1:{t:"Mes de comenzar",d:"Siembra una semilla nueva. Decide, pide, vende, propone. Lo que inicies este mes gana fuerza propia.",a:"Haz una propuesta concreta y marca la fecha del primer paso."},
+2:{t:"Mes de alianzas",d:"Escucha más y negocia con calma. Un buen acuerdo este mes vale más que la prisa. Cuida a quien camina contigo.",a:"Ten una conversación importante sin prisa y cierra un acuerdo claro."},
+3:{t:"Mes de aparecer",d:"Tu voz está en alto. Muestra tu trabajo, cuenta tu historia, acepta invitaciones. La gente correcta aparece cuando tú apareces.",a:"Publica, anuncia o presenta algo tuyo al mundo."},
+4:{t:"Mes de organizar",d:"Pon la casa y las cuentas en orden. Papeles, exámenes, contratos y cajones. Lo que ordenas ahora sostiene el resto del año.",a:"Organiza un área completa de tu vida y termina lo que está abierto."},
+5:{t:"Mes de movimiento",d:"El cambio pide paso. Viaje corto, curso, cambio de rutina. No retengas lo que ya pidió salir.",a:"Cambia algo que lleva meses trabado."},
+6:{t:"Mes de cuidarte",d:"Casa, cuerpo y corazón piden atención. Cuida a quien amas, pero ponte en la lista, con hora marcada.",a:"Agenda un cuidado para ti y cúmplelo como un compromiso serio."},
+7:{t:"Mes de silencio y estudio",d:"Recógete, estudia, ora, piensa. La respuesta importante llega en la calma, no en el ruido. Evita decisiones grandes por impulso.",a:"Aparta un tiempo de silencio por semana y anota lo que se repita en tu cabeza."},
+8:{t:"Mes de dinero",d:"Negocia, cobra, pon precio y organiza tus cuentas. Este es el mes de mirar el dinero sin miedo y sin vergüenza.",a:"Haz una acción de dinero por semana: cobrar, vender, negociar o guardar."},
+9:{t:"Mes de cerrar",d:"Cierra ciclos, perdona, dona y suelta. Lo que cierras con gratitud abre espacio para que entre lo nuevo.",a:"Cierra un pendiente antiguo y agradece lo que te enseñó."}};
 function mesHtml(m,dom,detalhe){
  var pm=reduzir(m+2027+dom),tema=TEMAS[pm];
- var h='<div class="month"><h3>'+MESES[m-1]+'</h3><p><span class="tag care">Mês pessoal '+pm+'</span> <b>'+tema.t+'</b></p><p>'+tema.d+'</p>';
- h+='<p><span class="tag money">Dinheiro</span>'+lista(diasDoMes(m,dom,8))+'</p>';
+ var h='<div class="month"><h3>'+MESES[m-1]+'</h3><p><span class="tag care">Mes personal '+pm+'</span> <b>'+tema.t+'</b></p><p>'+tema.d+'</p>';
+ h+='<p><span class="tag money">Dinero</span>'+lista(diasDoMes(m,dom,8))+'</p>';
  h+='<p><span class="tag love">Amor</span>'+lista(diasDoMes(m,dom,2))+'</p>';
  if(detalhe){
-  h+='<p><span class="tag start">Começar</span>'+lista(diasDoMes(m,dom,1))+'</p>';
+  h+='<p><span class="tag start">Comenzar</span>'+lista(diasDoMes(m,dom,1))+'</p>';
   h+='<p><span class="tag care">Cuidar</span>'+lista(diasDoMes(m,dom,6))+'</p>';
-  h+='<p><span class="tag end">Encerrar</span>'+lista(diasDoMes(m,dom,9))+'</p>';
-  h+='<p><b>Ação do mês:</b> '+tema.a+'</p>';
+  h+='<p><span class="tag end">Cerrar</span>'+lista(diasDoMes(m,dom,9))+'</p>';
+  h+='<p><b>Acción del mes:</b> '+tema.a+'</p>';
  }
  return h+'</div>';
 }
 
 
 var PERFIL={
-1:"resolve e lidera",2:"acolhe e escuta",3:"ilumina e anima",4:"sustenta e organiza",5:"se move e renova",6:"cuida e protege",7:"enxerga fundo e guarda",8:"comanda e constrói",9:"perdoa e compreende"};
+1:"resuelve y lidera",2:"acoge y escucha",3:"ilumina y anima",4:"sostiene y organiza",5:"se mueve y renueva",6:"cuida y protege",7:"ve profundo y guarda",8:"manda y construye",9:"perdona y comprende"};
 var COMBO={
-1:{t:"Um casal que realiza",d:"Juntos, vocês têm força para tirar planos do papel. O risco é os dois quererem mandar ao mesmo tempo. Quando um lidera e o outro apoia, ninguém segura vocês.",chave:"Combinem quem decide o quê. Decisão dividida com clareza acaba com metade das brigas."},
-2:{t:"Um casal que se entende no olhar",d:"Juntos, vocês têm sintonia e cuidado de sobra. O risco é guardar mágoa em silêncio para não brigar. Amor que não fala, acumula.",chave:"Conversem antes de acumular. Uma conversa honesta por semana mantém o coração limpo."},
-3:{t:"Um casal que contagia",d:"Juntos, vocês têm alegria, conversa e vida social. O risco é dispersar: muito plano, pouca conclusão. A diversão precisa de um projeto comum para virar construção.",chave:"Escolham um projeto dos dois para 2027 e terminem ele juntos."},
-4:{t:"Um casal que constrói base",d:"Juntos, vocês têm estrutura para casa, família e futuro. O risco é a rotina apagar o romance. Segurança sem carinho vira sociedade, não casamento.",chave:"Marquem um encontro dos dois por semana, sem falar de conta nem de problema."},
-5:{t:"Um casal em movimento",d:"Juntos, vocês têm novidade, viagem e recomeço. O risco é fugir da conversa difícil mudando de assunto, de cidade ou de plano. Liberdade boa é a que escolhe ficar.",chave:"Quando bater vontade de fugir de uma conversa, marquem dia e hora para ela. E cumpram."},
-6:{t:"Um casal que é lar",d:"Juntos, vocês têm cuidado, lealdade e vontade de família. O risco é um cuidar de tudo e o outro só receber, até o cansaço virar mágoa.",chave:"Dividam o cuidado de forma visível. Quem cuida também precisa ser cuidado."},
-7:{t:"Um casal de profundidade",d:"Juntos, vocês têm conexão que não precisa de plateia. O risco é cada um se fechar no próprio silêncio e a distância crescer sem briga nenhuma.",chave:"Contem um ao outro uma coisa verdadeira por semana, mesmo pequena."},
-8:{t:"Um casal de conquistas",d:"Juntos, vocês têm ambição e capacidade de prosperar. O risco é transformar a relação em empresa: meta, cobrança e pouco abraço.",chave:"Separem o tempo de negócio do tempo de casal. Na cama e na mesa, nada de planilha."},
-9:{t:"Um casal de alma antiga",d:"Juntos, vocês têm compreensão e perdão de sobra. O risco é perdoar o que não muda e chamar permanência de amor.",chave:"Perdoem o passado, mas combinem o futuro com atitudes, não só com promessas."}};
+1:{t:"Una pareja que realiza",d:"Juntos, tienen fuerza para sacar los planes del papel. El riesgo es que los dos quieran mandar al mismo tiempo. Cuando uno lidera y el otro apoya, nadie los detiene.",chave:"Acuerden quién decide qué. Una decisión repartida con claridad acaba con la mitad de las peleas."},
+2:{t:"Una pareja que se entiende con la mirada",d:"Juntos, tienen sintonía y cuidado de sobra. El riesgo es guardar resentimiento en silencio para no pelear. El amor que no habla, acumula.",chave:"Conversen antes de acumular. Una conversación honesta por semana mantiene el corazón limpio."},
+3:{t:"Una pareja que contagia",d:"Juntos, tienen alegría, conversación y vida social. El riesgo es dispersarse: mucho plan, poca conclusión. La diversión necesita un proyecto en común para volverse construcción.",chave:"Elijan un proyecto de los dos para 2027 y termínenlo juntos."},
+4:{t:"Una pareja que construye base",d:"Juntos, tienen estructura para casa, familia y futuro. El riesgo es que la rutina apague el romance. Seguridad sin cariño se vuelve sociedad, no matrimonio.",chave:"Agenden una cita de los dos por semana, sin hablar de cuentas ni de problemas."},
+5:{t:"Una pareja en movimiento",d:"Juntos, tienen novedad, viajes y nuevos comienzos. El riesgo es huir de la conversación difícil cambiando de tema, de ciudad o de plan. La libertad buena es la que elige quedarse.",chave:"Cuando den ganas de huir de una conversación, agenden día y hora para ella. Y cúmplanlo."},
+6:{t:"Una pareja que es hogar",d:"Juntos, tienen cuidado, lealtad y ganas de familia. El riesgo es que uno cuide de todo y el otro solo reciba, hasta que el cansancio se vuelva resentimiento.",chave:"Repartan el cuidado de forma visible. Quien cuida también necesita ser cuidado."},
+7:{t:"Una pareja de profundidad",d:"Juntos, tienen una conexión que no necesita público. El riesgo es que cada uno se cierre en su propio silencio y la distancia crezca sin ninguna pelea.",chave:"Cuéntense algo verdadero cada semana, aunque sea pequeño."},
+8:{t:"Una pareja de conquistas",d:"Juntos, tienen ambición y capacidad de prosperar. El riesgo es convertir la relación en empresa: meta, exigencia y poco abrazo.",chave:"Separen el tiempo de negocios del tiempo de pareja. En la cama y en la mesa, nada de planillas. de negocios del tiempo de pareja. En la cama y en la mesa, nada de planillas."},
+9:{t:"Una pareja de alma antigua",d:"Juntos, tienen comprensión y perdón de sobra. El riesgo es perdonar lo que no cambia y llamar amor a la permanencia.",chave:"Perdonen el pasado, pero acuerden el futuro con actitudes, no solo con promesas."}};
 function gerar(n1,n2){
  var d1=dominante(letras(n1)),d2=dominante(letras(n2));
  var combo=reduzir(somaNome(n1)+somaNome(n2));
@@ -134,21 +134,21 @@ function gerar(n1,n2){
  var score=72+((combo*3+ (9-diff)*2)%24);
  var c=COMBO[combo];
  var meses="";
- for(var m=1;m<=12;m++){meses+='<div class="month"><h3>'+MESES[m-1]+'</h3><p><span class="tag love">Amor dos dois</span>'+lista(diasDoMes(m,combo,2))+'</p><p><span class="tag money">Dinheiro dos dois</span>'+lista(diasDoMes(m,combo,8))+'</p></div>'}
+ for(var m=1;m<=12;m++){meses+='<div class="month"><h3>'+MESES[m-1]+'</h3><p><span class="tag love">Amor de los dos</span>'+lista(diasDoMes(m,combo,2))+'</p><p><span class="tag money">Dinero de los dos</span>'+lista(diasDoMes(m,combo,8))+'</p></div>'}
  var html=""
- +'<section class="card cover"><div class="kicker">Mapa do Casal</div><h1>'+esc(primeiro(n1))+' <em>e</em> '+esc(primeiro(n2))+'</h1><p>Compatibilidade dos dois nomes</p><div class="score">'+score+'%</div><div class="bar"><i style="width:'+score+'%"></i></div><p>Número do casal: <b>'+combo+'</b></p><p><b>'+c.t+'</b></p></section>'
- +'<section class="card"><div class="kicker">Os dois números</div><h2>Quem é quem nessa história</h2><div class="two"><div class="month"><h3>'+esc(n1)+'</h3><div class="bignum">'+d1.num+'</div><p>É quem '+PERFIL[d1.num]+' na relação.</p><div class="letters">'+letrasHtml(letras(n1),d1.num)+'</div></div><div class="month"><h3>'+esc(n2)+'</h3><div class="bignum">'+d2.num+'</div><p>É quem '+PERFIL[d2.num]+' na relação.</p><div class="letters">'+letrasHtml(letras(n2),d2.num)+'</div></div></div></section>'
- +'<section class="card"><div class="kicker">A leitura dos dois</div><h2>'+c.t+'</h2><p>'+c.d+'</p><div class="callout"><p><b>A chave de vocês:</b> '+c.chave+'</p></div><h3>Onde vocês se encontram</h3><ul><li>Quando um está fraco, o número do outro segura. Vocês se completam mais do que percebem.</li><li>Nos dias de amor do calendário abaixo, conversem, saiam e se escolham de novo.</li><li>Nos dias de dinheiro dos dois, façam planos juntos: guardar, investir, negociar.</li></ul><h3>Onde vocês travam</h3><ul><li>Quando os dois entram no automático e param de se olhar como casal.</li><li>Quando um espera o outro adivinhar o que sente. Nome nenhum lê pensamento, nem o de vocês.</li><li>Quando a família de fora opina mais do que vocês dois conversam.</li></ul></section>'
- +'<section class="card"><div class="kicker">Calendário dos dois</div><h2>Os dias de amor e dinheiro de vocês em 2027</h2><p>Marquem os dias de amor para encontro, conversa boa e carinho. Usem os dias de dinheiro para planejar a vida financeira dos dois, sem briga e sem medo.</p><div class="grid">'+meses+'</div></section>'
- +'<section class="card"><div class="kicker">Ritual dos dois</div><h2>Para fazer uma vez por mês</h2><ol><li>Escolham um dia de amor do mês e desliguem o celular por uma hora.</li><li>Cada um diz uma coisa que agradece no outro e uma coisa que precisa.</li><li>Escrevam os dois nomes juntos em uma folha, um ao lado do outro, e guardem na gaveta.</li><li>Terminem combinando um plano pequeno para o mês seguinte.</li></ol><div class="callout"><p>'+esc(primeiro(n1))+' e '+esc(primeiro(n2))+', nome nenhum garante amor. Mas nome entendido ajuda a amar do jeito certo.</p></div></section>'
- +botaoPdf("Baixar ou imprimir o mapa do casal em PDF")
- +'<p class="foot">Mapa do Casal, feito para '+esc(n1)+' e '+esc(n2)+'.</p>';
+ +'<section class="card cover"><div class="kicker">Mapa de la Pareja</div><h1>'+esc(primeiro(n1))+' <em>y</em> '+esc(primeiro(n2))+'</h1><p>Compatibilidad de los dos nombres</p><div class="score">'+score+'%</div><div class="bar"><i style="width:'+score+'%"></i></div><p>Número de la pareja: <b>'+combo+'</b></p><p><b>'+c.t+'</b></p></section>'
+ +'<section class="card"><div class="kicker">Los dos números</div><h2>Quién es quién en esta historia</h2><div class="two"><div class="month"><h3>'+esc(n1)+'</h3><div class="bignum">'+d1.num+'</div><p>Es quien '+PERFIL[d1.num]+' en la relación.</p><div class="letters">'+letrasHtml(letras(n1),d1.num)+'</div></div><div class="month"><h3>'+esc(n2)+'</h3><div class="bignum">'+d2.num+'</div><p>Es quien '+PERFIL[d2.num]+' en la relación.</p><div class="letters">'+letrasHtml(letras(n2),d2.num)+'</div></div></div></section>'
+ +'<section class="card"><div class="kicker">La lectura de los dos</div><h2>'+c.t+'</h2><p>'+c.d+'</p><div class="callout"><p><b>La llave de ustedes:</b> '+c.chave+'</p></div><h3>Dónde se encuentran</h3><ul><li>Cuando uno está débil, el número del otro sostiene. Se complementan más de lo que perciben.</li><li>En los días de amor del calendario de abajo, conversen, salgan y elíjanse de nuevo.</li><li>En los días de dinero de los dos, hagan planes juntos: guardar, invertir, negociar.</li></ul><h3>Dónde se traban</h3><ul><li>Cuando los dos entran en automático y dejan de mirarse como pareja.</li><li>Cuando uno espera que el otro adivine lo que siente. Ningún nombre lee pensamientos, ni el de ustedes.</li><li>Cuando la familia de afuera opina más de lo que ustedes dos conversan.</li></ul></section>'
+ +'<section class="card"><div class="kicker">Calendario de los dos</div><h2>Sus días de amor y dinero en 2027</h2><p>Marquen los días de amor para cita, buena conversación y cariño. Usen los días de dinero para planear la vida financiera de los dos, sin pelea y sin miedo.</p><div class="grid">'+meses+'</div></section>'
+ +'<section class="card"><div class="kicker">Ritual de los dos</div><h2>Para hacer una vez al mes</h2><ol><li>Elijan un día de amor del mes y apaguen el celular por una hora.</li><li>Cada uno dice algo que agradece del otro y algo que necesita.</li><li>Escriban los dos nombres juntos en una hoja, uno al lado del otro, y guárdenla en un cajón.</li><li>Terminen acordando un plan pequeño para el mes siguiente.</li></ol><div class="callout"><p>'+esc(primeiro(n1))+' e '+esc(primeiro(n2))+', ningún nombre garantiza el amor. Pero un nombre entendido ayuda a amar de la manera correcta.</p></div></section>'
+ +botaoPdf("Descargar o imprimir el mapa de la pareja en PDF")
+ +'<p class="foot">Mapa de la Pareja, hecho para '+esc(n1)+' y '+esc(n2)+'.</p>';
  mostrar(html);
 }
 document.getElementById("gerar").addEventListener("click",function(){
  var n1=document.getElementById("nome1").value.trim().replace(/\s+/g," ");
  var n2=document.getElementById("nome2").value.trim().replace(/\s+/g," ");
- if(n1.length<3||n1.indexOf(" ")<0||n2.length<3||n2.indexOf(" ")<0){document.getElementById("err").textContent="Digite os dois nomes completos, com sobrenome.";return}
+ if(n1.length<3||n1.indexOf(" ")<0||n2.length<3||n2.indexOf(" ")<0){document.getElementById("err").textContent="Escribe los dos nombres completos, con apellido.";return}
  gerar(n1,n2);
 });
 var q=new URLSearchParams(location.search);
