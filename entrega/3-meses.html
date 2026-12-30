@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="es-CO">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Próximos 3 Meses: janeiro a março de 2027</title>
+<title>Próximos 3 Meses: enero a marzo de 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Manrope:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
@@ -57,16 +57,16 @@ li{margin:7px 0}
 </head>
 <body>
 <main class="wrap">
-<div class="brand">Mapa do Nome</div>
+<div class="brand">Mapa del Nombre</div>
 
 <section id="formBox" class="card no-print">
 <h1>Próximos <em>3 Meses</em></h1>
-<p class="sub">Janeiro, fevereiro e março de 2027 marcados dia por dia para o seu nome, com dias de dinheiro, dias de amor e o plano de cada mês.</p>
-<label for="nome">Nome completo</label>
-<input id="nome" autocomplete="name" placeholder="Exemplo: Maria Aparecida Silva">
+<p class="sub">Enero, febrero y marzo de 2027 marcados día por día para tu nombre, con días de dinero, días de amor y el plan de cada mes.</p>
+<label for="nome">Nombre completo</label>
+<input id="nome" autocomplete="name" placeholder="Ejemplo: María Fernanda Rojas">
 <div class="err" id="err"></div>
-<button class="btn" id="gerar">Montar meus próximos 3 meses agora</button>
-<p class="sub" style="margin-top:16px">Guarde esta página nos favoritos. Você pode voltar quantas vezes quiser.</p>
+<button class="btn" id="gerar">Armar mis próximos 3 meses ahora</button>
+<p class="sub" style="margin-top:16px">Guarda esta página en tus favoritos. Puedes volver cuantas veces quieras.</p>
 </section>
 
 <article id="mapa" class="hidden"></article>
@@ -74,7 +74,7 @@ li{margin:7px 0}
 <script>
 
 var NUM={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,I:9,J:1,K:2,L:3,M:4,N:5,O:6,P:7,Q:8,R:9,S:1,T:2,U:3,V:4,W:5,X:6,Y:7,Z:8};
-var MESES=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+var MESES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 function semAcento(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 function letras(nome){return semAcento(nome).toUpperCase().replace(/[^A-Z]/g,"").split("").map(function(c){return{ch:c,n:NUM[c]}})}
 function dominante(ls){var c={},best=1,bc=-1;ls.forEach(function(l){c[l.n]=(c[l.n]||0)+1});for(var n=1;n<=9;n++){if((c[n]||0)>bc){bc=c[n]||0;best=n}}return{num:best,vezes:bc,contagem:c}}
@@ -89,25 +89,25 @@ function primeiro(nome){return nome.split(" ")[0]}
 function mostrar(html){document.getElementById("mapa").innerHTML=html;document.getElementById("mapa").classList.remove("hidden");document.getElementById("formBox").classList.add("hidden");window.scrollTo(0,0)}
 function botaoPdf(rotulo){return '<button class="btn gold no-print" onclick="window.print()">'+rotulo+'</button>'}
 var TEMAS={
-1:{t:"Mês de começar",d:"Plante uma semente nova. Decida, peça, venda, proponha. O que você iniciar neste mês ganha força própria.",a:"Faça uma proposta concreta e marque a data do primeiro passo."},
-2:{t:"Mês de parcerias",d:"Escute mais e negocie com calma. Acordo bom neste mês vale mais que pressa. Cuide de quem caminha com você.",a:"Tenha uma conversa importante sem pressa e feche um acordo claro."},
-3:{t:"Mês de aparecer",d:"Sua voz está em alta. Mostre seu trabalho, conte sua história, aceite convites. Gente certa aparece quando você aparece.",a:"Publique, anuncie ou apresente algo seu para o mundo."},
-4:{t:"Mês de organizar",d:"Coloque a casa e as contas em ordem. Papel, exame, contrato e gaveta. O que você arruma agora sustenta o resto do ano.",a:"Organize uma área inteira da vida e termine o que está aberto."},
-5:{t:"Mês de movimento",d:"Mudança pede passagem. Viagem curta, curso, troca de rotina. Não segure o que já pediu para sair.",a:"Mude uma coisa que está travada há meses."},
-6:{t:"Mês de cuidar de você",d:"Casa, corpo e coração pedem atenção. Cuide de quem ama, mas coloque você na lista, com hora marcada.",a:"Marque um cuidado seu e cumpra como compromisso sério."},
-7:{t:"Mês de silêncio e estudo",d:"Recolha, estude, ore, pense. Resposta importante chega no quieto, não no barulho. Evite decisão grande no impulso.",a:"Separe um tempo de silêncio por semana e anote o que repetir na sua cabeça."},
-8:{t:"Mês de dinheiro",d:"Negocie, cobre, precifique e organize suas contas. Este é o mês de olhar para o dinheiro sem medo e sem vergonha.",a:"Faça uma ação de dinheiro por semana: cobrar, vender, negociar ou guardar."},
-9:{t:"Mês de encerrar",d:"Feche ciclos, perdoe, doe e solte. O que você encerra com gratidão abre espaço para o novo entrar.",a:"Encerre uma pendência antiga e agradeça o que ela ensinou."}};
+1:{t:"Mes de comenzar",d:"Siembra una semilla nueva. Decide, pide, vende, propone. Lo que inicies este mes gana fuerza propia.",a:"Haz una propuesta concreta y marca la fecha del primer paso."},
+2:{t:"Mes de alianzas",d:"Escucha más y negocia con calma. Un buen acuerdo este mes vale más que la prisa. Cuida a quien camina contigo.",a:"Ten una conversación importante sin prisa y cierra un acuerdo claro."},
+3:{t:"Mes de aparecer",d:"Tu voz está en alto. Muestra tu trabajo, cuenta tu historia, acepta invitaciones. La gente correcta aparece cuando tú apareces.",a:"Publica, anuncia o presenta algo tuyo al mundo."},
+4:{t:"Mes de organizar",d:"Pon la casa y las cuentas en orden. Papeles, exámenes, contratos y cajones. Lo que ordenas ahora sostiene el resto del año.",a:"Organiza un área completa de tu vida y termina lo que está abierto."},
+5:{t:"Mes de movimiento",d:"El cambio pide paso. Viaje corto, curso, cambio de rutina. No retengas lo que ya pidió salir.",a:"Cambia algo que lleva meses trabado."},
+6:{t:"Mes de cuidarte",d:"Casa, cuerpo y corazón piden atención. Cuida a quien amas, pero ponte en la lista, con hora marcada.",a:"Agenda un cuidado para ti y cúmplelo como un compromiso serio."},
+7:{t:"Mes de silencio y estudio",d:"Recógete, estudia, ora, piensa. La respuesta importante llega en la calma, no en el ruido. Evita decisiones grandes por impulso.",a:"Aparta un tiempo de silencio por semana y anota lo que se repita en tu cabeza."},
+8:{t:"Mes de dinero",d:"Negocia, cobra, pon precio y organiza tus cuentas. Este es el mes de mirar el dinero sin miedo y sin vergüenza.",a:"Haz una acción de dinero por semana: cobrar, vender, negociar o guardar."},
+9:{t:"Mes de cerrar",d:"Cierra ciclos, perdona, dona y suelta. Lo que cierras con gratitud abre espacio para que entre lo nuevo.",a:"Cierra un pendiente antiguo y agradece lo que te enseñó."}};
 function mesHtml(m,dom,detalhe){
  var pm=reduzir(m+2027+dom),tema=TEMAS[pm];
- var h='<div class="month"><h3>'+MESES[m-1]+'</h3><p><span class="tag care">Mês pessoal '+pm+'</span> <b>'+tema.t+'</b></p><p>'+tema.d+'</p>';
- h+='<p><span class="tag money">Dinheiro</span>'+lista(diasDoMes(m,dom,8))+'</p>';
+ var h='<div class="month"><h3>'+MESES[m-1]+'</h3><p><span class="tag care">Mes personal '+pm+'</span> <b>'+tema.t+'</b></p><p>'+tema.d+'</p>';
+ h+='<p><span class="tag money">Dinero</span>'+lista(diasDoMes(m,dom,8))+'</p>';
  h+='<p><span class="tag love">Amor</span>'+lista(diasDoMes(m,dom,2))+'</p>';
  if(detalhe){
-  h+='<p><span class="tag start">Começar</span>'+lista(diasDoMes(m,dom,1))+'</p>';
+  h+='<p><span class="tag start">Comenzar</span>'+lista(diasDoMes(m,dom,1))+'</p>';
   h+='<p><span class="tag care">Cuidar</span>'+lista(diasDoMes(m,dom,6))+'</p>';
-  h+='<p><span class="tag end">Encerrar</span>'+lista(diasDoMes(m,dom,9))+'</p>';
-  h+='<p><b>Ação do mês:</b> '+tema.a+'</p>';
+  h+='<p><span class="tag end">Cerrar</span>'+lista(diasDoMes(m,dom,9))+'</p>';
+  h+='<p><b>Acción del mes:</b> '+tema.a+'</p>';
  }
  return h+'</div>';
 }
@@ -118,17 +118,17 @@ function gerar(nome){
  var meses="";
  for(var m=1;m<=3;m++){meses+=mesHtml(m,dom.num,true)}
  var html=""
- +'<section class="card cover"><div class="kicker">Próximos 3 Meses</div><h1>Seu começo de 2027, <em>'+esc(p)+'</em></h1><div class="name">'+esc(nome)+'</div><p>Seu número que mais se repete é o</p><div class="bignum">'+dom.num+'</div><div class="letters">'+letrasHtml(ls,dom.num)+'</div><p>Janeiro, fevereiro e março calculados desse número.</p></section>'
- +'<section class="card"><div class="kicker">Como usar</div><h2>Três meses bem usados mudam o ano</h2><p>Marque os dias de dinheiro e de amor no seu calendário. Nos dias de dinheiro, faça uma ação concreta: cobre, negocie, ofereça, anuncie ou organize suas contas. Nos dias de amor, cuide de você, converse, saia e permita ser vista e escolhida.</p><p><span class="tag start">Começar</span> iniciar, pedir, vender e decidir.</p><p><span class="tag care">Cuidar</span> organizar, cuidar da casa, do corpo e do que é seu.</p><p><span class="tag end">Encerrar</span> fechar ciclos, perdoar, cancelar e soltar.</p></section>'
- +'<section class="card"><div class="kicker">Janeiro a março</div><h2>Seus três primeiros meses</h2><div class="grid">'+meses+'</div></section>'
- +'<section class="card"><div class="kicker">Plano de 90 dias</div><h2>Um passo por mês, sem pressa e sem pausa</h2><ol><li>Em janeiro, escolha uma única meta para o trimestre e escreva em uma folha. Uma só.</li><li>Em fevereiro, faça a ação de dinheiro mais importante da meta nos seus dias de dinheiro.</li><li>Em março, confira o que andou, ajuste o plano e celebre o que já mudou.</li><li>Todo domingo, leia o tema do mês e marque os dias da semana que vem.</li></ol><div class="callout"><p>'+esc(p)+', o ano não muda na virada. Muda nos primeiros 90 dias de quem decide se mover.</p></div></section>'
- +botaoPdf("Baixar ou imprimir meus 3 meses em PDF")
- +'<p class="foot">Próximos 3 Meses, feito para '+esc(nome)+'.</p>';
+ +'<section class="card cover"><div class="kicker">Próximos 3 Meses</div><h1>Tu comienzo de 2027, <em>'+esc(p)+'</em></h1><div class="name">'+esc(nome)+'</div><p>Tu número que más se repite es el</p><div class="bignum">'+dom.num+'</div><div class="letters">'+letrasHtml(ls,dom.num)+'</div><p>Enero, febrero y marzo calculados desde ese número.</p></section>'
+ +'<section class="card"><div class="kicker">Cómo usarlo</div><h2>Tres meses bien usados cambian el año</h2><p>Marca los días de dinero y de amor en tu calendario. En los días de dinero, haz una acción concreta: cobra, negocia, ofrece, anuncia u organiza tus cuentas. En los días de amor, cuídate, conversa, sal y permítete ser vista y elegida.</p><p><span class="tag start">Comenzar</span> iniciar, pedir, vender y decidir.</p><p><span class="tag care">Cuidar</span> organizar, cuidar la casa, el cuerpo y lo tuyo.</p><p><span class="tag end">Cerrar</span> cerrar ciclos, perdonar, cancelar y soltar.</p></section>'
+ +'<section class="card"><div class="kicker">Enero a marzo</div><h2>Tus tres primeros meses</h2><div class="grid">'+meses+'</div></section>'
+ +'<section class="card"><div class="kicker">Plan de 90 días</div><h2>Un paso por mes, sin prisa y sin pausa</h2><ol><li>En enero, elige una sola meta para el trimestre y escríbela en una hoja. Una sola.</li><li>En febrero, haz la acción de dinero más importante de tu meta en tus días de dinero.</li><li>En marzo, revisa lo que avanzó, ajusta el plan y celebra lo que ya cambió.</li><li>Cada domingo, lee el tema del mes y marca los días de la semana que viene.</li></ol><div class="callout"><p>'+esc(p)+', el año no cambia en la medianoche de fin de año. Cambia en los primeros 90 días de quien decide moverse.</p></div></section>'
+ +botaoPdf("Descargar o imprimir mis 3 meses en PDF")
+ +'<p class="foot">Próximos 3 Meses, hecho para '+esc(nome)+'.</p>';
  mostrar(html);
 }
 document.getElementById("gerar").addEventListener("click",function(){
  var nome=document.getElementById("nome").value.trim().replace(/\s+/g," ");
- if(nome.length<3||nome.indexOf(" ")<0){document.getElementById("err").textContent="Digite seu nome e sobrenome, do jeito que você assina.";return}
+ if(nome.length<3||nome.indexOf(" ")<0){document.getElementById("err").textContent="Escribe tu nombre y tu apellido, tal como lo firmas.";return}
  gerar(nome);
 });
 var q=new URLSearchParams(location.search);

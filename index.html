@@ -1,37 +1,13 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="es-CO">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
-<title>Mapa do Nome: Quiz e VSL Express</title>
-<!-- Meta Pixel: Mapa do Nome -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1805557957656824');
-fbq('track', 'ViewContent', {content_name: 'Mapa do Nome', content_category: 'Quiz VSL'});
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1805557957656824&ev=ViewContent&noscript=1"
-/></noscript>
-<!-- End Meta Pixel -->
-<!-- Microsoft Clarity -->
-<script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "100tvkwgwx6");
-</script>
-<!-- End Microsoft Clarity -->
+<title>Mapa del Nombre: Quiz y lectura personalizada</title>
+<!-- TODO: pixel de Meta de este pais (no usar el pixel de Brasil) -->
+<!-- TODO: Microsoft Clarity de este pais -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -602,101 +578,101 @@ main{position:relative;z-index:1}
 
 <main>
   <!-- ================= QUIZ ================= -->
-  <section id="quizScreen" class="quiz-wrap" aria-label="Quiz Mapa do Nome">
+  <section id="quizScreen" class="quiz-wrap" aria-label="Quiz Mapa del Nombre">
     <div class="quiz-top">
-      <button class="back-btn" id="backBtn" aria-label="Voltar" disabled>←</button>
+      <button class="back-btn" id="backBtn" aria-label="Volver" disabled>←</button>
       <div class="segments" id="segments" aria-hidden="true"></div>
       <div class="step-count" id="stepCount">1 / 9</div>
     </div>
 
     <div class="brand" aria-hidden="true">
-      <div class="mark">Mapa do Nome</div>
+      <div class="mark">Mapa del Nombre</div>
       <div class="rule"><i></i></div>
     </div>
 
     <!-- 1 letra -->
     <div class="step active" data-step="0">
-      <h1>Qual é a <em>primeira letra</em> do seu nome?</h1>
-      <p class="sub">Cada letra carrega um número, e alguns números <b>abrem portas</b>, outros travam. Vamos começar pela sua.</p>
+      <h1>¿Cuál es la <em>primera letra</em> de tu nombre?</h1>
+      <p class="sub">Cada letra carga un número, y algunos números <b>abren puertas</b>, otros traban. Empecemos por la tuya.</p>
       <div class="grid letters" id="letterGrid"></div>
     </div>
 
     <!-- 2 sexo -->
     <div class="step" data-step="1">
-      <h1>Você é <em>homem ou mulher?</em></h1>
-      <p class="sub">A leitura do nome muda conforme a energia que ele carrega.</p>
+      <h1>¿Eres <em>hombre o mujer?</em></h1>
+      <p class="sub">La lectura del nombre cambia según la energía que carga.</p>
       <div class="sex-grid">
-        <button class="sex-card" data-val="Feminino">
-          <span class="sex-art"><img src="assets/img-bb3c8c81.webp" alt="Retrato ilustrado de mulher em fundo azul-marinho com luz dourada"></span>
-          <span class="lbl">Feminino<small>Energia receptiva</small></span>
+        <button class="sex-card" data-val="Femenino">
+          <span class="sex-art"><img src="assets/img-bb3c8c81.webp" alt="Retrato ilustrado de mujer sobre fondo azul marino con luz dorada"></span>
+          <span class="lbl">Femenino<small>Energía receptiva</small></span>
         </button>
         <button class="sex-card" data-val="Masculino">
-          <span class="sex-art"><img src="assets/img-24186f51.webp" alt="Retrato ilustrado de homem em fundo azul-marinho com luz dourada"></span>
-          <span class="lbl">Masculino<small>Energia ativa</small></span>
+          <span class="sex-art"><img src="assets/img-24186f51.webp" alt="Retrato ilustrado de hombre sobre fondo azul marino con luz dorada"></span>
+          <span class="lbl">Masculino<small>Energía activa</small></span>
         </button>
       </div>
     </div>
 
     <!-- 3 mês -->
     <div class="step" data-step="2">
-      <h1>Em que <em>mês</em> você nasceu?</h1>
-      <p class="sub">O mês de nascimento cruza com as letras do nome e revela onde a trava se forma.</p>
+      <h1>¿En qué <em>mes</em> naciste?</h1>
+      <p class="sub">El mes de nacimiento se cruza con las letras del nombre y revela dónde se forma la traba.</p>
       <div class="grid months" id="monthGrid"></div>
     </div>
 
     <!-- 4 dia -->
     <div class="step" data-step="3">
-      <h1>E em que <em>dia</em> do mês?</h1>
-      <p class="sub">O dia carrega o seu número de destino: ele conversa com cada letra que você assina.</p>
+      <h1>¿Y en qué <em>día</em> del mes?</h1>
+      <p class="sub">El día carga tu número de destino: conversa con cada letra que firmas.</p>
       <div class="grid days" id="dayGrid"></div>
     </div>
 
     <!-- 5 década -->
     <div class="step" data-step="4">
-      <h1>Em qual <em>década</em> você nasceu?</h1>
-      <p class="sub">Quase lá. A década define o ciclo em que o seu nome foi ativado.</p>
+      <h1>¿En qué <em>década</em> naciste?</h1>
+      <p class="sub">Ya casi. La década define el ciclo en que tu nombre fue activado.</p>
       <div class="grid decades" id="decadeGrid"></div>
     </div>
 
     <!-- 6 ano -->
     <div class="step" data-step="5">
-      <h1>Qual o <em>ano</em> exato?</h1>
-      <p class="sub" id="yearSub">Selecione o ano do seu nascimento.</p>
+      <h1>¿Cuál es el <em>año</em> exacto?</h1>
+      <p class="sub" id="yearSub">Selecciona el año de tu nacimiento.</p>
       <div class="grid years" id="yearGrid"></div>
     </div>
 
     <!-- 7 estado civil -->
     <div class="step" data-step="6">
-      <h1>Qual é o seu <em>estado civil?</em></h1>
-      <p class="sub">Quem está perto de você pode destravar, ou travar ainda mais, o seu nome.</p>
+      <h1>¿Cuál es tu <em>estado civil?</em></h1>
+      <p class="sub">Quien está cerca de ti puede destrabar, o trabar todavía más, tu nombre.</p>
       <div class="list-opts" id="civilList"></div>
     </div>
 
     <!-- 8 desafio -->
     <div class="step" data-step="7">
-      <h1>Hoje, qual é o seu <em>maior desafio?</em></h1>
-      <p class="sub">Seja sincera: é aqui que o peso do nome costuma aparecer mais.</p>
+      <h1>Hoy, ¿cuál es tu <em>mayor desafío?</em></h1>
+      <p class="sub">Sé sincera: es aquí donde el peso del nombre suele aparecer más.</p>
       <div class="list-opts" id="challengeList"></div>
     </div>
 
     <!-- 9 nome -->
     <div class="step" data-step="8">
-      <h1>Para revelar a leitura, qual é o seu <em>nome completo?</em></h1>
-      <p class="sub">Exatamente como você assina e se apresenta. É esse nome que age sobre a sua vida <b>milhares de vezes</b>.</p>
+      <h1>Para revelar la lectura, ¿cuál es tu <em>nombre completo?</em></h1>
+      <p class="sub">Exactamente como firmas y te presentas. Es ese nombre el que actúa sobre tu vida <b>miles de veces</b>.</p>
       <form class="name-form" id="nameForm" novalidate>
-        <input class="name-input" id="nameInput" type="text" placeholder="Seu nome completo" autocomplete="name" autocapitalize="words">
+        <input class="name-input" id="nameInput" type="text" placeholder="Tu nombre completo" autocomplete="name" autocapitalize="words">
         <div class="name-err" id="nameErr" role="alert"></div>
-        <button class="cta gold" type="submit" style="margin-top:8px">Revelar a leitura do meu nome →</button>
-        <p class="privacy">🔒 Suas respostas são usadas apenas para montar a sua análise.</p>
+        <button class="cta gold" type="submit" style="margin-top:8px">Revelar la lectura de mi nombre →</button>
+        <p class="privacy">🔒 Tus respuestas se usan solo para armar tu análisis.</p>
       </form>
     </div>
 
-    <p class="quiz-foot">Análise numerológica personalizada · Leva menos de 1 minuto</p>
+    <p class="quiz-foot">Análisis numerológico personalizado · Toma menos de 1 minuto</p>
   </section>
 
   <!-- ================= LOADING ================= -->
-  <section id="loadingScreen" class="loading-wrap" aria-label="Analisando seu nome">
-    <div class="brand" aria-hidden="true"><div class="mark">Mapa do Nome</div><div class="rule"><i></i></div></div>
+  <section id="loadingScreen" class="loading-wrap" aria-label="Analizando tu nombre">
+    <div class="brand" aria-hidden="true"><div class="mark">Mapa del Nombre</div><div class="rule"><i></i></div></div>
     <div class="orb">
       <svg viewBox="0 0 172 172" aria-hidden="true">
         <defs><linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
@@ -706,41 +682,41 @@ main{position:relative;z-index:1}
       </svg>
       <div class="pct"><span id="orbPct">0</span><small>%</small></div>
     </div>
-    <h2>Analisando o nome de</h2>
+    <h2>Analizando el nombre de</h2>
     <div class="loading-name" id="loadingName"></div>
     <div class="letter-strip" id="letterStrip" aria-hidden="true"></div>
     <ul class="checks" id="checks">
-      <li><span class="dot">✓</span><span data-txt>Mapeando as letras do seu nome</span></li>
-      <li><span class="dot">✓</span><span data-txt>Cruzando com a sua data de nascimento</span></li>
-      <li><span class="dot">✓</span><span data-txt>Identificando as letras de trava</span></li>
-      <li><span class="dot">✓</span><span data-txt>Calculando o número do seu nome</span></li>
-      <li><span class="dot">✓</span><span data-txt>Preparando a sua leitura personalizada</span></li>
+      <li><span class="dot">✓</span><span data-txt>Mapeando las letras de tu nombre</span></li>
+      <li><span class="dot">✓</span><span data-txt>Cruzándolo con tu fecha de nacimiento</span></li>
+      <li><span class="dot">✓</span><span data-txt>Identificando las letras de la traba</span></li>
+      <li><span class="dot">✓</span><span data-txt>Calculando el número de tu nombre</span></li>
+      <li><span class="dot">✓</span><span data-txt>Preparando tu lectura personalizada</span></li>
     </ul>
     <div class="loading-done" id="loadingDone">
-      <p>Leitura concluída. Encontramos um padrão no seu nome que precisa ser mostrado <b>agora</b>. Assista à análise completa, ela foi montada para você.</p>
-      <button class="cta gold" id="watchBtn">▶&nbsp; Assistir minha análise</button>
-      <p class="privacy">🔊 Ative o som do celular para ouvir a narração.</p>
+      <p>Lectura concluida. Encontramos un patrón en tu nombre que hay que mostrarte <b>ahora</b>. Mira el análisis completo, fue armado para ti.</p>
+      <button class="cta gold" id="watchBtn">▶&nbsp; Ver mi análisis</button>
+      <p class="privacy">🔊 Activa el sonido del celular para escuchar la narración.</p>
     </div>
   </section>
 
   <!-- ================= VSL + OFERTA ================= -->
-  <section id="vslScreen" class="vsl-screen" aria-label="Sua análise em vídeo">
+  <section id="vslScreen" class="vsl-screen" aria-label="Tu análisis en video">
     <div class="vsl-inner">
       <div class="vsl-head">
-        <div class="over">Análise concluída</div>
-        <h2 id="vslTitle">A leitura do seu nome está pronta</h2>
-        <p>Assista até o fim: eu mostro o número que mais pesa no seu nome, por que a mesma história se repete, e o mapa com o seu 2027 marcado dia por dia.</p>
+        <div class="over">Análisis concluido</div>
+        <h2 id="vslTitle">La lectura de tu nombre está lista</h2>
+        <p>Mira hasta el final: te muestro el número que más pesa en tu nombre, por qué la misma historia se repite, y el mapa con tu 2027 marcado día por día.</p>
       </div>
 
       <div class="player-col">
         <div class="player" id="player">
           <div class="player-name">
-            <div class="pn-label">Análise de</div>
+            <div class="pn-label">Análisis de</div>
             <div class="pn-name" id="playerName"></div>
           </div>
 
           <!-- fundos ilustrativos em tela cheia -->
-          <div class="bg-layer on" data-bg="abertura"><img src="assets/img-4d7afe01.webp" alt="Cadeado dourado cercado de letras e números brilhantes"></div>
+          <div class="bg-layer on" data-bg="abertura"><img src="assets/img-4d7afe01.webp" alt="Candado dorado rodeado de letras y números brillantes"></div>
           <div class="bg-layer" data-bg="numero"><img src="assets/img-bb3c8c81.webp" alt=""></div>
           <div class="bg-layer" data-bg="assunto"><img src="assets/img-bb3c8c81.webp" alt=""></div>
           <div class="bg-layer" data-bg="meio"><img src="assets/img-4d7afe01.webp" alt=""></div>
@@ -749,137 +725,137 @@ main{position:relative;z-index:1}
 
           <!-- Abertura: pedras com as letras do nome dela -->
           <div class="scene" data-scene="abertura">
-            <div class="kicker">As pedras do seu nome</div>
+            <div class="kicker">Las piedras de tu nombre</div>
             <div class="head-swap">
-              <div class="impact" data-seg="abertura" data-at="0" data-until="13.91">Olha bem pra<br><em>essas pedras</em></div>
-              <div class="impact" data-seg="abertura" data-at="13.91" data-until="25.21">Algumas pedras<br><em>acendem</em></div>
-              <div class="impact" data-seg="abertura" data-at="25.21">O número que<br><em>mais pesa</em></div>
+              <div class="impact" data-seg="abertura" data-at="0.0" data-until="13.5">Mira bien<br><em>estas piedras</em></div>
+              <div class="impact" data-seg="abertura" data-at="13.5" data-until="24.46">Algunas piedras<br><em>se encienden</em></div>
+              <div class="impact" data-seg="abertura" data-at="24.46">El número que<br><em>más pesa</em></div>
             </div>
             <div class="stones" id="stonesAbertura"></div>
-            <div class="chip" data-seg="abertura" data-at="18.3" data-until="25.21">São essas ✦</div>
-            <p class="scene-sub" data-seg="abertura" data-at="28.67">O seu número já foi calculado<br>enquanto você respondia.</p>
+            <div class="chip" data-seg="abertura" data-at="17.76" data-until="24.46">Son estas ✦</div>
+            <p class="scene-sub" data-seg="abertura" data-at="27.82">Tu número ya fue calculado<br>mientras respondías.</p>
           </div>
 
           <!-- Número que mais se repete -->
           <div class="scene" data-scene="numero">
-            <div class="kicker">A sua leitura</div>
-            <div class="impact" id="numeroHeadline" data-seg="numero" data-at="0">O seu número</div>
+            <div class="kicker">Tu lectura</div>
+            <div class="impact" id="numeroHeadline" data-seg="numero" data-at="0">Tu número</div>
             <div class="big-num" id="numeroBig" data-seg="numero" data-at="0">?</div>
             <div class="stones mini" id="stonesNumero"></div>
-            <div class="chip" id="numeroChip" data-seg="numero" data-at="2">O número que mais se repete no seu nome</div>
+            <div class="chip" id="numeroChip" data-seg="numero" data-at="2">El número que más se repete en tu nombre</div>
           </div>
 
           <!-- Assunto marcado no quiz -->
           <div class="scene" data-scene="assunto">
-            <div class="kicker">O que tira o seu sono</div>
-            <div class="impact" id="assuntoHeadline" data-seg="assunto" data-at="0">O seu desafio</div>
-            <div class="chip red" id="assuntoChip" data-seg="assunto" data-at="0">Você marcou no quiz</div>
-            <p class="scene-sub" id="assuntoSub" data-seg="assunto" data-at="4.2"></p>
+            <div class="kicker">Lo que te quita el sueño</div>
+            <div class="impact" id="assuntoHeadline" data-seg="assunto" data-at="0.0">Tu desafío</div>
+            <div class="chip red" id="assuntoChip" data-seg="assunto" data-at="0.0">Marcaste en el quiz</div>
+            <p class="scene-sub" id="assuntoSub" data-seg="assunto" data-at="3.68"></p>
           </div>
 
           <!-- Meio: história que volta, fechadura, mapa, calendário, depoimentos -->
           <div class="scene" data-scene="meio">
-            <div class="kicker" id="meioKicker">A história que volta</div>
+            <div class="kicker" id="meioKicker">La historia que vuelve</div>
             <div class="head-swap">
-              <div class="impact" data-seg="meio" data-at="0" data-until="25.98">Em março,<br><em>tudo de novo</em></div>
-              <div class="impact" data-seg="meio" data-at="25.98" data-until="47.21">Chave boa,<br><em>fechadura travada</em></div>
-              <div class="impact" data-seg="meio" data-at="47.21" data-until="70.41">O mapa<br><em>As Letras que Pesam</em></div>
-              <div class="impact" data-seg="meio" data-at="70.41" data-until="91.19">Seu 2027<br><em>dia por dia</em></div>
-              <div class="impact" data-seg="meio" data-at="91.19" data-until="128.08">Quem já<br><em>abriu o mapa</em></div>
-              <div class="impact" data-seg="meio" data-at="128.08">A chave certa<br><em>no dia certo</em></div>
+              <div class="impact" data-seg="meio" data-at="0.0" data-until="23.97">En marzo,<br><em>todo otra vez</em></div>
+              <div class="impact" data-seg="meio" data-at="23.97" data-until="43.56">Llave buena,<br><em>cerradura trabada</em></div>
+              <div class="impact" data-seg="meio" data-at="43.56" data-until="64.96">El mapa<br><em>Las Letras que Pesan</em></div>
+              <div class="impact" data-seg="meio" data-at="64.96" data-until="84.14">Tu 2027<br><em>día por día</em></div>
+              <div class="impact" data-seg="meio" data-at="84.14" data-until="118.17">Quienes ya<br><em>abrieron el mapa</em></div>
+              <div class="impact" data-seg="meio" data-at="118.17">La llave correcta<br><em>en el día correcto</em></div>
             </div>
-            <div class="chip" data-seg="meio" data-at="22.76" data-until="25.98">O que a gente não enxerga, a gente repete</div>
-            <div class="chip green" data-seg="meio" data-at="41.35" data-until="47.21">Sem trocar de nome · sem cartório · sem avisar ninguém</div>
-            <div class="result-chips" data-seg="meio" data-at="49.33" data-until="70.41">
-              <div class="chip" data-seg="meio" data-at="55.84" data-until="70.41">Por que esse número pesa tanto na sua vida</div>
-              <div class="chip" data-seg="meio" data-at="60.89" data-until="70.41">Os números que faltam, com exercício pra destravar</div>
+            <div class="chip" data-seg="meio" data-at="21.0" data-until="23.97">Lo que no vemos, lo repetimos</div>
+            <div class="chip green" data-seg="meio" data-at="38.15" data-until="43.56">Sin cambiar de nombre · sin trámites · sin avisar a nadie</div>
+            <div class="result-chips" data-seg="meio" data-at="45.51" data-until="64.96">
+              <div class="chip" data-seg="meio" data-at="51.52" data-until="64.96">Por qué ese número pesa tanto en tu vida</div>
+              <div class="chip" data-seg="meio" data-at="56.18" data-until="64.96">Los números que faltan, con ejercicio para destrabar</div>
             </div>
-            <div class="cal-card" data-seg="meio" data-at="70.41" data-until="91.19">
-              <div class="cal-title">2027 marcado pra você</div>
-              <div class="cal-sub">Cada dia do ano com a energia do seu nome</div>
+            <div class="cal-card" data-seg="meio" data-at="64.96" data-until="84.14">
+              <div class="cal-title">2027 marcado para ti</div>
+              <div class="cal-sub">Cada día del año con la energía de tu nombre</div>
               <div class="cal-grid" id="calGrid" aria-hidden="true"></div>
               <div class="cal-legend">
-                <span><i style="background:rgba(47,191,113,.55)"></i>Começar</span>
-                <span><i style="background:rgba(201,162,75,.7)"></i>Cuidar do que é seu</span>
-                <span><i style="background:rgba(224,82,82,.55)"></i>Encerrar</span>
+                <span><i style="background:rgba(47,191,113,.55)"></i>Empezar</span>
+                <span><i style="background:rgba(201,162,75,.7)"></i>Cuidar lo tuyo</span>
+                <span><i style="background:rgba(224,82,82,.55)"></i>Cerrar</span>
               </div>
             </div>
-            <div class="chip green" data-seg="meio" data-at="83.58" data-until="91.19">Seu próximo dia de começar já está marcado</div>
-            <div class="testi-mini" data-seg="meio" data-at="91.19" data-until="128.08">
-              <div class="tm" data-seg="meio" data-at="91.19" data-until="128.08"><b>Marlene</b>, 52 anos, Belo Horizonte: “Eu me reconheci em cada página, chorei lendo. Era a minha vida escrita ali.”</div>
-              <div class="tm" data-seg="meio" data-at="102.17" data-until="128.08"><b>Cida</b>, Porto Alegre: três semanas depois, recebeu de volta <span class="val">quase R$ 4 mil</span> dados como perdidos e pagou a dívida que tirava o sono dela.</div>
-              <div class="tm" data-seg="meio" data-at="117.1" data-until="128.08"><b>Edna</b>, viúva, Caxias do Sul: voltou a sair, conheceu um homem bom na data que o mapa marcou e hoje está <span class="val">namorando</span>, depois de anos sozinha.</div>
+            <div class="chip green" data-seg="meio" data-at="77.11" data-until="84.14">Tu próximo día de empezar ya está marcado</div>
+            <div class="testi-mini" data-seg="meio" data-at="84.14" data-until="118.17">
+              <div class="tm" data-seg="meio" data-at="84.14" data-until="118.17"><b>Luz Marina</b>, 53 años, Medellín: “Me reconocí en cada página, lloré leyendo. Era mi vida escrita ahí.”</div>
+              <div class="tm" data-seg="meio" data-at="94.27" data-until="118.17"><b>Gloria</b>, Bogotá: tres semanas después, recibió de vuelta <span class="val">casi 1.800.000 pesos</span> que ya daba por perdidos y pagó la deuda que le quitaba el sueño.</div>
+              <div class="tm" data-seg="meio" data-at="108.04" data-until="118.17"><b>Amparo</b>, viuda, Cali: volvió a salir, conoció a un hombre bueno en la fecha que el mapa marcó y hoy está <span class="val">de novia</span>, después de años sola.</div>
             </div>
           </div>
 
-          <!-- Oferta: stack, preço, garantia, duas escolhas -->
+          <!-- Oferta: stack, precio, garantia, dos opciones -->
           <div class="scene" data-scene="oferta">
-            <div class="kicker">O que você recebe hoje</div>
+            <div class="kicker">Lo que recibes hoy</div>
             <div class="head-swap">
-              <div class="impact" data-seg="oferta" data-at="0" data-until="54.96">Feito para<br><em>o seu nome</em></div>
-              <div class="impact" data-seg="oferta" data-at="54.96" data-until="71.08">Leia primeiro,<br><em>decida depois</em></div>
-              <div class="impact" data-seg="oferta" data-at="71.08" data-until="88.51">Em poucos minutos<br><em>no seu celular</em></div>
-              <div class="impact" data-seg="oferta" data-at="88.51">Duas escolhas.<br><em>Uma é sua.</em></div>
+              <div class="impact" data-seg="oferta" data-at="0.0" data-until="54.85">Hecho para<br><em>tu nombre</em></div>
+              <div class="impact" data-seg="oferta" data-at="54.85" data-until="70.94">Primero lee,<br><em>después decide</em></div>
+              <div class="impact" data-seg="oferta" data-at="70.94" data-until="88.34">En pocos minutos<br><em>en tu celular</em></div>
+              <div class="impact" data-seg="oferta" data-at="88.34">Dos opciones.<br><em>Una es tuya.</em></div>
             </div>
-            <div class="product-card" data-seg="oferta" data-at="0" data-until="54.96">
+            <div class="product-card" data-seg="oferta" data-at="0.0" data-until="54.85">
               <div class="pc-tag">✦ Mapa personalizado ✦</div>
-              <div class="pc-title">As Letras que Pesam</div>
-              <div class="pc-sub">Seu nome completo e sua data de nascimento</div>
+              <div class="pc-title">Las Letras que Pesan</div>
+              <div class="pc-sub">Tu nombre completo y tu fecha de nacimiento</div>
               <div class="stack-mini">
-                <div class="sm" data-seg="oferta" data-at="3.27" data-until="54.96"><span><b>Mapa completo</b>, letra por letra, com 2027 dia por dia</span><span class="v">R$ 47</span></div>
-                <div class="sm" data-seg="oferta" data-at="13.07" data-until="54.96"><span>Presente · Calendário 2027 em PDF pra imprimir</span><span class="v">R$ 37</span></div>
-                <div class="sm" data-seg="oferta" data-at="22.44" data-until="54.96"><span>Presente · Guia dos números que faltam</span><span class="v">R$ 47</span></div>
-                <div class="sm" data-seg="oferta" data-at="28.53" data-until="54.96"><span>Presente · Ritual de abertura do mês</span><span class="v">R$ 57</span></div>
-                <div class="sm" data-seg="oferta" data-at="36.16" data-until="54.96"><span><b>Somando tudo</b></span><span class="v" style="color:#f08a8a">R$ 188</span></div>
+                <div class="sm" data-seg="oferta" data-at="3.26" data-until="54.85"><span><b>Mapa completo</b>, letra por letra, con 2027 día por día</span><span class="v">39.900 pesos</span></div>
+                <div class="sm" data-seg="oferta" data-at="13.04" data-until="54.85"><span>Regalo · Calendario 2027 en PDF para imprimir</span><span class="v">29.900 pesos</span></div>
+                <div class="sm" data-seg="oferta" data-at="22.4" data-until="54.85"><span>Regalo · Guía de los números que faltan</span><span class="v">39.900 pesos</span></div>
+                <div class="sm" data-seg="oferta" data-at="28.47" data-until="54.85"><span>Regalo · Ritual de apertura del mes</span><span class="v">49.900 pesos</span></div>
+                <div class="sm" data-seg="oferta" data-at="36.09" data-until="54.85"><span><b>Sumando todo</b></span><span class="v" style="color:#f08a8a">159.600 pesos</span></div>
               </div>
               <div class="price-reveal" id="priceReveal">
-                <div class="from">Hoje, só nesta página:</div>
-                <div class="now"><small>R$</small> 47</div>
-                <div class="inst">uma vez só, no Pix ou no cartão</div>
+                <div class="from">Hoy, solo en esta página:</div>
+                <div class="now">39.900 <small>pesos</small></div>
+                <div class="inst">una sola vez, con tarjeta o pago en efectivo</div>
               </div>
             </div>
-            <div class="seal" data-seg="oferta" data-at="54.96" data-until="71.08" aria-hidden="true">
+            <div class="seal" data-seg="oferta" data-at="54.85" data-until="70.94" aria-hidden="true">
               <svg viewBox="0 0 118 118"><circle cx="59" cy="59" r="54" fill="none" stroke="#e8c877" stroke-width="2"/>
               <circle cx="59" cy="59" r="46" fill="none" stroke="#e8c877" stroke-width="1" stroke-dasharray="3 5"/></svg>
-              <div class="seal-txt"><b>30</b><span>dias de garantia</span></div>
+              <div class="seal-txt"><b>30</b><span>días de garantía</span></div>
             </div>
-            <div class="chip green" data-seg="oferta" data-at="61.06" data-until="71.08">Dinheiro de volta inteiro · sem pergunta · sem burocracia</div>
-            <div class="cta-chip" data-checkout role="button" style="cursor:pointer" data-seg="oferta" data-at="71.08" data-until="88.51">👇 Quero meu mapa por R$ 47</div>
-            <div class="doors" data-seg="oferta" data-at="88.51">
-              <div class="door bad"><b>🚪 Fechar a tela</b>Mais um ano carregando o mesmo peso</div>
-              <div class="door good"><b>✦ Abrir o mapa</b>Ler o que o seu nome tenta te mostrar</div>
+            <div class="chip green" data-seg="oferta" data-at="60.94" data-until="70.94">Dinero de vuelta completo · sin preguntas · sin trámites</div>
+            <div class="cta-chip" data-checkout role="button" style="cursor:pointer" data-seg="oferta" data-at="70.94" data-until="88.34">👇 Quiero mi mapa por 39.900 pesos</div>
+            <div class="doors" data-seg="oferta" data-at="88.34">
+              <div class="door bad"><b>🚪 Cerrar la pantalla</b>Un año más cargando el mismo peso</div>
+              <div class="door good"><b>✦ Abrir el mapa</b>Leer lo que tu nombre intenta mostrarte</div>
             </div>
-            <div class="chip" data-seg="oferta" data-at="94.6" data-until="98.09">As suas letras já estão acesas ✦</div>
-            <div class="cta-chip" data-checkout role="button" style="cursor:pointer" data-seg="oferta" data-at="98.09">👇 Quero meu mapa por R$ 47</div>
+            <div class="chip" data-seg="oferta" data-at="94.41" data-until="97.9">Tus letras ya están encendidas ✦</div>
+            <div class="cta-chip" data-checkout role="button" style="cursor:pointer" data-seg="oferta" data-at="97.9">👇 Quiero mi mapa por 39.900 pesos</div>
           </div>
 
-          <div class="caption-box"><span class="caption" id="caption">Toque em assistir para começar a sua análise.</span></div>
+          <div class="caption-box"><span class="caption" id="caption">Toca para ver y empezar tu análisis.</span></div>
 
-          <button type="button" class="tap-toggle" id="tapToggle" aria-label="Assistir minha análise"></button>
+          <button type="button" class="tap-toggle" id="tapToggle" aria-label="Ver mi análisis"></button>
           <div class="play-overlay" id="playOverlay" aria-hidden="true">
             <div class="play-circle">▶</div>
-            <div class="po-txt" id="playOverlayText">ASSISTIR MINHA ANÁLISE</div>
+            <div class="po-txt" id="playOverlayText">VER MI ANÁLISIS</div>
           </div>
 
           <div class="fake-progress" aria-hidden="true"><div class="fake-progress-fill" id="fakeProgressFill"></div></div>
 
           <div class="end-overlay" id="endOverlay">
             <div>
-              <h3>As suas letras já estão acesas.</h3>
-              <p>Agora é com você: receba o seu mapa em poucos minutos ou assista novamente.</p>
+              <h3>Tus letras ya están encendidas.</h3>
+              <p>Ahora es contigo: recibe tu mapa en pocos minutos o míralo otra vez.</p>
               <div class="row">
-                <button class="btn-solid" data-checkout>Quero meu mapa por R$ 47</button>
-                <button class="btn-ghost" id="replayBtn">↺ Assistir novamente</button>
+                <button class="btn-solid" data-checkout>Quiero mi mapa por 39.900 pesos</button>
+                <button class="btn-ghost" id="replayBtn">↺ Ver otra vez</button>
               </div>
             </div>
           </div>
         </div>
 
         <div class="buy-zone" id="buyZone">
-          <button class="cta" data-checkout>Quero meu mapa por R$ 47</button>
-          <p class="buy-note"><b>R$ 47 uma vez só</b>, no Pix ou no cartão · Garantia de 30 dias<br>Em poucos minutos no seu celular, com os 3 presentes</p>
+          <button class="cta" data-checkout>Quiero mi mapa por 39.900 pesos</button>
+          <p class="buy-note"><b>39.900 pesos una sola vez</b>, con tarjeta o pago en efectivo · Garantía de 30 días<br>En pocos minutos en tu celular, con los 3 regalos</p>
         </div>
-        <p class="sound-hint" id="soundHint">🔊 <b>Ative o som</b> para ouvir a narração do vídeo.</p>
+        <p class="sound-hint" id="soundHint">🔊 <b>Activa el sonido</b> para escuchar la narración del video.</p>
         <audio id="audioA" preload="auto"></audio>
         <audio id="audioB" preload="auto"></audio>
       </div>
@@ -887,168 +863,168 @@ main{position:relative;z-index:1}
       <!-- ============ OFERTA ============ -->
       <div class="offer" id="offer">
         <div class="urgency">
-          <div class="u-tag">✦ A virada do ano ✦</div>
-          <h3 id="urgencyTitle">Janeiro de 2027 já está <em>marcado para você</em></h3>
-          <p>O seu mapa foi feito para você entrar em 2027 sabendo quais são os seus dias. Quem deixa para depois entra no ano novo <b>repetindo a mesma história</b>, e em março já está vivendo tudo de novo.</p>
-          <div class="countdown" id="countdown" aria-label="Tempo que falta para 1 de janeiro de 2027">
-            <div class="cd"><b id="cdDays">0</b><span>dias</span></div>
+          <div class="u-tag">✦ El cambio de año ✦</div>
+          <h3 id="urgencyTitle">Enero de 2027 ya está <em>marcado para ti</em></h3>
+          <p>Tu mapa fue hecho para que entres en 2027 sabiendo cuáles son tus días. Quien lo deja para después entra en el año nuevo <b>repitiendo la misma historia</b>, y en marzo ya está viviendo todo otra vez.</p>
+          <div class="countdown" id="countdown" aria-label="Tiempo que falta para el 1 de enero de 2027">
+            <div class="cd"><b id="cdDays">0</b><span>días</span></div>
             <div class="cd"><b id="cdHours">00</b><span>horas</span></div>
             <div class="cd"><b id="cdMins">00</b><span>minutos</span></div>
             <div class="cd"><b id="cdSecs">00</b><span>segundos</span></div>
           </div>
-          <p id="countdownLabel" style="margin-top:14px;font-size:13.5px;font-weight:700">para a virada de 1 de janeiro de 2027</p>
-          <div><span class="next-date" id="nextDateChip">Seu próximo dia de começar já está marcado no mapa</span></div>
+          <p id="countdownLabel" style="margin-top:14px;font-size:13.5px;font-weight:700">para el cambio al 1 de enero de 2027</p>
+          <div><span class="next-date" id="nextDateChip">Tu próximo día de empezar ya está marcado no mapa</span></div>
         </div>
 
-        <h2 class="section-title">Quem já abriu o mapa <em>conta assim</em></h2>
+        <h2 class="section-title">Quienes ya abrieron el mapa <em>lo cuentan así</em></h2>
         <div class="testi-grid">
           <article class="testi">
             <div class="stars" aria-hidden="true">✦ ✦ ✦ ✦ ✦</div>
-            <blockquote>“Eu me reconheci em cada página, <b>chorei lendo</b>. Era a minha vida escrita ali.”</blockquote>
-            <div class="who"><b>Marlene</b>, 52 anos<br>Belo Horizonte</div>
+            <blockquote>“Me reconocí en cada página, <b>lloré leyendo</b>. Era mi vida escrita ahí.”</blockquote>
+            <div class="who"><b>Luz Marina</b>, 53 años<br>Medellín</div>
           </article>
           <article class="testi">
             <div class="stars" aria-hidden="true">✦ ✦ ✦ ✦ ✦</div>
-            <blockquote>“Três semanas depois de abrir o mapa, recebi de volta <b>quase R$ 4 mil</b> que eu já tinha dado como perdidos. Paguei a dívida que tirava o meu sono.”</blockquote>
-            <div class="who"><b>Cida</b>, 47 anos<br>Porto Alegre</div>
+            <blockquote>“Tres semanas después de abrir el mapa, recibí de vuelta <b>casi 1.800.000 pesos</b> que ya daba por perdidos. Pagué la deuda que me quitaba el sueño.”</blockquote>
+            <div class="who"><b>Gloria</b>, 47 años<br>Bogotá</div>
           </article>
           <article class="testi">
             <div class="stars" aria-hidden="true">✦ ✦ ✦ ✦ ✦</div>
-            <blockquote>“Voltei a sair e conheci um homem bom <b>na data que o mapa marcou</b>. Hoje estou namorando, depois de anos sozinha.”</blockquote>
-            <div class="who"><b>Edna</b>, 63 anos, viúva<br>Caxias do Sul</div>
+            <blockquote>“Volví a salir y conocí a un hombre bueno <b>en la fecha que el mapa marcó</b>. Hoy estoy de novia, después de años sola.”</blockquote>
+            <div class="who"><b>Amparo</b>, 61 años, viuda<br>Cali</div>
           </article>
         </div>
         <div class="cta-repeat">
-          <button class="cta" data-checkout>Quero meu mapa por R$ 47</button>
-          <p class="buy-note"><b>R$ 47 uma vez só</b>, no Pix ou no cartão · Garantia de 30 dias</p>
+          <button class="cta" data-checkout>Quiero mi mapa por 39.900 pesos</button>
+          <p class="buy-note"><b>39.900 pesos una sola vez</b>, con tarjeta o pago en efectivo · Garantía de 30 días</p>
         </div>
 
-        <h2 class="section-title">É assim que o <em>seu mapa</em> chega</h2>
-        <p class="lead">Feito com o seu nome completo e a sua data de nascimento. Veja as primeiras páginas, já com os seus dados:</p>
+        <h2 class="section-title">Así es como llega <em>tu mapa</em></h2>
+        <p class="lead">Hecho con tu nombre completo y tu fecha de nacimiento. Mira las primeras páginas, ya con tus datos:</p>
         <div class="map-pages">
           <div class="map-page">
-            <div class="mp-tag">As Letras que Pesam</div>
-            <div class="mp-name" id="mapName">Seu nome completo</div>
+            <div class="mp-tag">Las Letras que Pesan</div>
+            <div class="mp-name" id="mapName">Tu nombre completo</div>
             <div class="mp-num" id="mapNumber">?</div>
-            <p class="mp-cap" id="mapNumberCap">o número que mais se repete nas letras do seu nome, e por que ele pesa tanto na sua vida</p>
+            <p class="mp-cap" id="mapNumberCap">el número que más se repete en las letras de tu nombre, y por qué pesa tanto en tu vida</p>
           </div>
           <div class="map-page">
-            <div class="mp-tag">Página do seu mapa</div>
-            <h4>Os números<br><em>que faltam</em></h4>
+            <div class="mp-tag">Página de tu mapa</div>
+            <h4>Los números<br><em>que faltan</em></h4>
             <div class="missing-nums" id="mapMissing"></div>
-            <p class="mp-cap" style="margin-top:18px" id="mapMissingCap">É bem ali que você costuma travar. Cada um vem com um exercício simples pra destravar.</p>
+            <p class="mp-cap" style="margin-top:18px" id="mapMissingCap">Es justo ahí donde sueles trabarte. Cada uno viene con un ejercicio sencillo para destrabar.</p>
           </div>
           <div class="map-page">
-            <div class="mp-tag">Seu ano marcado</div>
-            <h4>Janeiro de <em>2027</em></h4>
+            <div class="mp-tag">Tu año marcado</div>
+            <h4>Enero de <em>2027</em></h4>
             <div class="mini-cal" id="miniCal" aria-hidden="true"></div>
-            <p class="mp-cap" style="margin-top:14px">O ano inteiro vem marcado assim, dia por dia, até dezembro.</p>
+            <p class="mp-cap" style="margin-top:14px">El año entero viene marcado así, día por día, hasta diciembre.</p>
           </div>
         </div>
 
         <div class="big-cal">
-          <h3>Seu janeiro de 2027, <em>dia por dia</em></h3>
-          <p class="cal-for" id="calFor">Marcado a partir do seu nome e da sua data de nascimento</p>
-          <div class="cal-week" aria-hidden="true"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div>
+          <h3>Tu enero de 2027, <em>día por día</em></h3>
+          <p class="cal-for" id="calFor">Marcado a partir de tu nombre y tu fecha de nacimiento</p>
+          <div class="cal-week" aria-hidden="true"><span>Dom</span><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span></div>
           <div class="cal-month" id="janCal"></div>
           <div class="cal-legend">
-            <span><i style="background:rgba(47,191,113,.55)"></i>Dia de começar</span>
-            <span><i style="background:rgba(201,162,75,.7)"></i>Dia de cuidar do que é seu</span>
-            <span><i style="background:rgba(224,82,82,.55)"></i>Dia de encerrar</span>
+            <span><i style="background:rgba(47,191,113,.55)"></i>Día de empezar</span>
+            <span><i style="background:rgba(201,162,75,.7)"></i>Día de cuidar lo tuyo</span>
+            <span><i style="background:rgba(224,82,82,.55)"></i>Día de cerrar</span>
           </div>
-          <p class="cal-note" id="calNote">E janeiro é só o começo: <b>os 12 meses de 2027</b> vêm marcados desse jeito no seu mapa, pra você saber a energia de cada dia antes dele chegar.</p>
+          <p class="cal-note" id="calNote">Y enero es solo el comienzo: <b>los 12 meses de 2027</b> vienen marcados así en tu mapa, para que sepas la energía de cada día antes de que llegue.</p>
         </div>
         <div class="cta-repeat">
-          <button class="cta" data-checkout>Quero meu mapa por R$ 47</button>
-          <p class="buy-note">Em poucos minutos no seu celular, com os 3 presentes · Garantia de 30 dias</p>
+          <button class="cta" data-checkout>Quiero mi mapa por 39.900 pesos</button>
+          <p class="buy-note">En pocos minutos en tu celular, con los 3 regalos · Garantía de 30 días</p>
         </div>
 
-        <h2 class="section-title">O que você recebe no mapa <em>As Letras que Pesam</em></h2>
-        <p class="lead">Calculado com o <b>seu nome completo</b> e a <b>sua data de nascimento</b>. Em poucos minutos ele chega no seu celular, pronto pra você ler com calma e conferir com a sua vida.</p>
+        <h2 class="section-title">Lo que recibes en el mapa <em>Las Letras que Pesan</em></h2>
+        <p class="lead">Calculado con tu <b>nombre completo</b> y tu <b>fecha de nacimiento</b>. En pocos minutos llega a tu celular, listo para que lo leas con calma y lo compares con tu vida.</p>
 
         <div class="card">
-          <h3>Dentro do seu <em>mapa</em></h3>
+          <h3>Dentro de tu <em>mapa</em></h3>
           <ul class="deliver">
-            <li><span class="ck">✓</span><span><b>O número que mais pesa no seu nome</b>: por que ele puxa você sempre pro mesmo lugar.</span></li>
-            <li><span class="ck">✓</span><span><b>Os números que faltam</b>: é bem ali que você costuma travar, com um exercício simples pra destravar cada um.</span></li>
-            <li><span class="ck">✓</span><span><b>Seu 2027 inteiro marcado, dia por dia</b>: o dia de começar, o dia de cuidar do que é seu e o dia de encerrar o que já devia ter acabado.</span></li>
-            <li><span class="ck">✓</span><span><b>Seu próximo dia de começar</b> já vem marcado, pra você entrar nele sabendo exatamente o que fazer.</span></li>
-            <li><span class="ck">✓</span><span><b>Sem trocar de nome</b>: sem cartório, sem documento novo, sem avisar ninguém.</span></li>
+            <li><span class="ck">✓</span><span><b>El número que más pesa en tu nombre</b>: por qué te lleva siempre al mismo lugar.</span></li>
+            <li><span class="ck">✓</span><span><b>Los números que faltan</b>: es justo ahí donde sueles trabarte, con un ejercicio sencillo para destrabar cada uno.</span></li>
+            <li><span class="ck">✓</span><span><b>Tu 2027 entero marcado, día por día</b>: el día de empezar, el día de cuidar lo tuyo y el día de cerrar lo que ya debería haber terminado.</span></li>
+            <li><span class="ck">✓</span><span><b>Tu próximo día de empezar</b> ya viene marcado, para que entres en él sabiendo exactamente qué hacer.</span></li>
+            <li><span class="ck">✓</span><span><b>Sin cambiar de nombre</b>: sin trámites, sin documento nuevo, sin avisar a nadie.</span></li>
           </ul>
         </div>
 
         <div class="bonus-grid">
           <div class="bonus">
-            <div class="b-tag">Presente 1</div><div class="b-ico">✦</div>
-            <h4>Calendário 2027 pra imprimir</h4>
-            <p>O seu ano marcado em PDF, pra imprimir e guardar na bolsa. Você olha o dia e sabe a energia dele.</p>
-            <div class="b-val"><s>R$ 37</s><b>Grátis hoje</b></div>
+            <div class="b-tag">Regalo 1</div><div class="b-ico">✦</div>
+            <h4>Calendario 2027 para imprimir</h4>
+            <p>Tu año marcado en PDF, para imprimir y guardar en tu bolsa. Miras el día y sabes su energía.</p>
+            <div class="b-val"><s>29.900 pesos</s><b>Gratis hoy</b></div>
           </div>
           <div class="bonus">
-            <div class="b-tag">Presente 2</div><div class="b-ico">♪</div>
-            <h4>Guia dos números que faltam</h4>
-            <p>O exercício de cada número que falta no seu nome, pra destravar um por um, no seu ritmo.</p>
-            <div class="b-val"><s>R$ 47</s><b>Grátis hoje</b></div>
+            <div class="b-tag">Regalo 2</div><div class="b-ico">♪</div>
+            <h4>Guía de los números que faltan</h4>
+            <p>El ejercicio de cada número que falta en tu nombre, para destrabar uno por uno, a tu ritmo.</p>
+            <div class="b-val"><s>39.900 pesos</s><b>Gratis hoy</b></div>
           </div>
           <div class="bonus">
-            <div class="b-tag">Presente 3</div><div class="b-ico">❦</div>
-            <h4>Ritual de abertura do mês</h4>
-            <p>Pra começar cada mês alinhada com o seu número, sem forçar a fechadura errada de novo.</p>
-            <div class="b-val"><s>R$ 57</s><b>Grátis hoje</b></div>
+            <div class="b-tag">Regalo 3</div><div class="b-ico">❦</div>
+            <h4>Ritual de apertura del mes</h4>
+            <p>Para empezar cada mes alineada con tu número, sin forzar la cerradura equivocada otra vez.</p>
+            <div class="b-val"><s>49.900 pesos</s><b>Gratis hoy</b></div>
           </div>
         </div>
 
         <div class="stack-card">
-          <h3>Resumo do seu investimento</h3>
-          <div class="stack-row"><span><b>Mapa As Letras que Pesam</b>, completo, com 2027 dia por dia</span><span class="v">R$ 47</span></div>
-          <div class="stack-row"><span>Presente · Calendário 2027 em PDF pra imprimir</span><span class="v">R$ 37</span></div>
-          <div class="stack-row"><span>Presente · Guia dos números que faltam</span><span class="v">R$ 47</span></div>
-          <div class="stack-row"><span>Presente · Ritual de abertura do mês</span><span class="v">R$ 57</span></div>
-          <div class="stack-row total"><span><b>Somando tudo</b></span><span class="v">R$ 188</span></div>
+          <h3>Resumen de tu inversión</h3>
+          <div class="stack-row"><span><b>Mapa Las Letras que Pesan</b>, completo, con 2027 día por día</span><span class="v">39.900 pesos</span></div>
+          <div class="stack-row"><span>Regalo · Calendario 2027 en PDF para imprimir</span><span class="v">29.900 pesos</span></div>
+          <div class="stack-row"><span>Regalo · Guía de los números que faltan</span><span class="v">39.900 pesos</span></div>
+          <div class="stack-row"><span>Regalo · Ritual de apertura del mes</span><span class="v">49.900 pesos</span></div>
+          <div class="stack-row total"><span><b>Sumando todo</b></span><span class="v">159.600 pesos</span></div>
           <div class="stack-price">
-            <div class="sp-now"><small>R$</small> 47</div>
-            <div class="sp-inst">uma vez só, no <b>Pix</b> ou no <b>cartão</b></div>
+            <div class="sp-now">39.900 <small>pesos</small></div>
+            <div class="sp-inst">una sola vez, con <b>tarjeta</b> o <b>pago en efectivo</b></div>
           </div>
-          <button class="cta" data-checkout style="margin-top:22px;font-size:19px;padding:21px">Quero meu mapa por R$ 47</button>
-          <p class="buy-note">Garantia de 30 dias · Em poucos minutos no seu celular</p>
+          <button class="cta" data-checkout style="margin-top:22px;font-size:19px;padding:21px">Quiero mi mapa por 39.900 pesos</button>
+          <p class="buy-note">Garantía de 30 días · En pocos minutos en tu celular</p>
         </div>
 
         <div class="card guarantee">
           <div class="seal" aria-hidden="true">
             <svg viewBox="0 0 118 118"><circle cx="59" cy="59" r="54" fill="none" stroke="#c9a24b" stroke-width="2"/>
             <circle cx="59" cy="59" r="46" fill="none" stroke="#c9a24b" stroke-width="1" stroke-dasharray="3 5"/></svg>
-            <div class="seal-txt"><b>30</b><span>dias de garantia</span></div>
+            <div class="seal-txt"><b>30</b><span>días de garantía</span></div>
           </div>
           <div>
-            <h3>Leia primeiro, <em>decida depois</em>.</h3>
-            <p>Abre o mapa, lê com calma, vai conferindo com a sua vida. Se em até <b>30 dias</b> você não se reconhecer ali, é só pedir e o <b>dinheiro volta inteiro</b>, sem pergunta, sem burocracia. Tem numerólogo que cobra mais de R$ 200 pra responder uma única pergunta. Aqui, <b>o risco é todo meu</b>.</p>
+            <h3>Primero lee, <em>después decide</em>.</h3>
+            <p>Abre el mapa, léelo con calma, ve comparándolo con tu vida. Si en hasta <b>30 días</b> no te reconoces ahí, solo tienes que pedirlo y el <b>dinero vuelve completo</b>, sin preguntas y sin trámites. Hay numerólogos que cobran más de 160.000 pesos por responder una sola pregunta. Aquí, <b>el riesgo es todo mío</b>.</p>
           </div>
         </div>
 
         <div class="faq">
           <details>
-            <summary>E se eu não me reconhecer no mapa?</summary>
-            <div class="fa">Você tem 30 dias pra ler com calma. Se não se reconhecer ali, é só pedir e o dinheiro volta inteiro, sem pergunta e sem burocracia.</div>
+            <summary>¿Y si no me reconozco en el mapa?</summary>
+            <div class="fa">Tienes 30 días para leerlo con calma. Si no te reconoces ahí, solo tienes que pedirlo y el dinero vuelve completo, sin preguntas y sin trámites.</div>
           </details>
           <details>
-            <summary>Preciso trocar de nome ou ir ao cartório?</summary>
-            <div class="fa">Não. A trava pode ser destravada sem trocar de nome, sem cartório e sem avisar ninguém. O mapa mostra onde ela está e o que fazer com ela.</div>
+            <summary>¿Necesito cambiar de nombre o hacer algún trámite?</summary>
+            <div class="fa">No. La traba puede destrabarse sin cambiar de nombre, sin trámites y sin avisar a nadie. El mapa muestra dónde está y qué hacer con ella.</div>
           </details>
           <details>
-            <summary>Como e quando recebo o meu mapa?</summary>
-            <div class="fa">Depois do pagamento, em poucos minutos o mapa chega no seu celular, junto com os três presentes.</div>
+            <summary>¿Cómo y cuándo recibo mi mapa?</summary>
+            <div class="fa">Después del pago, en pocos minutos el mapa llega a tu celular, junto con los tres regalos.</div>
           </details>
           <details>
-            <summary>Já tentei de tudo e a história se repete. Por que agora?</summary>
-            <div class="fa">Porque ninguém nunca parou pra mostrar qual é o seu padrão. E o que a gente não enxerga, a gente repete. O mapa mostra o número que pesa, os que faltam e os dias certos de 2027 pra usar a chave certa no dia certo.</div>
+            <summary>Ya lo intenté todo y la historia se repite. ¿Por qué ahora?</summary>
+            <div class="fa">Porque nadie se detuvo nunca a mostrarte cuál es tu patrón. Y lo que no vemos, lo repetimos. El mapa muestra el número que pesa, los que faltan y los días correctos de 2027 para usar la llave correcta en el día correcto.</div>
           </details>
         </div>
 
         <div class="final-cta">
-          <h2 style="margin-bottom:14px">As suas letras já estão <em>acesas</em>.</h2>
-          <p class="lead" style="margin-bottom:24px">Você pode fechar essa tela e entrar em 2027 carregando o mesmo peso, repetindo a mesma história. Ou pode, daqui a um minuto, estar lendo o que o seu nome tenta te mostrar faz tempo, com janeiro já marcado pra você.</p>
-          <button class="cta" data-checkout>Quero meu mapa por R$ 47</button>
-          <p class="buy-note"><b>R$ 47 uma vez só</b>, no Pix ou no cartão · Garantia de 30 dias</p>
+          <h2 style="margin-bottom:14px">Tus letras ya están <em>encendidas</em>.</h2>
+          <p class="lead" style="margin-bottom:24px">Puedes cerrar esta pantalla y entrar en 2027 cargando el mismo peso, repitiendo la misma historia. O puedes, dentro de un minuto, estar leyendo lo que tu nombre intenta mostrarte desde hace tiempo, con enero ya marcado para ti.</p>
+          <button class="cta" data-checkout>Quiero mi mapa por 39.900 pesos</button>
+          <p class="buy-note"><b>39.900 pesos una sola vez</b>, con tarjeta o pago en efectivo · Garantía de 30 días</p>
         </div>
 
       </div>
@@ -1078,7 +1054,7 @@ function makeOpt(parent,label,val,cls){
 }
 var letterGrid=$("#letterGrid");
 "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(function(L){makeOpt(letterGrid,L,L)});
-var months=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+var months=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 var monthGrid=$("#monthGrid");
 months.forEach(function(m,idx){makeOpt(monthGrid,m,String(idx+1))});
 var dayGrid=$("#dayGrid");
@@ -1091,13 +1067,13 @@ function buildYears(dec){
   var yg=$("#yearGrid");yg.innerHTML="";
   for(var y=dec;y<=dec+9;y++){makeOpt(yg,String(y),String(y))}
   bindGrid(yg,"ano");
-  $("#yearSub").textContent="Você nasceu na década de "+dec+". Qual o ano exato?";
+  $("#yearSub").textContent="Naciste en la década de "+dec+". ¿Cuál es el año exacto?";
 }
 var civilOpts=[
-  ["♡","Solteiro(a)","Sua energia está voltada só para você"],
-  ["⚭","Casado(a)","Vocês dividem a mesma frequência em casa"],
-  ["◐","Divorciado(a)","Um ciclo se fechou, outro pode abrir"],
-  ["✦","Viúvo(a)","Uma história que segue viva na sua energia"]
+  ["♡","Soltero(a)","Tu energía está enfocada solo en ti"],
+  ["⚭","Casado(a)","Comparten la misma frecuencia en casa"],
+  ["◐","Divorciado(a)","Un ciclo se cerró, otro puede abrirse"],
+  ["✦","Viudo(a)","Una historia que sigue viva en tu energía"]
 ];
 var civilList=$("#civilList");
 civilOpts.forEach(function(o){
@@ -1106,10 +1082,10 @@ civilOpts.forEach(function(o){
   civilList.appendChild(b);
 });
 var challengeOpts=[
-  ["◉","Finanças","O dinheiro entra, mas não fica. Sempre falta no fim do mês."],
-  ["♡","Relacionamentos","Você se entrega, mas sente que nunca é correspondida como merece."],
-  ["✚","Saúde","O corpo cobra: cansaço, peso, dores que vão e voltam."],
-  ["✦","Propósito","Você sente que nasceu para mais, mas a vida não anda."]
+  ["◉","Finanzas","El dinero entra, pero no se queda. Siempre falta a fin de mes."],
+  ["♡","Relaciones","Te entregas, pero sientes que nunca te corresponden como mereces."],
+  ["✚","Salud","El cuerpo cobra: cansancio, peso, dolores que van y vuelven."],
+  ["✦","Propósito","Sientes que naciste para más, pero la vida no avanza."]
 ];
 var challengeList=$("#challengeList");
 challengeOpts.forEach(function(o){
@@ -1197,7 +1173,7 @@ $("#nameForm").addEventListener("submit",function(e){
   e.preventDefault();
   var nome=$("#nameInput").value.trim().replace(/\s+/g," ");
   if(nome.length<3||nome.indexOf(" ")<0){
-    $("#nameErr").textContent="Digite seu nome e sobrenome, do jeito que você assina.";
+    $("#nameErr").textContent="Escribe tu nombre y apellido, tal como firmas.";
     $("#nameInput").focus();return;
   }
   $("#nameErr").textContent="";
@@ -1217,11 +1193,11 @@ function startLoading(){
 
   var checks=$$("#checks li");
   var texts=[
-    "Mapeando as letras de "+answers.nome,
-    "Cruzando com "+answers.dia+"/"+answers.mes+"/"+answers.ano,
-    "Identificando as letras de trava",
-    "Calculando o número do seu nome",
-    "Preparando a leitura de "+firstName()
+    "Mapeando las letras de "+answers.nome,
+    "Cruzándolo con "+answers.dia+"/"+answers.mes+"/"+answers.ano,
+    "Identificando las letras de la traba",
+    "Calculando el número de tu nombre",
+    "Preparando la lectura de "+firstName()
   ];
   checks.forEach(function(li,idx){
     li.className="";$("[data-txt]",li).textContent=texts[idx];
@@ -1255,23 +1231,23 @@ function startLoading(){
    número que mais se repete nas letras do nome completo dela, o
    trecho do assunto marcado, meio e oferta. Cada trecho tem suas
    legendas com tempos relativos ao próprio áudio, máx. 2 linhas. */
-var SEG_CUES = {"abertura":{"d":32.44,"c":[[0.0,2.0,"Olha bem pra essas pedras."],[2.0,3.0,"É o seu nome."],[3.0,7.99,"E tem um número escondido nele, que aparece mais do que todos os"],[7.99,8.53,"outros."],[8.53,10.69,"Cada letra tem o seu número."],[10.69,13.91,"O A vale um, o B vale dois, o C vale três."],[13.91,18.3,"E quando a roda para no seu nome, algumas pedras acendem."],[18.3,19.06,"São essas."],[19.06,24.05,"Na numerologia, o número que mais se repete é o que mais pesa na"],[24.05,25.21,"vida da pessoa."],[25.21,28.67,"É ele que puxa você, sempre, pro mesmo lugar."],[28.67,32.44,"E o seu já foi calculado enquanto você respondia."]]},"numero1":{"d":21.8,"c":[[0.0,1.48,"O seu é o número um."],[1.48,3.86,"O um é o número de quem resolve."],[3.86,5.56,"Quebrou, você conserta."],[5.56,7.49,"Apertou, você dá um jeito."],[7.49,10.97,"E todo mundo em volta já se acostumou com isso."],[10.97,15.42,"Só que, na hora em que é você quem precisa, ninguém percebe."],[15.42,18.24,"Você virou a pessoa forte da história."],[18.24,21.8,"E pessoa forte chora escondido, pra ninguém ver."]]},"numero2":{"d":20.04,"c":[[0.0,1.66,"O seu é o número dois."],[1.66,4.46,"O dois é o número de quem sente tudo."],[4.46,9.05,"Você lê a cara de cada um, e segura uma resposta aqui, outra"],[9.05,11.04,"ali, só pra não ter briga."],[11.04,13.39,"E fica tudo em paz, menos você."],[13.39,17.82,"Porque o que você engole vai pesando, até o dia em que uma"],[17.82,20.04,"bobagem faz tudo transbordar."]]},"numero3":{"d":21.16,"c":[[0.0,1.61,"O seu é o número três."],[1.61,4.67,"O três é o número de quem ilumina o lugar."],[4.67,7.22,"Ideia não falta, vontade não falta."],[7.22,10.14,"E você começa sempre com o coração todo."],[10.14,14.71,"Só que no meio do caminho aparece outra coisa, e mais outra, e"],[14.71,17.15,"aquela primeira fica pela metade."],[17.15,21.16,"E de noite vem a pergunta: por que eu não termino nada?"]]},"numero4":{"d":21.04,"c":[[0.0,1.8,"O seu é o número quatro."],[1.8,5.41,"O quatro é o número de quem segura a casa em pé."],[5.41,9.09,"Conta, horário, compromisso, tudo passa por você."],[9.09,10.82,"Se você parar, desanda."],[10.82,12.85,"E por isso você nunca para."],[12.85,16.38,"Só que ninguém vê o tamanho do que você segura."],[16.38,21.04,"E qualquer imprevisto parece que vai derrubar tudo de uma vez."]]},"numero5":{"d":20.08,"c":[[0.0,1.63,"O seu é o número cinco."],[1.63,5.73,"O cinco é o número de quem não nasceu pra viver em gaiola."],[5.73,8.98,"Você se adapta, recomeça, dá a volta por cima."],[8.98,13.05,"Só que, quando a coisa finalmente vai dar certo, bate uma"],[13.05,16.62,"inquietação, e você vai embora um pouquinho antes."],[16.62,20.08,"Aí olha pra trás e pensa: e se eu tivesse ficado?"]]},"numero6":{"d":18.6,"c":[[0.0,1.64,"O seu é o número seis."],[1.64,4.03,"O seis é o número de quem cuida."],[4.03,7.84,"Da casa, da família, dos amigos, de quem nem pediu."],[7.84,10.23,"Todo mundo sabe onde achar colo."],[10.23,15.06,"Só que no fim do dia, quando a casa finalmente fica quieta, você"],[15.06,18.6,"percebe que ninguém perguntou como você estava."]]},"numero7":{"d":18.04,"c":[[0.0,1.62,"O seu é o número sete."],[1.62,5.67,"O sete é o número de quem enxerga por baixo das coisas."],[5.67,9.94,"Você percebe a mentira antes de a pessoa terminar a frase."],[9.94,13.55,"Só que você guarda tanto, que acham que é frieza."],[13.55,18.04,"E por dentro você está sentindo tudo, sem ter com quem falar."]]},"numero8":{"d":20.84,"c":[[0.0,1.67,"O seu é o número oito."],[1.67,4.26,"O oito é o número de quem comanda."],[4.26,9.12,"Você vê o problema antes de todo mundo, e já sabe o que tem que"],[9.12,9.89,"ser feito."],[9.89,12.32,"Só que, se você soltar, desanda."],[12.32,13.92,"Então você não solta."],[13.92,17.42,"Nem o trabalho, nem a família, nem o dinheiro."],[17.42,20.84,"E faz tempo que você não descansa de verdade."]]},"numero9":{"d":20.08,"c":[[0.0,1.63,"O seu é o número nove."],[1.63,4.08,"O nove é o número de quem perdoa."],[4.08,8.66,"Você entende o lado de todo mundo, dá mais uma chance, espera"],[8.66,9.71,"mais um pouco."],[9.71,14.43,"Só que tem história que já acabou faz tempo, e continua morando"],[14.43,15.56,"dentro de você."],[15.56,20.08,"E enquanto ela mora aí, não sobra lugar pra nada novo entrar."]]},"assunto_financas":{"d":21.16,"c":[[0.0,4.17,"E você marcou que são as finanças que tiram o seu sono."],[4.17,5.92,"Então pensa no seu mês."],[5.92,10.75,"O dinheiro entra, aparece uma conta, aparece alguém precisando,"],[10.75,12.44,"aparece um imprevisto."],[12.44,14.94,"E quando chega a sua vez, já foi."],[14.94,19.85,"Você trabalha, você se esforça, e a sensação é de que o dinheiro"],[19.85,21.16,"escorre pela mão."]]},"assunto_relacionamentos":{"d":21.52,"c":[[0.0,4.46,"E você marcou que são os relacionamentos que tiram o seu sono."],[4.46,7.63,"Então pensa em quem já passou pela sua vida."],[7.63,12.28,"Muda o rosto, muda o nome, e chega uma hora em que você escuta a"],[12.28,15.55,"mesma frase, e sente o mesmo aperto no peito."],[15.55,20.06,"Você dá tudo de si, e mesmo assim parece que nunca é escolhida"],[20.06,21.52,"do jeito que merece."]]},"assunto_saude":{"d":18.96,"c":[[0.0,3.99,"E você marcou que é a sua saúde que tira o seu sono."],[3.99,5.91,"Então pensa no seu corpo."],[5.91,10.88,"O cansaço que não passa, a cabeça que não desliga, a energia que"],[10.88,12.44,"some no meio do dia."],[12.44,17.33,"Você cuida de todo mundo, e vai deixando você por último, até o"],[17.33,18.96,"corpo cobrar a conta."]]},"assunto_proposito":{"d":17.48,"c":[[0.0,4.01,"E você marcou que é o seu propósito que tira o seu sono."],[4.01,6.09,"Então pensa na sua vida hoje."],[6.09,10.58,"Você faz o que tem que fazer, cumpre tudo, e mesmo assim sente"],[10.58,12.25,"que falta alguma coisa."],[12.25,16.75,"Como se você estivesse vivendo a vida que esperavam de você, e"],[16.75,17.48,"não a sua."]]},"meio":{"d":134.96,"c":[[0.0,4.1,"Aí vira o ano, você promete que agora vai ser diferente."],[4.1,7.03,"E em março já está vivendo tudo de novo."],[7.03,11.27,"Mudaram as pessoas, mudou o lugar, e a história é a mesma."],[11.27,13.17,"E olha que você já tentou."],[13.17,17.63,"Já conversou, já rezou, já leu horóscopo, já jurou que era a"],[17.63,18.44,"última vez."],[18.44,22.76,"Só que ninguém nunca parou pra mostrar qual é o seu padrão."],[22.76,25.98,"E o que a gente não enxerga, a gente repete."],[25.98,29.2,"Pensa numa chave boa numa fechadura travada."],[29.2,31.98,"Você força, força, e a porta não abre."],[31.98,33.81,"O problema não é a chave."],[33.81,34.76,"E não é você."],[34.76,37.18,"É a trava que ninguém te mostrou."],[37.18,41.35,"No seu nome, essa trava tem número, tem letra e tem data."],[41.35,46.09,"E ela pode ser destravada, sem trocar de nome, sem cartório, sem"],[46.09,47.21,"avisar ninguém."],[47.21,49.33,"É isso que o seu mapa mostra."],[49.33,53.99,"O mapa As Letras que Pesam, calculado com o seu nome completo e"],[53.99,55.84,"a sua data de nascimento."],[55.84,60.52,"Quando você abre, entende por que esse número pesa tanto na sua"],[60.52,60.89,"vida."],[60.89,65.43,"Descobre os números que faltam no seu nome, que é bem ali que"],[65.43,70.18,"você costuma travar, com um exercício simples pra destravar cada"],[70.18,70.41,"um."],[70.41,75.0,"E recebe o seu ano de dois mil e vinte e sete inteiro marcado,"],[75.0,79.66,"dia por dia: o dia de começar, o dia de cuidar do que é seu e o"],[79.66,83.58,"dia de encerrar o que já devia ter acabado faz tempo."],[83.58,87.46,"O seu próximo dia de começar já apareceu no seu mapa."],[87.46,91.19,"Imagina entrar nele sabendo exatamente o que fazer."],[91.19,95.5,"A Marlene, de cinquenta e dois anos, de Belo Horizonte, me"],[95.5,100.02,"escreveu assim: eu me reconheci em cada página, chorei lendo,"],[100.02,102.17,"era a minha vida escrita ali."],[102.17,106.63,"E a Cida, de Porto Alegre, contou que três semanas depois de"],[106.63,111.38,"abrir o mapa, recebeu de volta um dinheiro que ela já tinha dado"],[111.38,115.69,"como perdido, quase quatro mil reais, e pagou a dívida que"],[115.69,117.1,"tirava o sono dela."],[117.1,121.48,"A Edna, viúva, de Caxias do Sul, voltou a sair, conheceu um"],[121.48,125.63,"homem bom na data que o mapa marcou pra ela, e hoje está"],[125.63,128.08,"namorando depois de anos sozinha."],[128.08,129.03,"Não é mágica."],[129.03,133.55,"É você parando de forçar a fechadura errada, e usando a chave"],[133.55,134.96,"certa no dia certo."]]},"oferta":{"d":101.72,"c":[[0.0,3.27,"Agora presta atenção no que você recebe hoje."],[3.27,7.91,"O seu mapa completo, letra por letra, com o número que pesa, os"],[7.91,12.48,"números que faltam e o seu dois mil e vinte e sete marcado dia"],[12.48,13.07,"por dia."],[13.07,17.49,"Junto vão três presentes: o calendário de dois mil e vinte e"],[17.49,21.99,"sete em PDF pra imprimir e guardar na bolsa, de trinta e sete"],[21.99,22.44,"reais."],[22.44,26.92,"O guia dos números que faltam, com o exercício de cada um, de"],[26.92,28.53,"quarenta e sete reais."],[28.53,33.23,"E o ritual de abertura do mês, pra começar cada mês alinhada com"],[33.23,36.16,"o seu número, de cinquenta e sete reais."],[36.16,39.72,"Somando tudo, daria cento e oitenta e oito reais."],[39.72,41.39,"Mas você não paga isso."],[41.39,45.87,"Tem numerólogo que cobra mais de duzentos reais pra responder"],[45.87,47.27,"uma única pergunta."],[47.27,51.74,"O seu mapa inteiro, com os três presentes, sai por quarenta e"],[51.74,54.96,"sete reais, uma vez só, no Pix ou no cartão."],[54.96,57.43,"E você lê primeiro, decide depois."],[57.43,61.06,"Abre, lê com calma, vai conferindo com a sua vida."],[61.06,65.67,"Se em até trinta dias você não se reconhecer ali, é só pedir, e"],[65.67,69.7,"o dinheiro volta inteiro, sem pergunta, sem burocracia."],[69.7,71.08,"O risco é todo meu."],[71.08,75.73,"Então toca no botão aqui embaixo, coloca seu nome, seu e-mail e"],[75.73,79.93,"seu WhatsApp, e em poucos minutos o seu mapa chega no seu"],[79.93,80.52,"celular."],[80.52,84.7,"Você pode fechar essa tela agora, e entrar em mais um ano"],[84.7,88.51,"carregando o mesmo peso, repetindo a mesma história."],[88.51,93.06,"Ou pode, daqui a um minuto, estar lendo o que o seu nome tenta"],[93.06,94.6,"te mostrar faz tempo."],[94.6,96.86,"As suas letras já estão acesas."],[96.86,98.09,"Agora é com você."],[98.09,101.72,"Clica em Quero meu mapa por quarenta e sete reais."]]}};
+var SEG_CUES = {"abertura": {"d": 31.48, "c": [[0.0, 1.71, "Mira bien estas piedras."], [1.71, 2.64, "Es tu nombre."], [2.64, 6.77, "Y hay un número escondido en él, que aparece más que todos"], [6.77, 7.48, "los demás."], [7.48, 9.4, "Cada letra tiene su número."], [9.4, 12.61, "La A vale uno, la B vale dos, la C vale tres."], [12.61, 16.74, "Y cuando la rueda se detiene en tu nombre, algunas piedras"], [16.74, 17.66, "se encienden."], [17.66, 18.38, "Son estas."], [18.38, 22.36, "En la numerología, el número que más se repite es el que"], [22.36, 24.79, "más pesa en la vida de la persona."], [24.79, 28.13, "Es él el que te lleva, siempre, al mismo lugar."], [28.13, 31.48, "Y el tuyo ya fue calculado mientras respondías."]]}, "assunto_financas": {"d": 18.56, "c": [[0.0, 3.39, "Y marcaste que son las finanzas las que te quitan el"], [3.39, 3.78, "sueño."], [3.78, 5.47, "Entonces piensa en tu mes."], [5.47, 9.12, "El dinero entra, aparece una cuenta, aparece alguien que"], [9.12, 11.2, "necesita, aparece un imprevisto."], [11.2, 13.48, "Y cuando llega tu turno, ya se fue."], [13.48, 17.26, "Trabajas, te esfuerzas, y la sensación es que el dinero se"], [17.26, 18.56, "escapa de las manos."]]}, "assunto_proposito": {"d": 14.76, "c": [[0.0, 3.59, "Y marcaste que es tu propósito el que te quita el sueño."], [3.59, 5.58, "Entonces piensa en tu vida hoy."], [5.58, 8.86, "Haces lo que hay que hacer, cumples todo, y aun así"], [8.86, 10.33, "sientes que falta algo."], [10.33, 14.05, "Como si estuvieras viviendo la vida que esperaban de ti, y"], [14.05, 14.76, "no la tuya."]]}, "assunto_relacionamentos": {"d": 19.0, "c": [[0.0, 3.47, "Y marcaste que son las relaciones las que te quitan el"], [3.47, 3.85, "sueño."], [3.85, 7.06, "Entonces piensa en quienes ya pasaron por tu vida."], [7.06, 10.72, "Cambia el rostro, cambia el nombre, y llega un momento en"], [10.72, 14.44, "que escuchas la misma frase, y sientes el mismo nudo en el"], [14.44, 14.83, "pecho."], [14.83, 18.49, "Das todo de ti, y aun así parece que nunca te eligen como"], [18.49, 19.0, "mereces."]]}, "assunto_saude": {"d": 16.4, "c": [[0.0, 3.23, "Y marcaste que es tu salud la que te quita el sueño."], [3.23, 5.03, "Entonces piensa en tu cuerpo."], [5.03, 8.45, "El cansancio que no pasa, la cabeza que no se apaga, la"], [8.45, 10.87, "energía que desaparece a mitad del día."], [10.87, 14.16, "Cuidas de todos, y te vas dejando a ti para el final,"], [14.16, 16.4, "hasta que el cuerpo cobra la cuenta."]]}, "meio": {"d": 124.52, "c": [[0.0, 3.34, "Año nuevo, prometes que ahora va a ser diferente."], [3.34, 6.26, "Y en marzo ya estás viviendo todo otra vez."], [6.26, 10.14, "Cambiaron las personas, cambió el lugar, y la historia es"], [10.14, 10.76, "la misma."], [10.76, 12.66, "Y mira que ya lo intentaste."], [12.66, 16.14, "Ya hablaste, ya rezaste, ya leíste el horóscopo, ya"], [16.14, 18.18, "juraste que era la última vez."], [18.18, 21.79, "Solo que nadie se detuvo nunca a mostrarte cuál es tu"], [21.79, 22.26, "patrón."], [22.26, 24.44, "Y lo que no vemos, lo repetimos."], [24.44, 27.91, "Piensa en una llave buena en una cerradura trabada."], [27.91, 30.7, "Fuerzas, fuerzas, y la puerta no se abre."], [30.7, 32.54, "El problema no es la llave."], [32.54, 33.43, "Y no eres tú."], [33.43, 35.61, "Es la traba que nadie te mostró."], [35.61, 39.49, "En tu nombre, esa traba tiene número, tiene letra y tiene"], [39.49, 39.9, "fecha."], [39.9, 43.78, "Y puede destrabarse, sin cambiar de nombre, sin trámites,"], [43.78, 45.07, "sin avisar a nadie."], [45.07, 47.11, "Eso es lo que muestra tu mapa."], [47.11, 50.72, "El mapa Las Letras que Pesan, calculado con tu nombre"], [50.72, 53.04, "completo y tu fecha de nacimiento."], [53.04, 56.85, "Cuando lo abres, entiendes por qué ese número pesa tanto"], [56.85, 57.6, "en tu vida."], [57.6, 61.2, "Descubres los números que faltan en tu nombre, que es"], [61.2, 65.15, "justo ahí donde sueles trabarte, con un ejercicio sencillo"], [65.15, 66.79, "para destrabar cada uno."], [66.79, 70.6, "Y recibes tu año dos mil veintisiete entero marcado, día"], [70.6, 71.14, "por día:"], [71.14, 74.89, "el día de empezar, el día de cuidar lo tuyo y el día de"], [74.89, 78.5, "cerrar lo que ya debería haber terminado hace tiempo."], [78.5, 81.83, "Tu próximo día de empezar ya apareció en tu mapa."], [81.83, 85.37, "Imagina entrar en él sabiendo exactamente qué hacer."], [85.37, 88.98, "Luz Marina, de cincuenta y tres años, de Medellín, me"], [88.98, 89.87, "escribió así:"], [89.87, 93.54, "me reconocí en cada página, lloré leyendo, era mi vida"], [93.54, 94.36, "escrita ahí."], [94.36, 98.04, "Y Gloria, de Bogotá, contó que tres semanas después de"], [98.04, 101.99, "abrir el mapa, recibió de vuelta un dinero que ya daba por"], [101.99, 105.8, "perdido, casi un millón ochocientos mil pesos, y pagó la"], [105.8, 107.84, "deuda que le quitaba el sueño."], [107.84, 111.38, "Amparo, viuda, de Cali, volvió a salir, conoció a un"], [111.38, 115.12, "hombre bueno en la fecha que el mapa marcó para ella, y"], [115.12, 117.78, "hoy está de novia después de años sola."], [117.78, 118.6, "No es magia."], [118.6, 122.21, "Es dejar de forzar la cerradura equivocada, y usar la"], [122.21, 124.52, "llave correcta en el día correcto."]]}, "numero1": {"d": 23.28, "c": [[0.0, 1.7, "El tuyo es el número uno."], [1.7, 4.29, "El uno es el número de quien resuelve."], [4.29, 6.33, "Se rompe algo, tú lo arreglas."], [6.33, 8.92, "Aprieta algo, tú encuentras la salida."], [8.92, 12.25, "Y todos a tu alrededor ya se acostumbraron a eso."], [12.25, 15.79, "Solo que, cuando eres tú quien necesita, nadie se da"], [15.79, 16.27, "cuenta."], [16.27, 19.33, "Te volviste la persona fuerte de la historia."], [19.33, 23.01, "Y la persona fuerte llora escondida, para que nadie la"], [23.01, 23.28, "vea."]]}, "numero2": {"d": 20.04, "c": [[0.0, 1.76, "El tuyo es el número dos."], [1.76, 4.66, "El dos es el número de quien siente todo."], [4.66, 8.54, "Lees la cara de cada uno, y guardas una respuesta aquí,"], [8.54, 11.29, "otra allá, solo para que no haya pelea."], [11.29, 13.41, "Y todo queda en paz, menos tú."], [13.41, 17.29, "Porque lo que te tragas va pesando, hasta el día en que"], [17.29, 20.04, "una tontería hace que todo se desborde."]]}, "numero3": {"d": 19.48, "c": [[0.0, 1.77, "El tuyo es el número tres."], [1.77, 4.97, "El tres es el número de quien ilumina el lugar."], [4.97, 7.22, "Ideas no faltan, ganas no faltan."], [7.22, 9.88, "Y siempre empiezas con todo el corazón."], [9.88, 13.55, "Solo que en el camino aparece otra cosa, y otra más, y"], [13.55, 15.8, "aquella primera queda a la mitad."], [15.8, 17.78, "Y de noche llega la pregunta:"], [17.78, 19.48, "¿por qué no termino nada?"]]}, "numero4": {"d": 20.68, "c": [[0.0, 1.94, "El tuyo es el número cuatro."], [1.94, 5.83, "El cuatro es el número de quien mantiene la casa en pie."], [5.83, 9.23, "Cuentas, horarios, compromisos, todo pasa por ti."], [9.23, 11.38, "Si tú paras, todo se desordena."], [11.38, 12.91, "Y por eso nunca paras."], [12.91, 16.24, "Solo que nadie ve el tamaño de lo que sostienes."], [16.24, 20.12, "Y cualquier imprevisto parece que va a derrumbar todo de"], [20.12, 20.68, "una vez."]]}, "numero5": {"d": 20.56, "c": [[0.0, 1.91, "El tuyo es el número cinco."], [1.91, 5.96, "El cinco es el número de quien no nació para vivir en una"], [5.96, 6.38, "jaula."], [6.38, 9.64, "Te adaptas, vuelves a empezar, sales adelante."], [9.64, 13.75, "Solo que, cuando las cosas por fin van a salir bien, llega"], [13.75, 16.66, "una inquietud, y te vas un poquito antes."], [16.66, 18.79, "Y luego miras atrás y piensas:"], [18.79, 20.56, "¿y si me hubiera quedado?"]]}, "numero6": {"d": 18.88, "c": [[0.0, 1.7, "El tuyo es el número seis."], [1.7, 4.05, "El seis es el número de quien cuida."], [4.05, 7.51, "De la casa, de la familia, de los amigos, de quien ni"], [7.51, 8.69, "siquiera lo pidió."], [8.69, 11.11, "Todos saben dónde encontrar consuelo."], [11.11, 14.89, "Solo que al final del día, cuando la casa por fin queda en"], [14.89, 18.36, "silencio, te das cuenta de que nadie te preguntó cómo"], [18.36, 18.88, "estabas."]]}, "numero7": {"d": 16.68, "c": [[0.0, 1.77, "El tuyo es el número siete."], [1.77, 5.58, "El siete es el número de quien ve por debajo de las cosas."], [5.58, 9.39, "Notas la mentira antes de que la persona termine la frase."], [9.39, 12.67, "Solo que guardas tanto, que creen que es frialdad."], [12.67, 16.22, "Y por dentro estás sintiendo todo, sin tener con quién"], [16.22, 16.68, "hablar."]]}, "numero8": {"d": 18.16, "c": [[0.0, 1.75, "El tuyo es el número ocho."], [1.75, 4.17, "El ocho es el número de quien manda."], [4.17, 8.07, "Ves el problema antes que todos, y ya sabes lo que hay que"], [8.07, 8.47, "hacer."], [8.47, 11.17, "Solo que, si sueltas, todo se desordena."], [11.17, 12.51, "Entonces no sueltas."], [12.51, 15.4, "Ni el trabajo, ni la familia, ni el dinero."], [15.4, 18.16, "Y hace tiempo que no descansas de verdad."]]}, "numero9": {"d": 19.24, "c": [[0.0, 1.85, "El tuyo es el número nueve."], [1.85, 4.52, "El nueve es el número de quien perdona."], [4.52, 8.42, "Entiendes el lado de todos, das otra oportunidad, esperas"], [8.42, 9.24, "un poco más."], [9.24, 13.01, "Solo que hay historias que ya terminaron hace tiempo, y"], [13.01, 14.99, "siguen viviendo dentro de ti."], [14.99, 18.83, "Y mientras viven ahí, no queda lugar para que entre nada"], [18.83, 19.24, "nuevo."]]}, "oferta": {"d": 101.52, "c": [[0.0, 2.89, "Ahora presta atención a lo que recibes hoy."], [2.89, 6.78, "Tu mapa completo, letra por letra, con el número que pesa,"], [6.78, 10.47, "los números que faltan y tu dos mil veintisiete marcado"], [10.47, 11.27, "día por día."], [11.27, 12.82, "Junto van tres regalos:"], [12.82, 16.64, "el calendario de dos mil veintisiete en PDF para imprimir"], [16.64, 20.2, "y guardar en tu bolsa, de veintinueve mil novecientos"], [20.2, 20.6, "pesos."], [20.6, 24.22, "La guía de los números que faltan, con el ejercicio de"], [24.22, 27.64, "cada uno, de treinta y nueve mil novecientos pesos."], [27.64, 31.27, "Y el ritual de apertura del mes, para empezar cada mes"], [31.27, 34.42, "alineada con tu número, de cuarenta y nueve mil"], [34.42, 35.63, "novecientos pesos."], [35.63, 38.92, "Sumando todo, serían ciento cincuenta y nueve mil"], [38.92, 40.12, "seiscientos pesos."], [40.12, 41.53, "Pero tú no pagas eso."], [41.53, 45.43, "Hay numerólogos que cobran más de ciento sesenta mil pesos"], [45.43, 47.57, "por responder una sola pregunta."], [47.57, 51.33, "Tu mapa entero, con los tres regalos, sale por treinta y"], [51.33, 55.09, "nueve mil novecientos pesos, una sola vez, con tarjeta o"], [55.09, 56.23, "pago en efectivo."], [56.23, 58.38, "Y primero lees, después decides."], [58.38, 61.93, "Ábrelo, léelo con calma, ve comparándolo con tu vida."], [61.93, 65.76, "Si en hasta treinta días no te reconoces ahí, solo tienes"], [65.76, 69.51, "que pedirlo, y el dinero vuelve completo, sin preguntas,"], [69.51, 70.39, "sin trámites."], [70.39, 71.86, "El riesgo es todo mío."], [71.86, 75.35, "Entonces toca el botón aquí abajo, pon tu nombre, tu"], [75.35, 79.11, "correo y tu WhatsApp, y en pocos minutos tu mapa llega a"], [79.11, 79.85, "tu celular."], [79.85, 83.67, "Puedes cerrar esta pantalla ahora, y entrar en un año más"], [83.67, 87.23, "cargando el mismo peso, repitiendo la misma historia."], [87.23, 90.85, "O puedes, dentro de un minuto, estar leyendo lo que tu"], [90.85, 93.74, "nombre intenta mostrarte desde hace tiempo."], [93.74, 95.82, "Tus letras ya están encendidas."], [95.82, 96.96, "Ahora es contigo."], [96.96, 100.31, "Haz clic en Quiero mi mapa por treinta y nueve mil"], [100.31, 101.52, "novecientos pesos."]]}};
 var NUMERO_TITULOS = {
-  1:"Quem <em>resolve</em>", 2:"Quem <em>sente tudo</em>", 3:"Quem <em>ilumina</em>",
-  4:"Quem segura <em>a casa em pé</em>", 5:"Quem não nasceu <em>pra gaiola</em>",
-  6:"Quem <em>cuida</em>", 7:"Quem enxerga <em>por baixo</em>",
-  8:"Quem <em>comanda</em>", 9:"Quem <em>perdoa</em>"
+  1:"Quien <em>resuelve</em>", 2:"Quien <em>siente todo</em>", 3:"Quien <em>ilumina</em>",
+  4:"Quien mantiene <em>la casa en pie</em>", 5:"Quien no nació <em>para una jaula</em>",
+  6:"Quien <em>cuida</em>", 7:"Quien ve <em>por debajo</em>",
+  8:"Quien <em>manda</em>", 9:"Quien <em>perdona</em>"
 };
-var NUMERO_NOMES = {1:"um",2:"dois",3:"três",4:"quatro",5:"cinco",6:"seis",7:"sete",8:"oito",9:"nove"};
+var NUMERO_NOMES = {1:"uno",2:"dos",3:"tres",4:"cuatro",5:"cinco",6:"seis",7:"siete",8:"ocho",9:"nueve"};
 var ASSUNTO_MAP = {
-  "Finanças":{key:"assunto_financas", headline:"O dinheiro <em>escorre pela mão</em>",
-    chip:"Você marcou: Finanças", sub:"Entra, aparece uma conta, aparece um imprevisto.<br>E quando chega a sua vez, já foi."},
-  "Relacionamentos":{key:"assunto_relacionamentos", headline:"Nunca é escolhida<br><em>como merece</em>",
-    chip:"Você marcou: Relacionamentos", sub:"Muda o rosto, muda o nome.<br>E a mesma frase volta, com o mesmo aperto no peito."},
-  "Saúde":{key:"assunto_saude", headline:"Você, sempre<br><em>por último</em>",
-    chip:"Você marcou: Saúde", sub:"O cansaço que não passa, a cabeça que não desliga.<br>Até o corpo cobrar a conta."},
-  "Propósito":{key:"assunto_proposito", headline:"Falta<br><em>alguma coisa</em>",
-    chip:"Você marcou: Propósito", sub:"Você cumpre tudo, e mesmo assim sente o vazio.<br>Como se vivesse a vida que esperavam de você."}
+  "Finanzas":{key:"assunto_financas", headline:"El dinero <em>se escapa de las manos</em>",
+    chip:"Marcaste: Finanzas", sub:"Entra, aparece una cuenta, aparece un imprevisto.<br>Y cuando llega tu turno, ya se fue."},
+  "Relaciones":{key:"assunto_relacionamentos", headline:"Nunca te eligen<br><em>como mereces</em>",
+    chip:"Marcaste: Relaciones", sub:"Cambia el rostro, cambia el nombre.<br>Y la misma frase vuelve, con el mismo nudo en el pecho."},
+  "Salud":{key:"assunto_saude", headline:"Tú, siempre<br><em>al final</em>",
+    chip:"Marcaste: Salud", sub:"El cansancio que no pasa, la cabeza que no se apaga.<br>Hasta que el cuerpo cobra la cuenta."},
+  "Propósito":{key:"assunto_proposito", headline:"Falta<br><em>algo</em>",
+    chip:"Marcaste: Propósito", sub:"Cumples todo, y aun así sientes el vacío.<br>Como si vivieras la vida que esperaban de ti."}
 };
 function dominantNumber(nome){
   var letters = nameLetters(nome), count = {}, best = 1, bestCount = -1;
@@ -1333,14 +1309,14 @@ function fillCalendar(el, marks, blankCls, dayCls){
     el.appendChild(c);
   }
 }
-var WEEKDAYS = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+var WEEKDAYS = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
 function populateOffer(){
   if(!answers.nome) return;
   var nome = answers.nome, primeiro = firstName();
-  $("#urgencyTitle").innerHTML = primeiro + ", seu janeiro de 2027 já está <em>marcado</em>";
+  $("#urgencyTitle").innerHTML = primeiro + ", tu enero de 2027 ya está <em>marcado</em>";
   $("#mapName").textContent = nome;
   $("#mapNumber").textContent = domNumber;
-  $("#mapNumberCap").textContent = "o número " + NUMERO_NOMES[domNumber] + " é o que mais se repete nas letras do seu nome, e o seu mapa mostra por que ele pesa tanto na sua vida";
+  $("#mapNumberCap").textContent = "el número " + NUMERO_NOMES[domNumber] + " es el que más se repete en las letras de tu nombre, y tu mapa muestra por qué pesa tanto en tu vida";
   var present = {};
   nameLetters(nome).forEach(function(l){ present[l.n] = true; });
   var missing = [];
@@ -1350,21 +1326,21 @@ function populateOffer(){
     missing.forEach(function(n){
       var sp = document.createElement("span"); sp.textContent = n; box.appendChild(sp);
     });
-    $("#mapMissingCap").textContent = "Falta" + (missing.length > 1 ? "m" : "") + " no seu nome, e é bem ali que você costuma travar. Cada número vem com um exercício simples pra destravar.";
+    $("#mapMissingCap").textContent = "Falta" + (missing.length > 1 ? "n" : "") + " en tu nombre, y es justo ahí donde sueles trabarte. Cada número viene con un ejercicio sencillo para destrabar.";
   }else{
-    box.innerHTML = '<span style="width:auto;height:auto;border-radius:99px;padding:12px 20px;font-size:16px;font-family:var(--sans)">Nenhum número falta</span>';
-    $("#mapMissingCap").textContent = "Todos os números aparecem no seu nome. O seu mapa mostra como usar cada um a seu favor.";
+    box.innerHTML = '<span style="width:auto;height:auto;border-radius:99px;padding:12px 20px;font-size:16px;font-family:var(--sans)">Ningún número falta</span>';
+    $("#mapMissingCap").textContent = "Todos los números aparecen en tu nombre. Tu mapa muestra cómo usar cada uno a tu favor.";
   }
   var marks = januaryMarks();
   fillCalendar($("#janCal"), marks, "d blank", "d");
   fillCalendar($("#miniCal"), marks, "blank", "");
-  $("#calFor").innerHTML = "Marcado para <b>" + nome.replace(/&/g,"&amp;").replace(/</g,"&lt;") + "</b>, a partir do seu nome e da sua data de nascimento";
+  $("#calFor").innerHTML = "Marcado para <b>" + nome.replace(/&/g,"&amp;").replace(/</g,"&lt;") + "</b>, a partir de tu nombre y tu fecha de nacimiento";
   var nextStart = null;
   for(var d = 1; d <= 31; d++){ if(marks[d] === "start"){ nextStart = d; break; } }
   if(nextStart){
     var wd = WEEKDAYS[new Date(2027, 0, nextStart).getDay()];
-    $("#nextDateChip").textContent = "✦ Seu primeiro dia de começar em 2027: " + nextStart + " de janeiro, " + wd;
-    $("#calNote").innerHTML = "Seu primeiro dia de começar cai em <b>" + nextStart + " de janeiro, " + wd + "</b>. E janeiro é só o começo: <b>os 12 meses de 2027</b> vêm marcados desse jeito no seu mapa, pra você saber a energia de cada dia antes dele chegar.";
+    $("#nextDateChip").textContent = "✦ Tu primer día de empezar en 2027: " + nextStart + " de enero, " + wd;
+    $("#calNote").innerHTML = "Tu primer día de empezar cae el <b>" + nextStart + " de enero, " + wd + "</b>. Y enero es solo el comienzo: <b>los 12 meses de 2027</b> vienen marcados así en tu mapa, para que sepas la energía de cada día antes de que llegue.";
   }
 }
 var countdownTimer = null;
@@ -1375,7 +1351,7 @@ function startCountdown(){
     if(diff <= 0){
       $("#cdDays").textContent = "0"; $("#cdHours").textContent = "00";
       $("#cdMins").textContent = "00"; $("#cdSecs").textContent = "00";
-      $("#countdownLabel").textContent = "2027 já começou. Janeiro continua marcado pra você, e ainda dá tempo de entrar nele sabendo os seus dias.";
+      $("#countdownLabel").textContent = "2027 ya empezó. Enero sigue marcado para ti, y todavía estás a tiempo de entrar en él sabiendo tus días.";
       if(countdownTimer) clearInterval(countdownTimer);
       return;
     }
@@ -1392,18 +1368,15 @@ function startCountdown(){
 
 /* sequência montada para ela */
 var sequence = [], offsets = [], DURATION = 312, domNumber = 1;
-/* Delay da página: botão de compra e oferta inteira ficam escondidos
-   até o pitch revelar o preço na narração (47.27s do trecho oferta:
-   "O seu mapa inteiro, com os três presentes, sai por quarenta e
-   sete reais"). Antes disso, rolar pra baixo não mostra nada. */
-var REVEAL_SEG = "oferta", PRICE_AT = 47.27, REVEAL_AT = PRICE_AT;
+/* Delay: el boton de compra y la oferta se revelan cuando la narracion dice el precio (segmento oferta). */
+var REVEAL_SEG = "oferta", PRICE_AT = 47.57, REVEAL_AT = PRICE_AT;
 /* Retenção da VSL no pixel: cada marco dispara uma vez por visita,
    para o funil mostrar onde elas abandonam sem duplicar em replay. */
 var vslTracked = {};
 function trackVSL(name){
   if(vslTracked[name]) return;
   vslTracked[name] = true;
-  if(window.fbq) fbq('trackCustom', name, {content_name: 'Mapa do Nome'});
+  /* TODO: eventos del pixel de este pais */
 }
 function trackVSLProgress(){
   if(!DURATION) return;
@@ -1414,7 +1387,7 @@ function trackVSLProgress(){
 }
 function buildSequence(){
   domNumber = dominantNumber(answers.nome);
-  var assunto = ASSUNTO_MAP[answers.desafio] || ASSUNTO_MAP["Finanças"];
+  var assunto = ASSUNTO_MAP[answers.desafio] || ASSUNTO_MAP["Finanzas"];
   var keys = ["abertura", "numero" + domNumber, assunto.key, "meio", "oferta"];
   sequence = keys.map(function(k){
     return {key:k, src:"assets/audio/" + k + ".mp3", dur:SEG_CUES[k].d, cues:SEG_CUES[k].c};
@@ -1425,7 +1398,7 @@ function buildSequence(){
   /* textos personalizados das cenas */
   $("#numeroHeadline").innerHTML = NUMERO_TITULOS[domNumber];
   $("#numeroBig").textContent = domNumber;
-  $("#numeroChip").textContent = "O número " + NUMERO_NOMES[domNumber] + " é o que mais se repete no seu nome";
+  $("#numeroChip").textContent = "El número " + NUMERO_NOMES[domNumber] + " es el que más se repete en tu nombre";
   $("#assuntoHeadline").innerHTML = assunto.headline;
   $("#assuntoChip").textContent = assunto.chip;
   $("#assuntoSub").innerHTML = assunto.sub;
@@ -1478,7 +1451,7 @@ function cueAt(seg, t){
 }
 function highlightCaption(text){
   var safe = text.replace(/&/g,"&amp;").replace(/</g,"&lt;");
-  return safe.replace(/(quarenta e sete reais|cento e oitenta e oito reais|As Letras que Pesam|Quero meu mapa por quarenta e sete reais|número que mais se repete|números que faltam|dois mil e vinte e sete|trinta dias)/gi, '<span class="hl">$1</span>');
+  return safe.replace(/(ciento noventa y nueve pesos|treinta y nueve mil novecientos pesos|setecientos noventa y seis pesos|ciento cincuenta y nueve mil seiscientos pesos|Las Letras que Pesan|número que más se repite|números que faltan|dos mil veintisiete|treinta días)/gi, '<span class="hl">$1</span>');
 }
 /* Barra falsa estilo Tynk: prende a lead sem mostrar tempo nenhum.
    Avanca rapido no comeco e desacelera: cerca de 50% no primeiro
@@ -1526,7 +1499,7 @@ function renderPlayer(){
     }
   });
   /* pedras do número dela acendem na abertura e ficam acesas na leitura */
-  var lit = (seg.key === "abertura" && t >= 13.91) || seg.key.indexOf("numero") === 0;
+  var lit = (seg.key === "abertura" && t >= 13.5) || seg.key.indexOf("numero") === 0;
   $$(".stone.is-dom").forEach(function(s){ s.classList.toggle("lit", lit); });
   /* legenda: um único elemento, troca instantânea e atômica */
   var idx = cueAt(seg, t), cueKey = seg.key + ":" + idx;
@@ -1560,8 +1533,8 @@ function playAudioEl(el){
   });
 }
 function showPlayOverlay(){
-  $("#playOverlayText").textContent = globalTime() > 1 ? "TOQUE PARA CONTINUAR" : "ASSISTIR MINHA ANÁLISE";
-  $("#tapToggle").setAttribute("aria-label", globalTime() > 1 ? "Continuar a análise" : "Assistir minha análise");
+  $("#playOverlayText").textContent = globalTime() > 1 ? "TOQUE PARA CONTINUAR" : "VER MI ANÁLISIS";
+  $("#tapToggle").setAttribute("aria-label", globalTime() > 1 ? "Continuar el análisis" : "Ver mi análisis");
   $("#playOverlay").classList.remove("hide");
 }
 function playVideo(){
@@ -1571,7 +1544,7 @@ function playVideo(){
   $("#endOverlay").classList.remove("on");
   $("#playOverlay").classList.add("hide");
   $("#tapToggle").disabled = false;
-  $("#tapToggle").setAttribute("aria-label", "Pausar a análise");
+  $("#tapToggle").setAttribute("aria-label", "Pausar el análisis");
   playing = true; lastCueKey = "";
   trackVSL('VSLPlay');
   playAudioEl(activeAudio);
@@ -1664,8 +1637,7 @@ $("#watchBtn").addEventListener("click",function(){
   $("#vslScreen").classList.add("active");
   window.scrollTo(0,0);
   $("#playerName").textContent=answers.nome;
-  $("#vslTitle").innerHTML=firstName()+", a leitura do seu nome está pronta";
-  $("#ckName").value=answers.nome;
+  $("#vslTitle").innerHTML=firstName()+", la lectura de tu nombre está lista";
   /* oferta e botão seguem escondidos: só abrem no pitch (renderPlayer) */
   populateOffer();
   startCountdown();
@@ -1674,13 +1646,11 @@ $("#watchBtn").addEventListener("click",function(){
   playVideo();
 });
 
-/* ============ checkout Wiapy ============ */
-var CHECKOUT_URL="https://pay.wiapy.com/6b342fc06b84b5c381f048d9";
+/* ============ checkout: TODO Hotmart (CO) ============ */
+var CHECKOUT_URL="#checkout-co"; // TODO: reemplazar por el link de Hotmart
 $$("[data-checkout]").forEach(function(b){
   b.addEventListener("click",function(){
-    if(window.fbq){
-      fbq('trackCustom', 'BuyButtonClick', {content_name: 'Mapa do Nome', value: 47.00, currency: 'BRL'});
-    }
+    /* TODO: evento de clic del pixel de este pais */
     pauseVideo();
     window.location.href=CHECKOUT_URL;
   });
