@@ -1654,13 +1654,21 @@ $("#watchBtn").addEventListener("click",function(){
   playVideo();
 });
 
-/* ============ checkout: TODO Hotmart (MX) ============ */
-var CHECKOUT_URL="#checkout-mx"; // TODO: reemplazar por el link de Hotmart
+/* ============ checkout Hotmart (MX) ============ */
+var CHECKOUT_URL="https://pay.hotmart.com/X109308759P?off=qyq7k5zk&checkoutMode=10";
 $$("[data-checkout]").forEach(function(b){
   b.addEventListener("click",function(){
     try{if(window.fbq)fbq('trackCustom','BuyButtonClick');}catch(e){}
     pauseVideo();
-    window.location.href=CHECKOUT_URL;
+    var destino=CHECKOUT_URL;
+    try{
+      var atual=new URLSearchParams(window.location.search);
+      ["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){
+        var v=atual.get(k);
+        if(v)destino+="&"+k+"="+encodeURIComponent(v);
+      });
+    }catch(e){}
+    window.location.href=destino;
   });
 });
 
