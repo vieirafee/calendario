@@ -1,495 +1,58 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Calendário de Pedidos — Confeiteira Lucrativa</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600;700&display=swap');
-:root{
-  --cacau:#3D1F0E;--cacau-m:#6B3A22;--rose:#C9886A;--nude:#F2E8DF;
-  --nude2:#E8D5C4;--gold:#C4924A;--white:#FDFAF7;--text:#2C1810;
-  --text2:#7A5C4A;--shadow:rgba(61,31,14,.1);
-  --s-novo:#4F46E5;--s-novo-bg:#EEF2FF;
-  --s-confirmado:#C2410C;--s-confirmado-bg:#FFF7ED;
-  --s-producao:#92400E;--s-producao-bg:#FEF3C7;
-  --s-pronto:#065F46;--s-pronto-bg:#D1FAE5;
-  --s-entregue:#166534;--s-entregue-bg:#F0FDF4;
-  --s-cancelado:#991B1B;--s-cancelado-bg:#FEF2F2;
-}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Inter',sans-serif;background:var(--nude);color:var(--text);min-height:100vh;display:flex;flex-direction:column}
-
-/* TOPBAR */
-.topbar{background:var(--cacau);padding:16px 16px 14px;box-shadow:0 2px 12px rgba(61,31,14,.35);flex-shrink:0}
-.logo{font-family:'Playfair Display',serif;font-size:17px;color:var(--nude)}
-.logo span{color:var(--gold)}
-.topbar-sub{font-size:12px;color:rgba(253,250,247,.5);margin-top:3px}
-
-/* MÊS NAV */
-.mes-nav{background:var(--white);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 4px var(--shadow);flex-shrink:0}
-.mes-btn{background:var(--nude);border:none;width:36px;height:36px;border-radius:10px;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--cacau);transition:all .2s}
-.mes-btn:active{background:var(--nude2)}
-.mes-label{font-family:'Playfair Display',serif;font-size:18px;color:var(--cacau);font-weight:700}
-
-/* LEGENDA */
-.legenda{display:flex;gap:8px;padding:10px 16px;overflow-x:auto;scrollbar-width:none;flex-shrink:0;background:var(--white);border-bottom:1px solid var(--nude)}
-.legenda::-webkit-scrollbar{display:none}
-.leg-item{display:flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0}
-.leg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-.leg-label{font-size:11px;color:var(--text2);font-weight:500}
-
-/* CALENDÁRIO */
-.cal-wrap{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 100px}
-
-.dias-semana{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:3px}
-.dia-sem{text-align:center;font-size:10px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.3px;padding:4px 0}
-
-.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
-
-.dia-cell{background:var(--white);border-radius:10px;min-height:72px;padding:6px 5px;box-shadow:0 1px 3px var(--shadow);cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
-.dia-cell:active{transform:scale(.97)}
-.dia-cell.outro-mes{background:rgba(253,250,247,.5);opacity:.5}
-.dia-cell.hoje{box-shadow:0 0 0 2px var(--rose)}
-.dia-cell.tem-pedidos{background:var(--white)}
-
-.dia-num{font-size:12px;font-weight:700;color:var(--cacau);margin-bottom:4px;line-height:1}
-.dia-cell.outro-mes .dia-num{color:var(--nude2)}
-.dia-cell.hoje .dia-num{color:var(--rose)}
-
-.pedido-chip{border-radius:4px;padding:2px 5px;font-size:9px;font-weight:600;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
-.mais-badge{font-size:9px;color:var(--text2);font-weight:600;margin-top:2px}
-
-/* STATUS CORES */
-.chip-novo{background:var(--s-novo-bg);color:var(--s-novo)}
-.chip-confirmado{background:var(--s-confirmado-bg);color:var(--s-confirmado)}
-.chip-producao{background:var(--s-producao-bg);color:var(--s-producao)}
-.chip-pronto{background:var(--s-pronto-bg);color:var(--s-pronto)}
-.chip-entregue{background:var(--s-entregue-bg);color:var(--s-entregue)}
-.chip-cancelado{background:var(--s-cancelado-bg);color:var(--s-cancelado)}
-
-/* RESUMO MÊS */
-.resumo-card{background:var(--cacau);border-radius:16px;padding:16px;margin:12px 0;position:relative;overflow:hidden}
-.resumo-card::after{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:rgba(196,146,74,.15);border-radius:50%}
-.resumo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.res-item{background:rgba(255,255,255,.08);border-radius:10px;padding:10px 8px;text-align:center}
-.res-label{font-size:9px;color:rgba(253,250,247,.5);text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px}
-.res-value{font-size:18px;font-weight:700;color:var(--white)}
-
-/* BOTÃO ADD */
-.fab{position:fixed;bottom:20px;right:16px;width:52px;height:52px;background:var(--rose);border:none;border-radius:16px;font-size:24px;color:var(--white);cursor:pointer;box-shadow:0 4px 16px rgba(201,136,106,.5);z-index:100;display:flex;align-items:center;justify-content:center;transition:all .2s}
-.fab:active{transform:scale(.93)}
-
-/* OVERLAY / SHEET */
-.overlay{display:none;position:fixed;inset:0;background:rgba(44,24,16,.65);z-index:200;align-items:flex-end;justify-content:center}
-.overlay.show{display:flex}
-.sheet{background:var(--white);border-radius:24px 24px 0 0;padding:20px 18px max(28px,env(safe-area-inset-bottom));width:100%;max-width:520px;max-height:88vh;overflow-y:auto;animation:slideUp .28s ease}
-@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
-.sheet-handle{width:36px;height:4px;background:var(--nude2);border-radius:2px;margin:0 auto 18px}
-.sheet-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--cacau);margin-bottom:16px}
-
-/* FIELDS */
-.field{margin-bottom:12px}
-.field label{display:block;font-size:12px;font-weight:500;color:var(--text2);margin-bottom:5px}
-.field input,.field select,.field textarea{width:100%;padding:11px 13px;border:1.5px solid var(--nude2);border-radius:11px;font-size:15px;font-family:'Inter',sans-serif;color:var(--text);background:var(--white);outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none}
-.field input:focus,.field select:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(201,136,106,.15)}
-.field input::placeholder{color:#C4B0A4}
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.err{font-size:11px;color:#9B3A2A;margin-top:4px;display:none}
-.err.show{display:block}
-
-.btn-primary{width:100%;padding:14px;background:var(--rose);color:var(--white);border:none;border-radius:13px;font-size:15px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:all .2s}
-.btn-primary:active{transform:scale(.98);background:#B87358}
-.btn-secondary{width:100%;padding:12px;background:transparent;color:var(--text2);border:1.5px solid var(--nude2);border-radius:13px;font-size:14px;font-weight:500;font-family:'Inter',sans-serif;cursor:pointer;margin-top:8px}
-.btn-danger{width:100%;padding:12px;background:transparent;color:#9B3A2A;border:1.5px solid #9B3A2A;border-radius:13px;font-size:14px;font-weight:500;font-family:'Inter',sans-serif;cursor:pointer;margin-top:8px}
-
-/* DETALHE DIA */
-.ped-detalhe{background:var(--nude);border-radius:12px;padding:12px;margin-bottom:8px;cursor:pointer}
-.ped-det-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
-.ped-det-nome{font-weight:700;font-size:14px;color:var(--cacau)}
-.ped-det-prod{font-size:12px;color:var(--text2);margin-top:2px}
-.ped-det-valor{font-weight:700;font-size:14px;color:var(--cacau)}
-.status-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
-
-/* TOAST */
-.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--cacau);color:var(--white);padding:9px 18px;border-radius:20px;font-size:13px;font-weight:500;opacity:0;transition:all .3s;z-index:400;white-space:nowrap;pointer-events:none}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-.mt8{margin-top:8px}
-</style>
-</head>
-<body>
-
-<div class="topbar">
-  <div class="logo">Confeiteira <span>Lucrativa</span></div>
-  <div class="topbar-sub">Calendário de Pedidos</div>
-</div>
-
-<div class="mes-nav">
-  <button class="mes-btn" onclick="mudarMes(-1)">‹</button>
-  <div class="mes-label" id="mes-label"></div>
-  <button class="mes-btn" onclick="mudarMes(1)">›</button>
-</div>
-
-<div class="legenda">
-  <div class="leg-item"><div class="leg-dot" style="background:#4F46E5"></div><div class="leg-label">Novo</div></div>
-  <div class="leg-item"><div class="leg-dot" style="background:#C2410C"></div><div class="leg-label">Confirmado</div></div>
-  <div class="leg-item"><div class="leg-dot" style="background:#92400E"></div><div class="leg-label">Em produção</div></div>
-  <div class="leg-item"><div class="leg-dot" style="background:#065F46"></div><div class="leg-label">Pronto</div></div>
-  <div class="leg-item"><div class="leg-dot" style="background:#166534"></div><div class="leg-label">Entregue</div></div>
-  <div class="leg-item"><div class="leg-dot" style="background:#991B1B"></div><div class="leg-label">Cancelado</div></div>
-</div>
-
-<div class="cal-wrap" id="cal-wrap">
-  <div class="dias-semana">
-    <div class="dia-sem">Dom</div><div class="dia-sem">Seg</div>
-    <div class="dia-sem">Ter</div><div class="dia-sem">Qua</div>
-    <div class="dia-sem">Qui</div><div class="dia-sem">Sex</div>
-    <div class="dia-sem">Sáb</div>
-  </div>
-  <div class="cal-grid" id="cal-grid"></div>
-  <div id="resumo-mes"></div>
-</div>
-
-<button class="fab" onclick="openPedidoSheet(null)">＋</button>
-
-<!-- SHEET: PEDIDO -->
-<div class="overlay" id="sheet-pedido">
-  <div class="sheet">
-    <div class="sheet-handle"></div>
-    <div class="sheet-title" id="sheet-ped-title">Novo pedido</div>
-    <div class="field">
-      <label>Cliente *</label>
-      <input id="ped-cliente" type="text" placeholder="Nome da cliente">
-      <div class="err" id="err-cliente">Informe o nome do cliente</div>
-    </div>
-    <div class="field">
-      <label>Produto *</label>
-      <input id="ped-produto" type="text" placeholder="Ex: Bolo de aniversário">
-      <div class="err" id="err-produto">Informe o produto</div>
-    </div>
-    <div class="field">
-      <label>Telefone</label>
-      <input id="ped-fone" type="tel" placeholder="(44) 99999-9999">
-    </div>
-    <div class="field-row">
-      <div class="field">
-        <label>Data de entrega *</label>
-        <input id="ped-data" type="date">
-        <div class="err" id="err-data">Informe a data</div>
-      </div>
-      <div class="field">
-        <label>Horário</label>
-        <input id="ped-hora" type="time">
-      </div>
-    </div>
-    <div class="field-row">
-      <div class="field">
-        <label>Valor total (R$)</label>
-        <input id="ped-valor" type="number" placeholder="0,00" min="0" step="0.01" value="0" oninput="calcRestante()">
-      </div>
-      <div class="field">
-        <label>Sinal (R$)</label>
-        <input id="ped-sinal" type="number" placeholder="0,00" min="0" step="0.01" value="0" oninput="calcRestante()">
-      </div>
-    </div>
-    <div id="restante-box" style="font-size:12px;color:var(--text2);margin-bottom:8px;padding:8px 12px;background:var(--nude);border-radius:8px">Restante: R$0,00</div>
-    <div class="field">
-      <label>Forma de pagamento</label>
-      <select id="ped-pgto">
-        <option>PIX</option><option>Cartão de crédito</option>
-        <option>Cartão de débito</option><option>Dinheiro</option><option>Transferência</option>
-      </select>
-    </div>
-    <div class="field">
-      <label>Status</label>
-      <select id="ped-status">
-        <option value="novo">🆕 Novo</option>
-        <option value="confirmado">✅ Confirmado</option>
-        <option value="producao">🟠 Em produção</option>
-        <option value="pronto">🟢 Pronto</option>
-        <option value="entregue">📦 Entregue</option>
-        <option value="cancelado">❌ Cancelado</option>
-      </select>
-    </div>
-    <div class="field">
-      <label>Observações</label>
-      <input id="ped-obs" type="text" placeholder="Ex: Sem glúten, tema unicórnio…">
-    </div>
-    <input type="hidden" id="ped-id">
-    <button class="btn-primary mt8" onclick="savePedido()">Salvar pedido</button>
-    <button class="btn-danger" id="btn-del" onclick="deletePedido()" style="display:none">Excluir pedido</button>
-    <button class="btn-secondary" onclick="closeSheet('sheet-pedido')">Cancelar</button>
-  </div>
-</div>
-
-<!-- SHEET: DETALHE DIA -->
-<div class="overlay" id="sheet-dia">
-  <div class="sheet">
-    <div class="sheet-handle"></div>
-    <div class="sheet-title" id="sheet-dia-title"></div>
-    <div id="sheet-dia-body"></div>
-    <button class="btn-primary mt8" onclick="openPedidoNoDia()">+ Pedido neste dia</button>
-    <button class="btn-secondary" onclick="closeSheet('sheet-dia')">Fechar</button>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
-
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pasteles Sin Culpa</title>
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1947172729317005');fbq('track','ViewContent');</script>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Georgia,serif;background:#fff7ee;color:#3b2416}main{max-width:520px;margin:auto;padding:22px 18px 50px}h1{font-size:32px;line-height:1.12;text-align:center;margin:8px 0}.sub{text-align:center;font-family:Arial,sans-serif;color:#6b4a33}.card{background:#fff;border-radius:18px;padding:20px;box-shadow:0 8px 30px #0002;margin-top:18px}.q{font-size:23px;line-height:1.25}.opt{display:block;width:100%;text-align:left;margin:10px 0;padding:16px;border:2px solid #e5c9ae;border-radius:14px;background:#fffaf4;font-size:18px;cursor:pointer}.opt:active{border-color:#b3541e}.bar{height:8px;background:#f0ddc9;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#b3541e;transition:.3s}.hide{display:none}.player{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:4/5;cursor:pointer}.player img{width:100%;height:100%;object-fit:cover;opacity:.92}.cap{position:absolute;left:12px;right:12px;bottom:34px;background:#000c;color:#fff;font-family:Arial,sans-serif;font-weight:700;font-size:21px;line-height:1.25;text-align:center;padding:10px;border-radius:10px}.play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-family:Arial,sans-serif;font-weight:800;font-size:24px;text-shadow:0 2px 12px #000}.prog{position:absolute;left:0;bottom:0;height:5px;background:#e8a33d;width:0}.cta{display:block;text-align:center;background:#1d9d55;color:#fff;text-decoration:none;font-family:Arial,sans-serif;font-weight:800;font-size:21px;padding:18px;border-radius:14px;margin:18px 0}.small{font-family:Arial,sans-serif;font-size:14px;color:#6b4a33;text-align:center}.testi{background:#fff;border-radius:14px;padding:16px;margin:12px 0;font-size:18px;line-height:1.4}.stars{color:#e8a33d}</style></head>
+<body><main>
+<p class="sub">Para mujeres que hornean para su familia</p>
+<h1>Un solo pastel para todos. Sin gluten, sin azúcar y sin lactosa.</h1>
+<div id="quiz" class="card"><div class="bar"><i id="bar" style="width:33%"></i></div><p class="q" id="qtext"></p><div id="opts"></div></div>
+<section id="vsl" class="hide">
+<p class="sub" id="caso"></p>
+<div class="player" id="player"><img id="scene" src="assets/familia.jpg"><div class="play" id="play">▶ Toca para ver tu análisis</div><div class="cap hide" id="cap"></div><div class="prog" id="prog"></div></div>
+<div id="offer" class="hide">
+<a class="cta" id="buy" href="https://pay.hotmart.com/Q106831419H?checkoutMode=10">Quiero mis 45 recetas</a>
+<p class="small">Pago único. Acceso inmediato. Garantía de 7 días.</p>
+<div class="testi"><span class="stars">★★★★★</span><br>“Mi esposo repitió sin saber que era sin gluten. Lloré de felicidad.”<br><b>Carolina, México</b></div>
+<div class="testi"><span class="stars">★★★★★</span><br>“Ahora me piden la receta y no me creen que es sin gluten, sin azúcar y sin lactosa.”<br><b>María, Colombia</b></div>
+<a class="cta" href="https://pay.hotmart.com/Q106831419H?checkoutMode=10">Quiero servir un solo pastel</a>
+</div></section></main>
 <script>
-// ── ESTADO ──────────────────────────────────────────
-let pedidos = [];
-let hoje = new Date();
-let mesAtual = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
-let _diaSelecionado = null;
-
-const STATUS = {
-  novo:      { label:'Novo',        cls:'chip-novo',       badge:'s-novo' },
-  confirmado:{ label:'Confirmado',  cls:'chip-confirmado', badge:'s-confirmado' },
-  producao:  { label:'Em produção', cls:'chip-producao',   badge:'s-producao' },
-  pronto:    { label:'Pronto',      cls:'chip-pronto',     badge:'s-pronto' },
-  entregue:  { label:'Entregue',    cls:'chip-entregue',   badge:'s-entregue' },
-  cancelado: { label:'Cancelado',   cls:'chip-cancelado',  badge:'s-cancelado' }
-};
-
-const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho',
-               'Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
-
-// ── PERSIST ──────────────────────────────────────────
-function save() {
-  try { localStorage.setItem('kcl_cal', JSON.stringify(pedidos)); } catch(e){}
-}
-function load() {
-  try {
-    const raw = localStorage.getItem('kcl_cal');
-    if (raw) pedidos = JSON.parse(raw);
-  } catch(e){}
-}
-
-// ── HELPERS ──────────────────────────────────────────
-const fmt = v => 'R$\u00A0' + (Math.round(v*100)/100).toFixed(2).replace('.',',');
-const safeNum = id => { const v=parseFloat(document.getElementById(id)?.value); return isNaN(v)?0:v; };
-
-function toast(msg) {
-  const t=document.getElementById('toast');
-  t.textContent=msg; t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2200);
-}
-
-function openSheet(id) { document.getElementById(id).classList.add('show'); }
-function closeSheet(id) { document.getElementById(id).classList.remove('show'); }
-document.querySelectorAll('.overlay').forEach(o=>{
-  o.addEventListener('click',e=>{ if(e.target===o) o.classList.remove('show'); });
-});
-
-// ── MÊS ──────────────────────────────────────────────
-function mudarMes(delta) {
-  mesAtual = new Date(mesAtual.getFullYear(), mesAtual.getMonth()+delta, 1);
-  renderCal();
-}
-
-function renderCal() {
-  const ano = mesAtual.getFullYear();
-  const mes = mesAtual.getMonth();
-  document.getElementById('mes-label').textContent = MESES[mes] + ' ' + ano;
-
-  const primeiroDia = new Date(ano, mes, 1).getDay();
-  const ultimoDia = new Date(ano, mes+1, 0).getDate();
-  const diasAnteriores = new Date(ano, mes, 0).getDate();
-
-  const grid = document.getElementById('cal-grid');
-  grid.innerHTML = '';
-
-  // dias do mês anterior
-  for (let i=primeiroDia-1; i>=0; i--) {
-    grid.appendChild(criarCelula(diasAnteriores-i, ano, mes-1, true));
-  }
-  // dias do mês atual
-  for (let d=1; d<=ultimoDia; d++) {
-    grid.appendChild(criarCelula(d, ano, mes, false));
-  }
-  // completar grade
-  const total = primeiroDia + ultimoDia;
-  const resto = total % 7 === 0 ? 0 : 7 - (total % 7);
-  for (let d=1; d<=resto; d++) {
-    grid.appendChild(criarCelula(d, ano, mes+1, true));
-  }
-
-  renderResumo(ano, mes);
-}
-
-function criarCelula(dia, ano, mes, outroMes) {
-  const cell = document.createElement('div');
-  cell.className = 'dia-cell' + (outroMes?' outro-mes':'');
-
-  const dataStr = `${ano}-${String(mes+1).padStart(2,'0')}-${String(dia).padStart(2,'0')}`;
-  const ehHoje = !outroMes && ano===hoje.getFullYear() && mes===hoje.getMonth() && dia===hoje.getDate();
-  if (ehHoje) cell.classList.add('hoje');
-
-  const pedsDia = pedidos.filter(p=>p.data===dataStr && p.status!=='cancelado');
-
-  let html = `<div class="dia-num">${dia}</div>`;
-  const max = 2;
-  pedsDia.slice(0,max).forEach(p=>{
-    const s = STATUS[p.status]||STATUS.novo;
-    html += `<div class="pedido-chip ${s.cls}" title="${p.cliente}">${p.cliente.split(' ')[0]}</div>`;
-  });
-  if (pedsDia.length > max) {
-    html += `<div class="mais-badge">+${pedsDia.length-max} mais</div>`;
-  }
-  cell.innerHTML = html;
-
-  cell.addEventListener('click', ()=>abrirDia(dia, mes, ano, dataStr, outroMes));
-  return cell;
-}
-
-function abrirDia(dia, mes, ano, dataStr, outroMes) {
-  _diaSelecionado = dataStr;
-  const label = `${String(dia).padStart(2,'0')}/${String(mes+1).padStart(2,'0')}/${ano}`;
-  document.getElementById('sheet-dia-title').textContent = label;
-
-  const pedsDia = pedidos.filter(p=>p.data===dataStr);
-  const body = document.getElementById('sheet-dia-body');
-
-  if (pedsDia.length===0) {
-    body.innerHTML=`<div style="text-align:center;padding:24px 0;color:var(--text2);font-size:13px">Nenhum pedido neste dia.</div>`;
-  } else {
-    body.innerHTML = pedsDia.map(p=>{
-      const s=STATUS[p.status]||STATUS.novo;
-      const restante = Math.max(0,p.valor-p.sinal);
-      return `<div class="ped-detalhe" onclick="openPedidoSheet('${p.id}');closeSheet('sheet-dia')">
-        <div class="ped-det-header">
-          <div>
-            <div class="ped-det-nome">${p.cliente}</div>
-            <div class="ped-det-prod">${p.produto}${p.hora?' · '+p.hora:''}</div>
-          </div>
-          <div class="ped-det-valor">${fmt(p.valor)}</div>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <span class="status-badge" style="background:var(--${s.badge}-bg,#eee);color:var(--${s.badge},#333)">${s.label}</span>
-          ${restante>0?`<span style="font-size:11px;color:#9B3A2A;font-weight:600">Resta ${fmt(restante)}</span>`:'<span style="font-size:11px;color:#166534;font-weight:600">Pago ✓</span>'}
-        </div>
-      </div>`;
-    }).join('');
-  }
-  openSheet('sheet-dia');
-}
-
-function openPedidoNoDia() {
-  closeSheet('sheet-dia');
-  openPedidoSheet(null, _diaSelecionado);
-}
-
-// ── RESUMO MÊS ───────────────────────────────────────
-function renderResumo(ano, mes) {
-  const mesStr = `${ano}-${String(mes+1).padStart(2,'0')}`;
-  const pedsMes = pedidos.filter(p=>p.data?.startsWith(mesStr));
-  const entregues = pedsMes.filter(p=>p.status==='entregue');
-  const fat = entregues.reduce((s,p)=>s+p.valor,0);
-  const emProd = pedsMes.filter(p=>p.status==='producao').length;
-
-  document.getElementById('resumo-mes').innerHTML = `
-    <div class="resumo-card">
-      <div class="resumo-grid">
-        <div class="res-item">
-          <div class="res-label">Pedidos</div>
-          <div class="res-value">${pedsMes.filter(p=>p.status!=='cancelado').length}</div>
-        </div>
-        <div class="res-item">
-          <div class="res-label">Em produção</div>
-          <div class="res-value">${emProd}</div>
-        </div>
-        <div class="res-item">
-          <div class="res-label">Faturado</div>
-          <div class="res-value" style="font-size:14px">${fmt(fat)}</div>
-        </div>
-      </div>
-    </div>`;
-}
-
-// ── PEDIDO SHEET ──────────────────────────────────────
-function openPedidoSheet(id, dataPreenchida=null) {
-  const isNew = !id;
-  document.getElementById('sheet-ped-title').textContent = isNew?'Novo pedido':'Editar pedido';
-  document.getElementById('btn-del').style.display = isNew?'none':'block';
-  document.getElementById('ped-id').value = id||'';
-
-  ['ped-cliente','ped-produto','ped-fone','ped-obs','ped-hora'].forEach(x=>document.getElementById(x).value='');
-  ['ped-valor','ped-sinal'].forEach(x=>document.getElementById(x).value='0');
-  document.getElementById('ped-pgto').value='PIX';
-  document.getElementById('ped-status').value='novo';
-  document.getElementById('ped-data').value = dataPreenchida||'';
-  document.getElementById('restante-box').textContent='Restante: R$0,00';
-  ['err-cliente','err-produto','err-data'].forEach(x=>document.getElementById(x).classList.remove('show'));
-
-  if (!isNew) {
-    const p=pedidos.find(x=>x.id===id);
-    if (!p) return;
-    document.getElementById('ped-cliente').value=p.cliente;
-    document.getElementById('ped-produto').value=p.produto;
-    document.getElementById('ped-fone').value=p.fone||'';
-    document.getElementById('ped-data').value=p.data||'';
-    document.getElementById('ped-hora').value=p.hora||'';
-    document.getElementById('ped-valor').value=p.valor;
-    document.getElementById('ped-sinal').value=p.sinal;
-    document.getElementById('ped-pgto').value=p.pgto||'PIX';
-    document.getElementById('ped-status').value=p.status||'novo';
-    document.getElementById('ped-obs').value=p.obs||'';
-    calcRestante();
-  }
-  openSheet('sheet-pedido');
-}
-
-function calcRestante() {
-  const v=safeNum('ped-valor'), s=safeNum('ped-sinal');
-  const r=Math.max(0,v-s);
-  document.getElementById('restante-box').textContent=`Restante: ${fmt(r)}`;
-}
-
-function savePedido() {
-  const cliente=document.getElementById('ped-cliente').value.trim();
-  const produto=document.getElementById('ped-produto').value.trim();
-  const data=document.getElementById('ped-data').value;
-  let valid=true;
-  document.getElementById('err-cliente').classList.toggle('show',!cliente); if(!cliente) valid=false;
-  document.getElementById('err-produto').classList.toggle('show',!produto); if(!produto) valid=false;
-  document.getElementById('err-data').classList.toggle('show',!data); if(!data) valid=false;
-  if (!valid) return;
-
-  const valor=safeNum('ped-valor'), sinal=safeNum('ped-sinal');
-  const ped={
-    id: document.getElementById('ped-id').value||'p_'+Date.now(),
-    cliente, produto,
-    fone: document.getElementById('ped-fone').value,
-    data,
-    hora: document.getElementById('ped-hora').value,
-    valor, sinal, restante:Math.max(0,valor-sinal),
-    pgto: document.getElementById('ped-pgto').value,
-    status: document.getElementById('ped-status').value,
-    obs: document.getElementById('ped-obs').value
-  };
-
-  const idx=pedidos.findIndex(x=>x.id===ped.id);
-  if (idx>=0) pedidos[idx]=ped; else pedidos.push(ped);
-  save(); closeSheet('sheet-pedido');
-  toast('✅ Pedido salvo!');
-  renderCal();
-}
-
-function deletePedido() {
-  const id=document.getElementById('ped-id').value;
-  if (!id||!confirm('Excluir este pedido?')) return;
-  pedidos=pedidos.filter(x=>x.id!==id);
-  save(); closeSheet('sheet-pedido');
-  toast('🗑 Pedido excluído');
-  renderCal();
-}
-
-// ── INIT ──────────────────────────────────────────────
-window.addEventListener('DOMContentLoaded',()=>{
-  load();
-  renderCal();
-});
-</script>
-</body>
-</html>
+const qs=[
+["¿Qué evitan en tu casa?",["Gluten","Azúcar","Lactosa","Todo eso"]],
+["¿Qué te pasa con tus pasteles?",["Se secan","Se desarman","Quedan duros","No suben"]],
+["¿Para quién quieres hornear?",["Mis hijos","Mi esposo","Toda mi familia","Para mí"]]];
+let qi=0,ans=[];
+function render(){qtext.textContent=qs[qi][0];bar.style.width=((qi+1)/3*100)+'%';opts.innerHTML='';qs[qi][1].forEach(o=>{let b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>{ans.push(o);qi++;qi<3?render():start()};opts.appendChild(b)})}
+render();
+const segs=[
+["audio/seg-01.mp3","assets/familia.jpg","Si en tu casa alguien evita el gluten, el azúcar o la lactosa, seguro ya viviste esto. Preparas un pastel para todos y otro aparte para ti. O sirves el tuyo y ves cómo lo dejan en el plato."],
+["audio/seg-02.mp3","assets/seco.jpg","Compraste la harina especial, el endulzante y los huevos. Pasaste la tarde en la cocina. Y otra vez quedó seco, duro o desarmado. ¿Otra vez a la basura?"],
+["audio/seg-03.mp3","assets/seco.jpg","Escúchame bien. No es tu culpa. Casi todos te dicen que cambies la harina. Pero el gluten ayuda a retener la humedad. Si lo quitas y haces todo igual, el pastel se seca."],
+["audio/seg-03b.mp3","assets/familia.jpg","Yo lo viví con mi hija. En su cumpleaños, todos comían pastel y ella miraba su pedazo seco, separado del resto. Ese día me prometí que en mi casa nadie volvería a quedarse mirando."],
+["audio/seg-04.mp3","assets/humedo.jpg","No necesitas otra harina. Necesitas una mejor estructura. Por eso creé el Método de Estructura Húmeda, pensando en mi hija y en cada mujer que quiere servir un solo pastel para toda la familia."],
+["audio/seg-05.mp3","assets/humedo.jpg","El método cuida tres cosas: cómo retener la humedad, qué ingrediente va primero y cuándo sacar el pastel del horno. Un ejemplo simple: disolver el cacao en agua caliente evita que esa parte quede más seca que la otra."],
+["audio/seg-06.mp3","assets/cumple.jpg","Carolina, de México, me escribió: mi esposo repitió sin saber que era sin gluten. Lloré de felicidad."],
+["audio/seg-07.mp3","assets/cumple.jpg","Y María, de Colombia, me contó: ahora me piden la receta y no me creen que es sin gluten, sin azúcar y sin lactosa."],
+["audio/seg-07b.mp3","assets/cumple.jpg","Imagina servir el pastel el domingo, ver a tu esposo pedir otro pedazo y a tus hijos pelear por la última porción, sin que nadie pregunte si es de dieta. Eso es lo que cambia cuando la estructura está bien hecha."],
+["audio/seg-08.mp3","assets/humedo.jpg","Con Pasteles Sin Culpa vas a preparar cuarenta y cinco recetas: chocolate, limón, zanahoria, red velvet, vainilla y muchas más, para cumpleaños, café con amigas y domingos en familia."],
+["audio/seg-09.mp3","assets/humedo.jpg","Y hoy también recibes las guías de harinas y endulzantes, pasteles para niños y las demás guías para no volver a adivinar en la cocina."],
+["audio/seg-09b.mp3","assets/familia.jpg","Todo está explicado paso a paso, con ingredientes que consigues en tu ciudad y medidas claras, para que no dependas de suerte ni de adivinar qué salió mal."],
+["audio/seg-10.mp3","assets/cumple.jpg","Es un pago único, con acceso inmediato y siete días de garantía. Si no te encanta, pides tu dinero de vuelta."],
+["audio/seg-11.mp3","assets/cumple.jpg","Puedes seguir haciendo un pastel aparte. O puedes servir uno solo, húmedo y esponjoso, que todos quieran repetir sin notar la diferencia. Toca el botón y empieza hoy."]];
+let si=0,audio=new Audio(),playing=false,total=155,elapsed=0,fired={};
+function ev(n){if(!fired[n]){fired[n]=1;window.fbq&&fbq('trackCustom',n)}}
+function start(){quiz.classList.add('hide');vsl.classList.remove('hide');caso.textContent='Tu caso: evitas '+ans[0].toLowerCase()+', tu pastel '+ans[1].toLowerCase()+' y horneas para '+ans[2].toLowerCase()+'. Mira esto.';window.scrollTo(0,0)}
+function sentences(t){return t.match(/[^.!?]+[.!?]+/g)||[t]}
+function playSeg(){if(si>=segs.length){ev('VSLComplete');play.textContent='▶ Ver de nuevo';play.classList.remove('hide');playing=false;si=0;elapsed=0;return}
+let [src,img,text]=segs[si];scene.src=img;audio.src=src;audio.play();playing=true;play.classList.add('hide');cap.classList.remove('hide');
+if(si===9){offer.classList.remove('hide');ev('VSLPitch')}
+let parts=sentences(text),chars=text.length;
+audio.ontimeupdate=()=>{let r=audio.duration?audio.currentTime/audio.duration:0;let acc=0,cur=parts[0];
+for(let p of parts){acc+=p.length/chars;if(r<=acc){cur=p;break}cur=p}
+cap.textContent=cur.trim();
+let done=elapsed+(audio.currentTime||0);prog.style.width=Math.min(100,done/total*100)+'%';
+let pct=done/total;if(pct>=.25)ev('VSL25');if(pct>=.5)ev('VSL50');if(pct>=.75)ev('VSL75')};
+audio.onended=()=>{elapsed+=audio.duration||0;si++;playSeg()}}
+player.onclick=()=>{if(!playing){ev('VSLPlay');playSeg()}else{audio.pause();playing=false;play.textContent='▶ Toca para continuar';play.classList.remove('hide')}};
+document.querySelectorAll('.cta').forEach(a=>a.onclick=()=>ev('BuyButtonClick'));
+</script></body></html>
