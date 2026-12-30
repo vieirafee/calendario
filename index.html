@@ -6,7 +6,15 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>Mapa del Nombre: Quiz y lectura personalizada</title>
-<!-- TODO: pixel de Meta de este pais (no usar el pixel de Brasil) -->
+<!-- Meta Pixel Mapa ES -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1324182796589596');
+fbq('track','PageView');
+fbq('track','ViewContent');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1324182796589596&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Mapa ES -->
 <!-- TODO: Microsoft Clarity de este pais -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1376,7 +1384,7 @@ var vslTracked = {};
 function trackVSL(name){
   if(vslTracked[name]) return;
   vslTracked[name] = true;
-  /* TODO: eventos del pixel de este pais */
+  try{if(window.fbq)fbq('trackCustom',name);}catch(e){}
 }
 function trackVSLProgress(){
   if(!DURATION) return;
@@ -1650,7 +1658,7 @@ $("#watchBtn").addEventListener("click",function(){
 var CHECKOUT_URL="#checkout-mx"; // TODO: reemplazar por el link de Hotmart
 $$("[data-checkout]").forEach(function(b){
   b.addEventListener("click",function(){
-    /* TODO: evento de clic del pixel de este pais */
+    try{if(window.fbq)fbq('trackCustom','BuyButtonClick');}catch(e){}
     pauseVideo();
     window.location.href=CHECKOUT_URL;
   });
