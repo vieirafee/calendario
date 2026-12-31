@@ -472,10 +472,6 @@ main{position:relative;z-index:1}
 .urgency h3 em{color:var(--gold2);font-style:italic}
 .urgency p{color:var(--muted);font-size:15px;line-height:1.65;max-width:560px;margin:12px auto 0}
 .urgency p b{color:var(--gold3)}
-.countdown{display:flex;gap:9px;justify-content:center;margin-top:20px;flex-wrap:wrap}
-.countdown .cd{min-width:70px;border:1px solid var(--line);border-radius:14px;padding:12px 8px 10px;background:rgba(2,3,8,.55)}
-.countdown .cd b{font-family:var(--serif);font-size:30px;color:var(--gold3);display:block;line-height:1;font-variant-numeric:tabular-nums}
-.countdown .cd span{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin-top:6px}
 .next-date{margin-top:18px;display:inline-block;border:1px solid rgba(47,191,113,.55);background:rgba(47,191,113,.12);color:#a9ecca;
   border-radius:99px;padding:11px 18px;font-weight:800;font-size:14.5px;line-height:1.4}
 .offer h2.section-title{margin-top:52px}
@@ -528,7 +524,7 @@ main{position:relative;z-index:1}
 .big-cal .cal-legend{margin-top:16px;font-size:12.5px}
 .big-cal .cal-note{text-align:center;color:var(--muted);font-size:15px;line-height:1.65;max-width:560px;margin:16px auto 0}
 .big-cal .cal-note b{color:var(--gold3)}
-@media(max-width:480px){.countdown{gap:7px;flex-wrap:nowrap}.countdown .cd{flex:1 1 0;min-width:0;padding:11px 2px 9px}.countdown .cd b{font-size:25px}.countdown .cd span{font-size:9px;letter-spacing:.07em}.cal-month .d{font-size:13.5px;border-radius:8px}}
+@media(max-width:480px){.cal-month .d{font-size:13.5px;border-radius:8px}}
 
 /* ---------- checkout modal ---------- */
 .modal{position:fixed;inset:0;z-index:50;display:none;place-items:end center;background:rgba(2,3,8,.78);backdrop-filter:blur(4px)}
@@ -890,13 +886,6 @@ main{position:relative;z-index:1}
           <div class="u-tag">✦ A virada do ano ✦</div>
           <h3 id="urgencyTitle">Janeiro de 2027 já está <em>marcado para você</em></h3>
           <p>O seu mapa foi feito para você entrar em 2027 sabendo quais são os seus dias. Quem deixa para depois entra no ano novo <b>repetindo a mesma história</b>, e em março já está vivendo tudo de novo.</p>
-          <div class="countdown" id="countdown" aria-label="Tempo que falta para 1 de janeiro de 2027">
-            <div class="cd"><b id="cdDays">0</b><span>dias</span></div>
-            <div class="cd"><b id="cdHours">00</b><span>horas</span></div>
-            <div class="cd"><b id="cdMins">00</b><span>minutos</span></div>
-            <div class="cd"><b id="cdSecs">00</b><span>segundos</span></div>
-          </div>
-          <p id="countdownLabel" style="margin-top:14px;font-size:13.5px;font-weight:700">para a virada de 1 de janeiro de 2027</p>
           <div><span class="next-date" id="nextDateChip">Seu próximo dia de começar já está marcado no mapa</span></div>
         </div>
 
@@ -1367,29 +1356,6 @@ function populateOffer(){
     $("#calNote").innerHTML = "Seu primeiro dia de começar cai em <b>" + nextStart + " de janeiro, " + wd + "</b>. E janeiro é só o começo: <b>os 12 meses de 2027</b> vêm marcados desse jeito no seu mapa, pra você saber a energia de cada dia antes dele chegar.";
   }
 }
-var countdownTimer = null;
-function startCountdown(){
-  var target = new Date(2027, 0, 1, 0, 0, 0).getTime();
-  function tickCd(){
-    var diff = target - Date.now();
-    if(diff <= 0){
-      $("#cdDays").textContent = "0"; $("#cdHours").textContent = "00";
-      $("#cdMins").textContent = "00"; $("#cdSecs").textContent = "00";
-      $("#countdownLabel").textContent = "2027 já começou. Janeiro continua marcado pra você, e ainda dá tempo de entrar nele sabendo os seus dias.";
-      if(countdownTimer) clearInterval(countdownTimer);
-      return;
-    }
-    var sec = Math.floor(diff / 1000);
-    $("#cdDays").textContent = Math.floor(sec / 86400);
-    $("#cdHours").textContent = ("0" + Math.floor(sec % 86400 / 3600)).slice(-2);
-    $("#cdMins").textContent = ("0" + Math.floor(sec % 3600 / 60)).slice(-2);
-    $("#cdSecs").textContent = ("0" + (sec % 60)).slice(-2);
-  }
-  tickCd();
-  if(countdownTimer) clearInterval(countdownTimer);
-  countdownTimer = setInterval(tickCd, 1000);
-}
-
 /* sequência montada para ela */
 var sequence = [], offsets = [], DURATION = 312, domNumber = 1;
 /* Delay da página: botão de compra e oferta inteira ficam escondidos
@@ -1668,7 +1634,6 @@ $("#watchBtn").addEventListener("click",function(){
   $("#ckName").value=answers.nome;
   /* oferta e botão seguem escondidos: só abrem no pitch (renderPlayer) */
   populateOffer();
-  startCountdown();
   if(!sequence.length)buildSequence();
   renderPlayer();
   playVideo();
