@@ -874,13 +874,7 @@ main{position:relative;z-index:1}
           <div class="u-tag">✦ El cambio de año ✦</div>
           <h3 id="urgencyTitle">Enero de 2027 ya está <em>marcado para ti</em></h3>
           <p>Tu mapa fue hecho para que entres en 2027 sabiendo cuáles son tus días. Quien lo deja para después entra en el año nuevo <b>repitiendo la misma historia</b>, y en marzo ya está viviendo todo otra vez.</p>
-          <div class="countdown" id="countdown" aria-label="Tiempo que falta para el 1 de enero de 2027">
-            <div class="cd"><b id="cdDays">0</b><span>días</span></div>
-            <div class="cd"><b id="cdHours">00</b><span>horas</span></div>
-            <div class="cd"><b id="cdMins">00</b><span>minutos</span></div>
-            <div class="cd"><b id="cdSecs">00</b><span>segundos</span></div>
-          </div>
-          <p id="countdownLabel" style="margin-top:14px;font-size:13.5px;font-weight:700">para el cambio al 1 de enero de 2027</p>
+
           <div><span class="next-date" id="nextDateChip">Tu próximo día de empezar ya está marcado no mapa</span></div>
         </div>
 
@@ -1351,27 +1345,6 @@ function populateOffer(){
     $("#calNote").innerHTML = "Tu primer día de empezar cae el <b>" + nextStart + " de enero, " + wd + "</b>. Y enero es solo el comienzo: <b>los 12 meses de 2027</b> vienen marcados así en tu mapa, para que sepas la energía de cada día antes de que llegue.";
   }
 }
-var countdownTimer = null;
-function startCountdown(){
-  var target = new Date(2027, 0, 1, 0, 0, 0).getTime();
-  function tickCd(){
-    var diff = target - Date.now();
-    if(diff <= 0){
-      $("#cdDays").textContent = "0"; $("#cdHours").textContent = "00";
-      $("#cdMins").textContent = "00"; $("#cdSecs").textContent = "00";
-      $("#countdownLabel").textContent = "2027 ya empezó. Enero sigue marcado para ti, y todavía estás a tiempo de entrar en él sabiendo tus días.";
-      if(countdownTimer) clearInterval(countdownTimer);
-      return;
-    }
-    var sec = Math.floor(diff / 1000);
-    $("#cdDays").textContent = Math.floor(sec / 86400);
-    $("#cdHours").textContent = ("0" + Math.floor(sec % 86400 / 3600)).slice(-2);
-    $("#cdMins").textContent = ("0" + Math.floor(sec % 3600 / 60)).slice(-2);
-    $("#cdSecs").textContent = ("0" + (sec % 60)).slice(-2);
-  }
-  tickCd();
-  if(countdownTimer) clearInterval(countdownTimer);
-  countdownTimer = setInterval(tickCd, 1000);
 }
 
 /* sequência montada para ela */
