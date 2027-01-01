@@ -49,6 +49,17 @@ li{margin:7px 0}
 .offer p{flex:1}
 a.btn{text-align:center;text-decoration:none}
 .foot{text-align:center;color:var(--muted);font-size:14px;margin-top:34px}
+.offer-toast{position:fixed;left:16px;right:16px;bottom:16px;z-index:50;max-width:430px;margin:0 auto;background:linear-gradient(180deg,#172144,#0d1329);border:1px solid rgba(232,200,119,.55);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.55);padding:16px 48px 16px 18px;opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+.offer-toast.show{opacity:1;transform:translateY(0);pointer-events:auto}
+.offer-toast a{display:block;color:var(--ink);text-decoration:none}
+.offer-toast .toast-kicker{display:block;color:var(--gold2);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-bottom:4px}
+.offer-toast .toast-title{display:block;font-family:"Playfair Display",serif;font-size:21px;line-height:1.25;color:var(--gold3)}
+.offer-toast .toast-text{display:block;color:#e9e4d6;font-size:14px;line-height:1.45;margin-top:5px}
+.offer-toast .toast-cta{display:inline-block;color:#8ff0b8;font-size:14px;font-weight:800;margin-top:9px}
+.offer-toast-close{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.offer-toast-close:focus-visible,.offer-toast a:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+@media(min-width:700px){.offer-toast{left:auto;right:24px;bottom:24px;margin:0}}
+@media(prefers-reduced-motion:reduce){.offer-toast{transition:none;transform:none}}
 @media print{body{background:white;color:#171717}.wrap{max-width:none}.card{break-inside:avoid;background:white;border-color:#c9a24b}h1 em,h2 em,h3,.brand,.kicker{color:#8a6a1d}p,li{color:#222}.sub,.foot{color:#555}.no-print{display:none!important}.lt{background:white;color:#222}.lt.hot{background:#f7ead0;color:#6d5312}.month{background:white}.cover{padding:20px}}
 </style>
 </head>
@@ -75,6 +86,15 @@ a.btn{text-align:center;text-decoration:none}
 
 <article id="mapa" class="hidden"></article>
 </main>
+<aside id="offerToast" class="offer-toast no-print" aria-label="Complemento do seu mapa" aria-hidden="true">
+<button id="offerToastClose" class="offer-toast-close" type="button" aria-label="Fechar aviso">&times;</button>
+<a id="offerToastLink" href="#" target="_blank" rel="noopener">
+<span class="toast-kicker" id="offerToastKicker"></span>
+<span class="toast-title" id="offerToastTitle"></span>
+<span class="toast-text" id="offerToastText"></span>
+<span class="toast-cta" id="offerToastCta"></span>
+</a>
+</aside>
 
 <script>
 var NUM={A:1,B:2,C:3,D:4,E:5,F:6,G:7,H:8,I:9,J:1,K:2,L:3,M:4,N:5,O:6,P:7,Q:8,R:9,S:1,T:2,U:3,V:4,W:5,X:6,Y:7,Z:8};
@@ -116,6 +136,55 @@ function diasDoMes(m,dom,alvo){var total=new Date(2027,m,0).getDate(),out=[];for
 function lista(a){return a.join(", ")}
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function primeiroDia(dom,alvo){for(var m=1;m<=12;m++){var d=diasDoMes(m,dom,alvo);if(d.length)return d[0]+" de "+MESES[m-1].toLowerCase()+" de 2027"}return ""}
+var OFERTAS_TOAST=[
+{kicker:"Mapa do Casal",titulo:"Veja se o nome da pessoa amada combina com o seu",texto:"Descubra o número do casal e o que a relação de vocês pede para ficar mais leve.",cta:"Quero ver por R$ 17,90 →",href:"https://pay.wiapy.com/checkout/6b3439dc5b076a4865657063"},
+{kicker:"Mapa Completo de 2027",titulo:"Quer ver os 12 meses do seu ano, um por um?",texto:"Dias de dinheiro, de amor, de começar, de cuidar e de encerrar, com uma ação prática para cada mês.",cta:"Quero completar por R$ 37 →",href:"https://pay.wiapy.com/checkout/6b343a236ef9ea1dfe9d18d8"},
+{kicker:"Assinatura do Nome",titulo:"Sua assinatura pode estar pesando mais do que você imagina",texto:"Veja como assinar o seu nome para destravar e se apresentar com mais força.",cta:"Quero ver por R$ 12,90 →",href:"https://pay.wiapy.com/checkout/6b3439c4c6d384fb908e80be"},
+{kicker:"Próximos 3 Meses",titulo:"Janeiro, fevereiro e março já podem ficar marcados",texto:"Comece 2027 sabendo onde colocar a sua energia nos três primeiros meses.",cta:"Quero ver por R$ 17 →",href:"https://pay.wiapy.com/checkout/6b3439fc5b076a486565811f"}
+];
+var toastTimer=null,toastIndex=0,toastStopped=false,toastStarted=false,toastPaused=false;
+function esconderToast(){
+ var box=document.getElementById("offerToast");
+ box.classList.remove("show");
+ box.setAttribute("aria-hidden","true");
+}
+function mostrarToast(){
+ if(toastStopped||toastIndex>=OFERTAS_TOAST.length)return;
+ var oferta=OFERTAS_TOAST[toastIndex],box=document.getElementById("offerToast");
+ document.getElementById("offerToastKicker").textContent=oferta.kicker;
+ document.getElementById("offerToastTitle").textContent=oferta.titulo;
+ document.getElementById("offerToastText").textContent=oferta.texto;
+ document.getElementById("offerToastCta").textContent=oferta.cta;
+ document.getElementById("offerToastLink").href=oferta.href;
+ box.classList.add("show");
+ box.setAttribute("aria-hidden","false");
+ toastIndex++;
+ toastTimer=setTimeout(function(){
+  esconderToast();
+  if(!toastStopped&&toastIndex<OFERTAS_TOAST.length){toastTimer=setTimeout(mostrarToast,30000)}
+ },14000);
+}
+function iniciarToasts(){
+ if(toastStarted||toastStopped)return;
+ try{if(sessionStorage.getItem("mapaToastFechado")==="1"){toastStopped=true;return}}catch(e){}
+ toastStarted=true;
+ toastTimer=setTimeout(mostrarToast,40000);
+}
+document.getElementById("offerToastClose").addEventListener("click",function(){
+ toastStopped=true;
+ clearTimeout(toastTimer);
+ esconderToast();
+ try{sessionStorage.setItem("mapaToastFechado","1")}catch(e){}
+});
+document.getElementById("offerToast").addEventListener("mouseenter",function(){toastPaused=true;clearTimeout(toastTimer)});
+document.getElementById("offerToast").addEventListener("mouseleave",function(){
+ if(!toastPaused||toastStopped)return;
+ toastPaused=false;
+ toastTimer=setTimeout(function(){
+  esconderToast();
+  if(!toastStopped&&toastIndex<OFERTAS_TOAST.length){toastTimer=setTimeout(mostrarToast,30000)}
+ },5000);
+});
 function gerar(nome,assunto){
  var ls=letras(nome),dom=dominante(ls),info=NUMEROS[dom.num],tema=ASSUNTOS[assunto];
  var primeiro=nome.split(" ")[0];
@@ -145,6 +214,7 @@ function gerar(nome,assunto){
  document.getElementById("mapa").classList.remove("hidden");
  document.getElementById("formBox").classList.add("hidden");
  window.scrollTo(0,0);
+ iniciarToasts();
 }
 document.getElementById("gerar").addEventListener("click",function(){
  var nome=document.getElementById("nome").value.trim().replace(/\s+/g," ");
